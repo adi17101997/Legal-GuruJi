@@ -1,0 +1,199 @@
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { BookOpen, Plus, FileText, Clock } from 'lucide-react';
+import {
+  fetchArticlesRequest,
+  createArticleRequest
+} from '../../store/slices/articleSlice';
+import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
+import DashboardLayout from '../../components/layout/DashboardLayout';
+import Badge from '../../components/common/Badge';
+import Button from '../../components/common/Button';
+import Modal from '../../components/common/Modal';
+import FormField from '../../components/common/FormField';
+import LoadingSpinner from '../../components/common/LoadingSpinner';
+
+const AdminArticles = () => {
+  const dispatch = useDispatch();
+  const { articles = [], loading } = useSelector((state) => state.articles || {});
+  const { categories = [] } = useSelector((state) => state.legalCategory || {});
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [title, setTitle] = useState('');
+  const [excerpt, setExcerpt] = useState('');
+  const [contentMarkdown, setContentMarkdown] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [readTime, setReadTime] = useState(6);
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+
+  useEffect(() => {
+    dispatch(fetchArticlesRequest());
+    dispatch(fetchCategoriesRequest());
+  }, [dispatch]);
+
+  const handleCreate = (e) => {
+    e.preventDefault();
+    dispatch(
+      createArticleRequest({
+        title,
+        excerpt,
+        content_markdown: contentMarkdown,
+        legal_category_id: Number(categoryId) || (categories[0]?.id || 1),
+        read_time_minutes: Number(readTime),
+        thumbnail_url: thumbnailUrl,
+        is_published: true,
+      })
+    );
+    setModalOpen(false);
+    setTitle('');
+    setExcerpt('');
+    setContentMarkdown('');
+    setTimeout(() => {
+      dispatch(fetchArticlesRequest());
+    }, 600);
+  };
+
+  const safeArticles = Array.isArray(articles) ? articles : [];
+
+  return (
+    <DashboardLayout title="Articles & Precedents Editorial Studio">
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Publish vetted statutory guides, case commentaries, and procedural explainers.
+          </p>
+          <Button onClick={() => setModalOpen(true)} variant="primary" size="sm" className="font-bold shadow-lg shadow-amber-500/20">
+            <Plus className="w-4 h-4 mr-1" /> New Article
+          </Button>
+        </div>
+
+        {/* Grid */}
+        {loading ? (
+          <LoadingSpinner text="Loading articles studio..." />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {safeArticles.map((art) => (
+              <div
+                key={art.id}
+                className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl overflow-hidden flex flex-col justify-between transition-all hover:border-slate-300 dark:hover:border-slate-700"
+              >
+                <div>
+                  <img
+                    src={art.thumbnail_url || 'https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?auto=format&fit=crop&q=80&w=600'}
+                    alt={art.title}
+                    className="w-full h-40 object-cover"
+                  />
+                  <div className="p-5 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <Badge variant="warning" size="xs">
+                        {art.category?.name || 'Legal Guide'}
+                      </Badge>
+                      <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono">
+                        <Clock className="w-3 h-3" /> {art.read_time_minutes} Mins
+                      </span>
+                    </div>
+
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2 font-serif">{art.title}</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">{art.excerpt}</p>
+                  </div>
+                </div>
+
+                <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Published
+                  </span>
+                  <a
+                    href={`/articles/${art.slug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                  >
+                    Read Public Article →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Modal */}
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          title="Publish New Legal Article"
+          maxWidth="max-w-2xl"
+        >
+          <form onSubmit={handleCreate} className="space-y-4 text-xs pt-2">
+            <FormField
+              label="Article Title"
+              name="title"
+              placeholder="e.g. Landmark Precedents on Anticipatory Bail in India"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField
+                label="Legal Category"
+                name="categoryId"
+                as="select"
+                options={categories.map((c) => ({ label: c.name, value: c.id }))}
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
+                required
+              />
+
+              <FormField
+                label="Read Time (Minutes)"
+                name="readTime"
+                type="number"
+                value={readTime}
+                onChange={(e) => setReadTime(e.target.value)}
+              />
+            </div>
+
+            <FormField
+              label="Thumbnail Image URL"
+              name="thumbnailUrl"
+              placeholder="https://images.unsplash.com/..."
+              value={thumbnailUrl}
+              onChange={(e) => setThumbnailUrl(e.target.value)}
+            />
+
+            <FormField
+              label="Short Summary / Excerpt"
+              name="excerpt"
+              placeholder="Brief 2-sentence summary for previews..."
+              value={excerpt}
+              onChange={(e) => setExcerpt(e.target.value)}
+              required
+            />
+
+            <FormField
+              label="Article Content (Markdown Supported)"
+              name="contentMarkdown"
+              as="textarea"
+              rows={8}
+              placeholder="Full article content with headings, statutory sections, and case citations..."
+              value={contentMarkdown}
+              onChange={(e) => setContentMarkdown(e.target.value)}
+              required
+            />
+
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+              <Button type="button" onClick={() => setModalOpen(false)} variant="secondary" size="sm">
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary" size="sm" className="font-bold">
+                Publish Article
+              </Button>
+            </div>
+          </form>
+        </Modal>
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default AdminArticles;

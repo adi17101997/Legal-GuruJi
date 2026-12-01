@@ -1,0 +1,334 @@
+{
+  "laws": [
+    {
+      "title": "The Bharatiya Nyaya Sanhita, 2023",
+      "short_name": "BNS 2023",
+      "slug": "bharatiya-nyaya-sanhita-2023",
+      "year": 2023,
+      "category_slug": "criminal-law",
+      "chapters": [
+        { "chapter_number": "VI", "chapter_type": "CHAPTER", "title": "Of Offences Affecting the Human Body", "order_index": 6 },
+        { "chapter_number": "XVII", "chapter_type": "CHAPTER", "title": "Of Offences Against Property", "order_index": 17 }
+      ],
+      "sections": [
+        {
+          "chapter_number": "VI",
+          "section_number": "101",
+          "content_type": "SECTION",
+          "title": "Murder",
+          "hindi_title": "हत्या",
+          "statutory_text": "Except in the cases hereinafter excepted, culpable homicide is murder— (a) if the act by which the death is caused is done with the intention of causing death; or (b) if it is done with the intention of causing such bodily injury as the offender knows to be likely to cause the death of the person to whom the harm is caused; or (c) if it is done with the intention of causing bodily injury to any person and the bodily injury intended to be inflicted is sufficient in the ordinary course of nature to cause death; or (d) if the person committing the act knows that it is so imminently dangerous that it must, in all probability, cause death, or such bodily injury as is likely to cause death, and commits such act without any excuse for incurring the risk of causing death or such injury as aforesaid.",
+          "hindi_statutory_text": "इसमें इसके पश्चात् अपवादित दशाओं के सिवाय, आपराधिक मानव वध हत्या है, यदि वह कार्य जिसके द्वारा मृत्यु कारित की जाती है, मृत्यु कारित करने के आशय से किया गया हो...",
+          "provisos": ["Exception 1: Grave and sudden provocation", "Exception 2: Exceeding right of private defence in good faith", "Exception 4: Sudden fight without premeditation"],
+          "explanations": ["Knowledge of special vulnerability of the victim converts culpable homicide into murder under clause (b)."],
+          "illustrations": ["A shoots Z with the intention of killing him. Z dies in consequence. A commits murder."],
+          "layman_explanation": "Defines when causing someone's death legally amounts to Murder (intentional killing or knowingly inflicting a fatal injury), corresponding to erstwhile IPC Section 300.",
+          "punishment_or_remedy": "Punishable under BNS Section 103 (Death or Imprisonment for life, and fine).",
+          "triable_by_court": "Court of Session",
+          "is_cognizable": true,
+          "is_bailable": false,
+          "is_compoundable": false,
+          "order_index": 101
+        },
+        {
+          "chapter_number": "VI",
+          "section_number": "103",
+          "content_type": "SECTION",
+          "title": "Punishment for murder (including Mob Lynching)",
+          "hindi_title": "हत्या के लिए दंड (मॉब लिंचिंग सहित)",
+          "statutory_text": "(1) Whoever commits murder shall be punished with death or imprisonment for life, and shall also be liable to fine. (2) When a group of five or more persons acting in concert commits murder on the ground of race, caste or community, sex, place of birth, language, personal belief or any other similar ground each member of such group shall be punished with death or with imprisonment for life, and shall also be liable to fine.",
+          "hindi_statutory_text": "(1) जो कोई हत्या करेगा, वह मृत्यु से, या आजीवन कारावास से दंडित किया जाएगा और जुर्माने का भी दायी होगा। (2) जब पांच या अधिक व्यक्तियों का समूह...",
+          "layman_explanation": "Prescribes death or life imprisonment for murder (formerly IPC 302) and introduces Section 103(2) specifically penalizing mob lynching by 5 or more persons.",
+          "punishment_or_remedy": "Death or Imprisonment for Life + Fine",
+          "triable_by_court": "Court of Session",
+          "is_cognizable": true,
+          "is_bailable": false,
+          "is_compoundable": false,
+          "order_index": 103
+        },
+        {
+          "chapter_number": "XVII",
+          "section_number": "318",
+          "content_type": "SECTION",
+          "title": "Cheating",
+          "hindi_title": "छल",
+          "statutory_text": "(1) Whoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, or intentionally induces the person so deceived to do or omit to do anything which he would not do or omit if he were not so deceived, and which act or omission causes or is likely to cause damage or harm to that person in body, mind, reputation or property, is said to cheat.",
+          "layman_explanation": "Replaces IPC Sections 415 and 420. Covers dishonestly deceiving someone into handing over money, property, or signing a valuable security.",
+          "punishment_or_remedy": "Up to 3–7 years imprisonment + fine depending on sub-section.",
+          "triable_by_court": "Magistrate of the First Class",
+          "is_cognizable": true,
+          "is_bailable": false,
+          "is_compoundable": true,
+          "order_index": 318
+        }
+      ],
+      "amendments": [
+        {
+          "amending_act_title": "Bharatiya Nyaya Sanhita Enforcement Notification (S.O. 850(E))",
+          "effective_date": "2024-07-01",
+          "summary": "Brought BNS 2023 into force across India (excluding Sec 106(2) hit-and-run provision).",
+          "affected_sections": ["1-358"]
+        }
+      ]
+    },
+    {
+      "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "short_name": "BNSS 2023",
+      "slug": "bharatiya-nagarik-suraksha-sanhita-2023",
+      "year": 2023,
+      "category_slug": "criminal-law",
+      "chapters": [
+        { "chapter_number": "XIII", "chapter_type": "CHAPTER", "title": "Information to the Police and Their Powers to Investigate", "order_index": 13 },
+        { "chapter_number": "XXXV", "chapter_type": "CHAPTER", "title": "Provisions as to Bail and Bonds", "order_index": 35 }
+      ],
+      "sections": [
+        {
+          "chapter_number": "XIII",
+          "section_number": "173",
+          "content_type": "SECTION",
+          "title": "Information in cognizable cases (FIR, Zero FIR & e-FIR)",
+          "hindi_title": "संज्ञेय मामलों में इत्तिला (एफआईआर, जीरो एफआईआर और ई-एफआईआर)",
+          "statutory_text": "(1) Every information relating to the commission of a cognizable offence, irrespective of the area where the offence is committed, may be given orally or by electronic communication to an officer in charge of a police station...",
+          "layman_explanation": "Replaces CrPC Section 154. Statutorily mandates Zero FIR (police cannot refuse an FIR due to jurisdiction) and allows electronic e-FIRs signed within 3 days.",
+          "punishment_or_remedy": "Citizen can approach SP or Judicial Magistrate under Sec 175(3) if police refuse FIR.",
+          "is_cognizable": true,
+          "state_amendments": {
+            "IN-MH": "Maharashtra Police e-portal integration for e-FIR verification.",
+            "IN-DL": "Delhi Police Zero FIR & CCTNS electronic acknowledgement workflow."
+          },
+          "order_index": 173
+        },
+        {
+          "chapter_number": "XXXV",
+          "section_number": "482",
+          "content_type": "SECTION",
+          "title": "Direction for grant of bail to person apprehending arrest (Anticipatory Bail)",
+          "hindi_title": "गिरफ्तारी की आशंका वाले व्यक्ति को जमानत देने का निदेश",
+          "statutory_text": "(1) When any person has reason to believe that he may be arrested on an accusation of having committed a non-bailable offence, he may apply to the High Court or the Court of Session for a direction under this section; and that Court may, if it thinks fit, direct that in the event of such arrest, he shall be released on bail.",
+          "layman_explanation": "Replaces CrPC Section 438. Allows a person fearing arrest in a non-bailable case to seek pre-arrest (anticipatory) bail from the Sessions Court or High Court.",
+          "state_amendments": {
+            "IN-UP": "Uttar Pradesh State Amendment (Act 4 of 2019): Anticipatory bail restricted for certain offences under POCSO/NDPS/death penalty cases.",
+            "IN-MH": "Maharashtra State Amendment: Presence of applicant may be directed at final hearing."
+          },
+          "order_index": 482
+        }
+      ]
+    },
+    {
+      "title": "The Bharatiya Sakshya Adhiniyam, 2023",
+      "short_name": "BSA 2023",
+      "slug": "bharatiya-sakshya-adhiniyam-2023",
+      "year": 2023,
+      "category_slug": "criminal-law",
+      "sections": [
+        {
+          "section_number": "63",
+          "content_type": "SECTION",
+          "title": "Admissibility of electronic records",
+          "hindi_title": "इलेक्ट्रॉनिक अभिलेखों की ग्राह्यता",
+          "statutory_text": "(1) Notwithstanding anything contained in this Adhiniyam, any information contained in an electronic record which is printed on paper, stored, recorded or copied in optical or magnetic media or semiconductor memory which is produced by a computer or any communication device... shall be deemed to be also a document...",
+          "layman_explanation": "Replaces Section 65B of the Indian Evidence Act. Requires a prescribed certificate (signed by the device operator + an expert) for WhatsApp chats, emails, CCTV, or server logs to be admissible in court.",
+          "order_index": 63
+        }
+      ]
+    },
+    {
+      "title": "The Indian Evidence Act, 1872",
+      "short_name": "IEA 1872",
+      "slug": "indian-evidence-act-1872",
+      "year": 1872,
+      "category_slug": "criminal-law",
+      "sections": [
+        {
+          "section_number": "65B",
+          "content_type": "SECTION",
+          "title": "Admissibility of electronic records",
+          "statutory_text": "Notwithstanding anything contained in this Act, any information contained in an electronic record which is printed on a paper, stored, recorded or copied in optical or magnetic media produced by a computer...",
+          "layman_explanation": "Legacy provision requiring a Section 65B(4) certificate for secondary electronic evidence in pre-July 2024 trials.",
+          "order_index": 65
+        }
+      ]
+    },
+    {
+      "title": "The Code of Criminal Procedure, 1973",
+      "short_name": "CrPC 1973",
+      "slug": "the-code-of-criminal-procedure-1973",
+      "year": 1973,
+      "category_slug": "criminal-law",
+      "sections": [
+        {
+          "section_number": "154",
+          "content_type": "SECTION",
+          "title": "Information in cognizable cases (FIR)",
+          "statutory_text": "Every information relating to the commission of a cognizable offence, if given orally to an officer in charge of a police station, shall be reduced to writing by him or under his direction...",
+          "layman_explanation": "Legacy CrPC provision for mandatory registration of First Information Report (FIR) in cognizable offences; now replaced by BNSS Section 173.",
+          "state_amendments": {
+            "IN-TN": "Tamil Nadu Police Standing Order integration for CSR & FIR tracking.",
+            "IN-KA": "Karnataka e-Lost and Police IT citizen FIR acknowledgement."
+          },
+          "order_index": 154
+        }
+      ]
+    },
+    {
+      "title": "The Indian Penal Code, 1860",
+      "short_name": "IPC 1860",
+      "slug": "the-indian-penal-code-1860",
+      "year": 1860,
+      "category_slug": "criminal-law",
+      "sections": [
+        {
+          "section_number": "302",
+          "content_type": "SECTION",
+          "title": "Punishment for murder",
+          "statutory_text": "Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.",
+          "layman_explanation": "Legacy IPC section prescribing punishment for murder for offences committed prior to 1 July 2024; replaced by BNS Section 103.",
+          "is_cognizable": true,
+          "is_bailable": false,
+          "is_compoundable": false,
+          "order_index": 302
+        },
+        {
+          "section_number": "420",
+          "content_type": "SECTION",
+          "title": "Cheating and dishonestly inducing delivery of property",
+          "statutory_text": "Whoever cheats and thereby dishonestly induces the person deceived to deliver any property to any person... shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.",
+          "layman_explanation": "Legacy IPC section for aggravated cheating; replaced by BNS Section 318(4).",
+          "is_cognizable": true,
+          "is_bailable": false,
+          "is_compoundable": true,
+          "order_index": 420
+        }
+      ]
+    },
+    {
+      "title": "The Aircraft Act, 1934",
+      "short_name": "Aircraft Act 1934",
+      "slug": "aircraft-act-1934",
+      "year": 1934,
+      "category_slug": "aviation-maritime-law",
+      "sections": [
+        {
+          "section_number": "5",
+          "content_type": "SECTION",
+          "title": "Power of Central Government to make rules",
+          "statutory_text": "The Central Government may, by notification in the Official Gazette, make rules regulating the manufacture, possession, use, operation, sale, import or export of any aircraft.",
+          "layman_explanation": "Legacy rule-making power for civil aviation in India, now superseded by Bharatiya Vayuyan Adhiniyam, 2024.",
+          "order_index": 5
+        }
+      ]
+    },
+    {
+      "title": "The Bharatiya Vayuyan Adhiniyam, 2024",
+      "short_name": "Bharatiya Vayuyan Adhiniyam 2024",
+      "slug": "bharatiya-vayuyan-adhiniyam-2024",
+      "year": 2024,
+      "category_slug": "aviation-maritime-law",
+      "sections": [
+        {
+          "section_number": "10",
+          "content_type": "SECTION",
+          "title": "Power of Central Government to make rules for civil aviation",
+          "statutory_text": "The Central Government may, by notification in the Official Gazette, make rules for carrying out the purposes of this Act, including aircraft design, manufacture, maintenance, and safety.",
+          "layman_explanation": "Modern statutory empowerment for DGCA/BCAS/AAIB civil aviation regulations replacing Section 5 of the Aircraft Act, 1934.",
+          "order_index": 10
+        }
+      ]
+    },
+    {
+      "title": "The Foreigners Act, 1946",
+      "short_name": "Foreigners Act 1946",
+      "slug": "foreigners-act-1946",
+      "year": 1946,
+      "category_slug": "citizenship-law",
+      "sections": [
+        {
+          "section_number": "3",
+          "content_type": "SECTION",
+          "title": "Power to make orders",
+          "statutory_text": "The Central Government may by order make provision, either generally or with respect to all foreigners or with respect to any particular foreigner, for prohibiting, regulating or restricting the entry of foreigners into India...",
+          "layman_explanation": "Legacy power to regulate entry and stay of foreign nationals, replaced by the Immigration and Foreigners Act, 2025.",
+          "order_index": 3
+        }
+      ]
+    },
+    {
+      "title": "The Immigration and Foreigners Act, 2025",
+      "short_name": "Immigration & Foreigners Act 2025",
+      "slug": "immigration-and-foreigners-act-2025",
+      "year": 2025,
+      "category_slug": "citizenship-law",
+      "sections": [
+        {
+          "section_number": "3",
+          "content_type": "SECTION",
+          "title": "Requirement of valid passport, travel document and visa",
+          "statutory_text": "No foreigner shall enter into, stay in, or depart from India without a valid passport or other travel document and a valid visa, unless exempted by the Central Government.",
+          "layman_explanation": "Unified statutory mandate governing passports, visas, and carrier obligations across India.",
+          "order_index": 3
+        }
+      ]
+    }
+  ],
+  "checklists": [
+    {
+      "title": "Filing an FIR / Zero FIR / e-FIR under BNSS Section 173",
+      "slug": "filing-fir-zero-fir-bnss-173",
+      "category_slug": "criminal-law",
+      "summary": "Step-by-step citizen guide to registering a First Information Report at any police station in India regardless of territorial jurisdiction.",
+      "applicable_laws": ["BNSS 2023 Sec 173", "BNSS 2023 Sec 175(3)"],
+      "estimated_timeline": "Immediate (e-FIR signature within 3 days)",
+      "required_documents": ["Written complaint or electronic submission", "Government ID proof", "Supporting evidence (screenshots, medical report, CCTV)"],
+      "steps": [
+        { "step": 1, "title": "Report at nearest police station or e-portal", "detail": "For any cognizable offence, approach any police station (Zero FIR) or submit an e-FIR." },
+        { "step": 2, "title": "Verify & sign the recorded statement", "detail": "Read the recorded FIR carefully; for e-FIR, sign within 3 days to activate formal investigation." },
+        { "step": 3, "title": "Collect free copy of FIR", "detail": "Under BNSS Sec 173(2), the informant is entitled to a free copy of the FIR immediately." },
+        { "step": 4, "title": "Remedy on refusal", "detail": "Send written substance to the Superintendent of Police (Sec 173(4)), and if still unacted, file an application before the Judicial Magistrate under Sec 175(3)." }
+      ]
+    },
+    {
+      "title": "Sending a Section 138 NI Act Cheque Bounce Legal Notice",
+      "slug": "section-138-ni-act-cheque-bounce-notice",
+      "category_slug": "banking-law",
+      "summary": "Mandatory statutory timeline for recovering dishonoured cheque amounts through criminal complaint.",
+      "applicable_laws": ["Negotiable Instruments Act 1881 Sec 138", "NI Act Sec 142"],
+      "estimated_timeline": "30 days (Notice) + 15 days (Cure) + 30 days (Filing)",
+      "required_documents": ["Original dishonoured cheque", "Bank Return Memo with date & reason", "Proof of underlying debt/invoice", "Speed Post / Registered AD receipt"],
+      "steps": [
+        { "step": 1, "title": "Obtain Bank Return Memo", "detail": "Ensure cheque was presented within 3 months of its date and collect the official dishonour memo." },
+        { "step": 2, "title": "Serve Statutory Demand Notice within 30 days", "detail": "Send a written notice demanding payment within 30 days of receiving the Bank Return Memo." },
+        { "step": 3, "title": "Wait 15-day statutory cure period", "detail": "Allow the drawer 15 days from receipt of notice to make payment." },
+        { "step": 4, "title": "File Magistrate Complaint within 30 days", "detail": "If unpaid after 15 days, file a complaint before the Judicial Magistrate within the next 30 days." }
+      ]
+    },
+    {
+      "title": "Filing an RTI Application under the Right to Information Act, 2005",
+      "slug": "filing-rti-application-2005",
+      "category_slug": "rti-transparency",
+      "summary": "How any Indian citizen can request official records from a Central or State Public Authority.",
+      "applicable_laws": ["RTI Act 2005 Sec 6", "RTI Act 2005 Sec 7", "RTI Act 2005 Sec 19"],
+      "estimated_timeline": "30 days (48 hours if life or liberty is involved)",
+      "required_documents": ["Concise list of questions/records sought", "₹10 application fee (IPO/Court Fee Stamp/Online)", "BPL card (if claiming fee exemption)"],
+      "steps": [
+        { "step": 1, "title": "Identify the Public Information Officer (PIO)", "detail": "Use rtionline.gov.in for Central ministries or state RTI portals." },
+        { "step": 2, "title": "Draft specific, factual queries", "detail": "Ask for certified copies of documents, file notings, or inspection rather than 'why' questions." },
+        { "step": 3, "title": "Track 30-day statutory deadline", "detail": "PIO must reply within 30 days (or 48 hours for life/liberty)." },
+        { "step": 4, "title": "File First & Second Appeal", "detail": "If no reply or unsatisfactory reply, file First Appeal within 30 days, then Second Appeal to CIC/SIC within 90 days." }
+      ]
+    },
+    {
+      "title": "Filing a Consumer Complaint via e-Daakhil (CPA 2019)",
+      "slug": "consumer-complaint-edaakhil-cpa-2019",
+      "category_slug": "consumer-law",
+      "summary": "File a complaint for defective goods, service deficiency, or e-commerce fraud before District, State, or National Consumer Commissions.",
+      "applicable_laws": ["Consumer Protection Act 2019 Sec 34, 35, 47, 58"],
+      "estimated_timeline": "2-year limitation from cause of action",
+      "required_documents": ["Tax invoice / payment receipt", "Warranty card / agreement", "Prior written complaint / email to seller", "Index & affidavit"],
+      "steps": [
+        { "step": 1, "title": "Send written grievance to seller/service provider", "detail": "Create a paper trail before approaching the Consumer Commission." },
+        { "step": 2, "title": "Determine pecuniary jurisdiction", "detail": "District Commission: up to ₹50 lakh; State: ₹50 lakh–₹2 crore; National: above ₹2 crore." },
+        { "step": 3, "title": "Upload complaint on e-Daakhil / e-Jagriti", "detail": "File online from your place of residence or work." }
+      ]
+    }
+  ]
+}

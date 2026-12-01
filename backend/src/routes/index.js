@@ -1,0 +1,43 @@
+const express = require('express');
+const router = express.Router();
+
+const authRoutes = require('./auth.routes');
+const founderRoutes = require('./founder.routes');
+const advocateRoutes = require('./advocate.routes');
+const categoryRoutes = require('./category.routes');
+const lawRoutes = require('./law.routes');
+const sectionRoutes = require('./section.routes');
+const articleRoutes = require('./article.routes');
+const searchRoutes = require('./search.routes');
+const legalRequestRoutes = require('./legalRequest.routes');
+const caseRoutes = require('./case.routes');
+const appointmentRoutes = require('./appointment.routes');
+const documentRoutes = require('./document.routes');
+const settingsRoutes = require('./settings.routes');
+const adminRoutes = require('./admin.routes');
+const contactRoutes = require('./contact.routes');
+const courseRoutes = require('./course.routes');
+const panIndiaRoutes = require('./panIndia.routes');
+
+router.use('/auth', authRoutes);
+router.use('/founder', founderRoutes);
+router.use('/advocates', advocateRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/legal-categories', categoryRoutes);
+router.use('/laws', lawRoutes);
+router.use('/sections', sectionRoutes);
+router.use('/articles', articleRoutes);
+router.use('/courses', courseRoutes);
+router.use('/learning', courseRoutes);
+router.use('/legal-search', searchRoutes);
+router.use('/search', searchRoutes);
+router.use('/legal-requests', legalRequestRoutes);
+router.use('/cases', caseRoutes);
+router.use('/appointments', appointmentRoutes);
+router.use('/documents', documentRoutes);
+router.use('/settings', settingsRoutes);
+router.use('/admin', adminRoutes);
+router.use('/contact', contactRoutes);
+router.use('/pan-india', panIndiaRoutes);
+
+module.exports = router;

@@ -1,0 +1,366 @@
+{
+  "crosswalks": [
+    { "source_law_slug": "the-indian-penal-code-1860", "source_section": "302", "target_law_slug": "bharatiya-nyaya-sanhita-2023", "target_section": "103", "relation_type": "REPLACED_BY", "notes": "IPC Sec 302 (Punishment for Murder) is replaced by BNS Sec 103 (with added Sub-sec (2) on mob lynching)." },
+    { "source_law_slug": "bharatiya-nyaya-sanhita-2023", "source_section": "103", "target_law_slug": "the-indian-penal-code-1860", "target_section": "302", "relation_type": "REPLACES", "notes": "BNS Sec 103 replaces IPC Sec 302." },
+    { "source_law_slug": "the-indian-penal-code-1860", "source_section": "420", "target_law_slug": "bharatiya-nyaya-sanhita-2023", "target_section": "318", "relation_type": "REPLACED_BY", "notes": "IPC Sec 415/420 (Cheating) consolidated into BNS Sec 318." },
+    { "source_law_slug": "bharatiya-nyaya-sanhita-2023", "source_section": "318", "target_law_slug": "the-indian-penal-code-1860", "target_section": "420", "relation_type": "REPLACES", "notes": "BNS Sec 318 replaces IPC Sec 420." },
+    { "source_law_slug": "the-code-of-criminal-procedure-1973", "source_section": "154", "target_law_slug": "bharatiya-nagarik-suraksha-sanhita-2023", "target_section": "173", "relation_type": "REPLACED_BY", "notes": "CrPC Sec 154 (FIR) is replaced by BNSS Sec 173 (adding Zero FIR & e-FIR)." },
+    { "source_law_slug": "bharatiya-nagarik-suraksha-sanhita-2023", "source_section": "173", "target_law_slug": "the-code-of-criminal-procedure-1973", "target_section": "154", "relation_type": "REPLACES", "notes": "BNSS Sec 173 replaces CrPC Sec 154." },
+    { "source_law_slug": "indian-evidence-act-1872", "source_section": "65B", "target_law_slug": "bharatiya-sakshya-adhiniyam-2023", "target_section": "63", "relation_type": "REPLACED_BY", "notes": "IEA Sec 65B (Electronic Evidence) is replaced by BSA Sec 63." },
+    { "source_law_slug": "bharatiya-sakshya-adhiniyam-2023", "source_section": "63", "target_law_slug": "indian-evidence-act-1872", "target_section": "65B", "relation_type": "REPLACES", "notes": "BSA Sec 63 replaces IEA Sec 65B." },
+    { "source_law_slug": "aircraft-act-1934", "source_section": "5", "target_law_slug": "bharatiya-vayuyan-adhiniyam-2024", "target_section": "10", "relation_type": "REPLACED_BY", "notes": "Aircraft Act Sec 5 replaced by Bharatiya Vayuyan Adhiniyam Sec 10." },
+    { "source_law_slug": "foreigners-act-1946", "source_section": "3", "target_law_slug": "immigration-and-foreigners-act-2025", "target_section": "3", "relation_type": "REPLACED_BY", "notes": "Foreigners Act Sec 3 superseded by Immigration & Foreigners Act 2025 Sec 3." }
+  ],
+  "judgments": [
+    {
+      "case_title": "Kesavananda Bharati v. State of Kerala",
+      "slug": "kesavananda-bharati-v-state-of-kerala-1973",
+      "scc_air_citation": "(1973) 4 SCC 225",
+      "court_code": "SCI",
+      "bench_strength": "13-Judge Constitution Bench",
+      "judgment_date": "1973-04-24",
+      "ratio_decidendi": "Parliament's power to amend the Constitution under Article 368 does not extend to altering or destroying its Basic Structure.",
+      "layman_takeaway": "Even a constitutional amendment cannot strip away democracy, secularism, judicial review, or fundamental freedoms.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "the-constitution-of-india-1950", "section_number": "368", "relevance_note": "Established Basic Structure Doctrine" }]
+    },
+    {
+      "case_title": "Maneka Gandhi v. Union of India",
+      "slug": "maneka-gandhi-v-union-of-india-1978",
+      "scc_air_citation": "(1978) 1 SCC 248",
+      "court_code": "SCI",
+      "bench_strength": "7-Judge Bench",
+      "judgment_date": "1978-01-25",
+      "ratio_decidendi": "Procedure established by law under Article 21 must be fair, just, and reasonable, not arbitrary or oppressive; Articles 14, 19, and 21 form a Golden Triangle.",
+      "layman_takeaway": "Any law restricting personal liberty or travel must follow fair procedure and natural justice.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "the-constitution-of-india-1950", "section_number": "21", "relevance_note": "Expanded Article 21 to substantive due process" }]
+    },
+    {
+      "case_title": "Justice K.S. Puttaswamy (Retd.) v. Union of India",
+      "slug": "ks-puttaswamy-v-union-of-india-2017",
+      "scc_air_citation": "(2017) 10 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "9-Judge Constitution Bench",
+      "judgment_date": "2017-08-24",
+      "ratio_decidendi": "The Right to Privacy is an intrinsic part of the Right to Life and Personal Liberty under Article 21 and Part III freedoms.",
+      "layman_takeaway": "Every citizen has a fundamental constitutional right to informational, bodily, and personal privacy.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "the-constitution-of-india-1950", "section_number": "21", "relevance_note": "Right to Privacy recognized as Fundamental Right" }]
+    },
+    {
+      "case_title": "Lalita Kumari v. Government of Uttar Pradesh",
+      "slug": "lalita-kumari-v-govt-of-up-2013",
+      "scc_air_citation": "(2014) 2 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2013-11-12",
+      "ratio_decidendi": "Registration of FIR is mandatory under CrPC Section 154 if the information discloses commission of a cognizable offence; no preliminary inquiry is permissible except in limited categories.",
+      "layman_takeaway": "Police must register your FIR immediately when a cognizable crime is reported.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [
+        { "law_slug": "the-code-of-criminal-procedure-1973", "section_number": "154", "relevance_note": "Mandatory FIR registration rule" },
+        { "law_slug": "bharatiya-nagarik-suraksha-sanhita-2023", "section_number": "173", "relevance_note": "Applies to BNSS Sec 173 FIR obligations" }
+      ]
+    },
+    {
+      "case_title": "Arnesh Kumar v. State of Bihar",
+      "slug": "arnesh-kumar-v-state-of-bihar-2014",
+      "scc_air_citation": "(2014) 8 SCC 273",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "2014-07-02",
+      "ratio_decidendi": "Police cannot automatically arrest in offences punishable with imprisonment up to 7 years without recording reasons under Sec 41 CrPC / Sec 35 BNSS and serving a notice of appearance.",
+      "layman_takeaway": "Protects citizens from arbitrary arrest in offences carrying up to 7 years punishment.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "bharatiya-nagarik-suraksha-sanhita-2023", "section_number": "173", "relevance_note": "Arrest safeguards post-FIR" }]
+    },
+    {
+      "case_title": "D.K. Basu v. State of West Bengal",
+      "slug": "dk-basu-v-state-of-west-bengal-1997",
+      "scc_air_citation": "(1997) 1 SCC 416",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "1996-12-18",
+      "ratio_decidendi": "Laid down 11 mandatory arrest and detention guidelines including arrest memo, family intimation, medical examination, and lawyer access.",
+      "layman_takeaway": "Every arrested person has strict legal safeguards against custodial violence and secret detention.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "the-constitution-of-india-1950", "section_number": "22", "relevance_note": "Constitutional safeguards on arrest" }]
+    },
+    {
+      "case_title": "Bachan Singh v. State of Punjab",
+      "slug": "bachan-singh-v-state-of-punjab-1980",
+      "scc_air_citation": "(1980) 2 SCC 684",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "1980-05-09",
+      "ratio_decidendi": "Upheld constitutionality of the death penalty but restricted it strictly to the 'rarest of rare' cases where life imprisonment is unquestionably foreclosed.",
+      "layman_takeaway": "Death penalty in India can only be awarded in the rarest of rare murder cases.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [
+        { "law_slug": "the-indian-penal-code-1860", "section_number": "302", "relevance_note": "Rarest of rare sentencing doctrine" },
+        { "law_slug": "bharatiya-nyaya-sanhita-2023", "section_number": "103", "relevance_note": "Applies to BNS Sec 103 sentencing" }
+      ]
+    },
+    {
+      "case_title": "Anvar P.V. v. P.K. Basheer",
+      "slug": "anvar-pv-v-pk-basheer-2014",
+      "scc_air_citation": "(2014) 10 SCC 473",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "2014-09-18",
+      "ratio_decidendi": "Secondary electronic evidence is inadmissible unless accompanied by a mandatory certificate under Section 65B(4) of the Evidence Act.",
+      "layman_takeaway": "Printouts of emails, CCTV, or WhatsApp chats need a formal certificate to be accepted as court evidence.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [
+        { "law_slug": "indian-evidence-act-1872", "section_number": "65B", "relevance_note": "Mandatory Sec 65B(4) certificate" },
+        { "law_slug": "bharatiya-sakshya-adhiniyam-2023", "section_number": "63", "relevance_note": "Carried forward into BSA Sec 63" }
+      ]
+    },
+    {
+      "case_title": "Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal",
+      "slug": "arjun-panditrao-khotkar-2020",
+      "scc_air_citation": "(2020) 7 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "2020-07-14",
+      "ratio_decidendi": "Clarified that a Section 65B(4) certificate is a condition precedent for secondary electronic evidence, unless the original device itself is produced.",
+      "layman_takeaway": "If you bring the original phone/laptop to court, no certificate is needed; for copies, the certificate is mandatory.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "bharatiya-sakshya-adhiniyam-2023", "section_number": "63", "relevance_note": "Primary vs secondary electronic evidence" }]
+    },
+    {
+      "case_title": "Sushila Aggarwal v. State (NCT of Delhi)",
+      "slug": "sushila-aggarwal-v-state-nct-delhi-2020",
+      "scc_air_citation": "(2020) 5 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2020-01-29",
+      "ratio_decidendi": "Anticipatory bail granted by a court need not be limited to a fixed time period and can normally continue till the end of the trial.",
+      "layman_takeaway": "Anticipatory bail does not automatically expire when a chargesheet is filed.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "bharatiya-nagarik-suraksha-sanhita-2023", "section_number": "482", "relevance_note": "Duration of anticipatory bail" }]
+    },
+    {
+      "case_title": "Vishaka v. State of Rajasthan",
+      "slug": "vishaka-v-state-of-rajasthan-1997",
+      "scc_air_citation": "(1997) 6 SCC 241",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "1997-08-13",
+      "ratio_decidendi": "Laid down binding workplace sexual harassment guidelines under Articles 14, 15, 19, and 21, later codified as the POSH Act 2013.",
+      "layman_takeaway": "Every workplace must provide a safe environment and an Internal Committee to redress sexual harassment.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "M.C. Mehta v. Union of India (Oleum Gas Leak)",
+      "slug": "mc-mehta-v-union-of-india-1987",
+      "scc_air_citation": "(1987) 1 SCC 395",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "1986-12-20",
+      "ratio_decidendi": "Evolved the rule of Absolute Liability for hazardous industries—enterprises engaged in dangerous activities are strictly liable without exceptions.",
+      "layman_takeaway": "Polluting or hazardous factories must pay full compensation for harm caused, with no legal excuses.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Vellore Citizens' Welfare Forum v. Union of India",
+      "slug": "vellore-citizens-welfare-forum-1996",
+      "scc_air_citation": "(1996) 5 SCC 647",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "1996-08-28",
+      "ratio_decidendi": "Incorporated Precautionary Principle and Polluter Pays Principle into Indian environmental jurisprudence under Article 21.",
+      "layman_takeaway": "Polluters must pay both to compensate victims and to restore the damaged environment.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Navtej Singh Johar v. Union of India",
+      "slug": "navtej-singh-johar-v-union-of-india-2018",
+      "scc_air_citation": "(2018) 10 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2018-09-06",
+      "ratio_decidendi": "Decriminalized consensual adult same-sex relations by reading down Section 377 IPC as violative of Articles 14, 15, 19, and 21.",
+      "layman_takeaway": "Affirmed constitutional dignity, equality, and non-discrimination on the basis of sexual orientation.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Shreya Singhal v. Union of India",
+      "slug": "shreya-singhal-v-union-of-india-2015",
+      "scc_air_citation": "(2015) 5 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "2015-03-24",
+      "ratio_decidendi": "Struck down Section 66A of the IT Act 2000 as unconstitutionally vague and overbroad under Article 19(1)(a), and read down Section 79 intermediary liability.",
+      "layman_takeaway": "Online speech cannot be criminalized for merely being 'offensive', and platforms need a court/govt order before takedown.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "S.R. Bommai v. Union of India",
+      "slug": "sr-bommai-v-union-of-india-1994",
+      "scc_air_citation": "(1994) 3 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "9-Judge Constitution Bench",
+      "judgment_date": "1994-03-11",
+      "ratio_decidendi": "Presidential proclamation of President's Rule under Article 356 is subject to judicial review; federalism and secularism are part of the Basic Structure.",
+      "layman_takeaway": "The Central Government cannot arbitrarily dismiss an elected State Government.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Indra Sawhney v. Union of India",
+      "slug": "indra-sawhney-v-union-of-india-1992",
+      "scc_air_citation": "1992 Supp (3) SCC 217",
+      "court_code": "SCI",
+      "bench_strength": "9-Judge Constitution Bench",
+      "judgment_date": "1992-11-16",
+      "ratio_decidendi": "Upheld 27% OBC reservation subject to exclusion of the creamy layer and a general 50% ceiling on reservations.",
+      "layman_takeaway": "Established the creamy layer rule and 50% benchmark for public employment reservations.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Minerva Mills Ltd. v. Union of India",
+      "slug": "minerva-mills-v-union-of-india-1980",
+      "scc_air_citation": "(1980) 3 SCC 625",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "1980-07-31",
+      "ratio_decidendi": "Harmony and balance between Fundamental Rights (Part III) and Directive Principles (Part IV) is an essential feature of the Basic Structure.",
+      "layman_takeaway": "Parliament cannot give itself unlimited power to amend the Constitution.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Mohd. Ahmed Khan v. Shah Bano Begum",
+      "slug": "mohd-ahmed-khan-v-shah-bano-begum-1985",
+      "scc_air_citation": "(1985) 2 SCC 556",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "1985-04-23",
+      "ratio_decidendi": "Section 125 CrPC (now BNSS Sec 144) maintenance is a secular remedy applicable to divorced women of all religions.",
+      "layman_takeaway": "Any wife unable to maintain herself can claim statutory maintenance regardless of personal law.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Shayara Bano v. Union of India",
+      "slug": "shayara-bano-v-union-of-india-2017",
+      "scc_air_citation": "(2017) 9 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2017-08-22",
+      "ratio_decidendi": "Declared instant Triple Talaq (Talaq-e-Biddat) unconstitutional and manifestly arbitrary under Article 14.",
+      "layman_takeaway": "Instant triple talaq is legally void in India.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Vineeta Sharma v. Rakesh Sharma",
+      "slug": "vineeta-sharma-v-rakesh-sharma-2020",
+      "scc_air_citation": "(2020) 9 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "2020-08-11",
+      "ratio_decidendi": "Daughters have equal coparcenary rights by birth in Hindu Undivided Family property under Section 6 of the Hindu Succession (Amendment) Act 2005, regardless of whether the father was alive in 2005.",
+      "layman_takeaway": "Daughters have the exact same birthright to ancestral family property as sons.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Swiss Ribbons Pvt. Ltd. v. Union of India",
+      "slug": "swiss-ribbons-v-union-of-india-2019",
+      "scc_air_citation": "(2019) 4 SCC 17",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "2019-01-25",
+      "ratio_decidendi": "Upheld the constitutional validity of the Insolvency and Bankruptcy Code 2016 in its entirety.",
+      "layman_takeaway": "Confirmed IBC's time-bound corporate insolvency framework is constitutional.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Dashrath Rupsingh Rathod v. State of Maharashtra",
+      "slug": "dashrath-rupsingh-rathod-2014",
+      "scc_air_citation": "(2014) 9 SCC 129",
+      "court_code": "SCI",
+      "bench_strength": "3-Judge Bench",
+      "judgment_date": "2014-08-01",
+      "ratio_decidendi": "Clarified territorial jurisdiction for Section 138 NI Act cheque bounce complaints (later superseded by NI Amendment Act 2015).",
+      "layman_takeaway": "Cheque bounce cases can now be filed where the payee's bank branch is located.",
+      "status": "DISTINGUISHED"
+    },
+    {
+      "case_title": "Satender Kumar Antil v. CBI",
+      "slug": "satender-kumar-antil-v-cbi-2022",
+      "scc_air_citation": "(2022) 10 SCC 51",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "2022-07-11",
+      "ratio_decidendi": "Bail is the rule and jail is the exception; issued comprehensive guidelines for bail disposal and compliance with arrest safeguards.",
+      "layman_takeaway": "Courts must decide regular bail applications expeditiously without unnecessary pre-trial detention.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "M. Siddiq (Ram Janmabhumi Temple) v. Suresh Das",
+      "slug": "m-siddiq-ram-janmabhumi-2019",
+      "scc_air_citation": "(2020) 1 SCC 1",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2019-11-09",
+      "ratio_decidendi": "Decided title dispute on preponderance of probabilities in civil law and reaffirmed the Places of Worship Act 1991.",
+      "layman_takeaway": "Reaffirmed that civil property disputes are decided on evidentiary title and secular constitutional principles.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Association for Democratic Reforms v. Union of India (Electoral Bonds)",
+      "slug": "adr-v-union-of-india-electoral-bonds-2024",
+      "neutral_citation": "2024 INSC 113",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2024-02-15",
+      "ratio_decidendi": "Struck down the Electoral Bonds Scheme as violative of voters' right to information under Article 19(1)(a).",
+      "layman_takeaway": "Voters have a constitutional right to know who funds political parties.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Property Owners Association v. State of Maharashtra",
+      "slug": "property-owners-association-v-maharashtra-2024",
+      "neutral_citation": "2024 INSC 835",
+      "court_code": "SCI",
+      "bench_strength": "9-Judge Constitution Bench",
+      "judgment_date": "2024-11-05",
+      "ratio_decidendi": "Not every private property qualifies as a 'material resource of the community' under Article 39(b).",
+      "layman_takeaway": "Clarified constitutional limits on state acquisition of private property.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "State of Punjab v. Davinder Singh",
+      "slug": "state-of-punjab-v-davinder-singh-2024",
+      "neutral_citation": "2024 INSC 562",
+      "court_code": "SCI",
+      "bench_strength": "7-Judge Constitution Bench",
+      "judgment_date": "2024-08-01",
+      "ratio_decidendi": "Permitted sub-classification within Scheduled Castes/Scheduled Tribes for targeted affirmative action under Articles 14 and 16.",
+      "layman_takeaway": "States may further tailor reservation benefits to reach the most disadvantaged sub-groups.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "Cox and Kings Ltd. v. SAP India Pvt. Ltd.",
+      "slug": "cox-and-kings-v-sap-india-2023",
+      "neutral_citation": "2023 INSC 1051",
+      "court_code": "SCI",
+      "bench_strength": "5-Judge Constitution Bench",
+      "judgment_date": "2023-12-06",
+      "ratio_decidendi": "Upheld the Group of Companies doctrine in Indian arbitration law under Sections 2(1)(h) and 7 of the Arbitration and Conciliation Act 1996.",
+      "layman_takeaway": "Non-signatory group companies can be bound by an arbitration agreement if mutual intention is established.",
+      "status": "GOOD_LAW"
+    },
+    {
+      "case_title": "In Re: Directions in the Matter of Demolition of Structures",
+      "slug": "in-re-demolition-of-structures-2024",
+      "neutral_citation": "2024 INSC 866",
+      "court_code": "SCI",
+      "bench_strength": "2-Judge Bench",
+      "judgment_date": "2024-11-13",
+      "ratio_decidendi": "Executive cannot demolish properties merely because an owner is accused of a crime; mandatory 15-day prior show-cause notice and reasoned order required.",
+      "layman_takeaway": "Punitive 'bulldozer' demolitions without due process and prior notice are illegal across India.",
+      "status": "GOOD_LAW",
+      "mapped_sections": [{ "law_slug": "the-constitution-of-india-1950", "section_number": "21", "relevance_note": "Right to shelter & rule of law" }]
+    }
+  ]
+}

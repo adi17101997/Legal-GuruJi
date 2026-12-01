@@ -1,0 +1,17 @@
+{
+  "name": "legalguruji",
+  "version": "1.0.0",
+  "description": "Production-Ready Legal Services & Legal Education Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "npm run dev --prefix backend",
+    "client": "npm run dev --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "ingest": "npm run ingest --prefix backend",
+    "build": "npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

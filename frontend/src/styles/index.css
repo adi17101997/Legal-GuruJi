@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Dark Mode Default */
+  html.dark,
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  html.dark body {
+    @apply font-sans bg-slate-950 text-slate-100 antialiased;
+  }
+
+  /* Light Mode */
+  html.light,
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+  html.light body {
+    @apply font-sans bg-slate-50 text-slate-900 antialiased;
+  }
+
+  html.light .bg-slate-950 {
+    background-color: #f8fafc !important;
+  }
+  html.light .bg-slate-950\/98,
+  html.light .bg-slate-950\/90,
+  html.light .bg-slate-950\/80,
+  html.light .bg-slate-950\/60 {
+    background-color: #ffffff !important;
+  }
+  html.light .bg-slate-900,
+  html.light .bg-slate-900\/98,
+  html.light .bg-slate-900\/90,
+  html.light .bg-slate-900\/80,
+  html.light .bg-slate-900\/70,
+  html.light .bg-slate-900\/60,
+  html.light .bg-slate-900\/50,
+  html.light .bg-slate-900\/40 {
+    background-color: #ffffff !important;
+  }
+  html.light .hover\:bg-slate-900:hover,
+  html.light .hover\:bg-slate-850:hover,
+  html.light .hover\:bg-slate-800:hover {
+    background-color: #f1f5f9 !important;
+  }
+  html.light .border-slate-850,
+  html.light .border-slate-800,
+  html.light .border-slate-750,
+  html.light .border-slate-700 {
+    border-color: #e2e8f0 !important;
+  }
+  html.light .text-white {
+    color: #0f172a !important;
+  }
+  html.light .text-slate-100 {
+    color: #0f172a !important;
+  }
+  html.light .text-slate-200 {
+    color: #1e293b !important;
+  }
+  html.light .text-slate-300 {
+    color: #334155 !important;
+  }
+  html.light .text-slate-400 {
+    color: #64748b !important;
+  }
+  html.light input,
+  html.light textarea,
+  html.light select {
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  html.light input::placeholder,
+  html.light textarea::placeholder,
+  html.light select::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Universal Input Clarity & High-Contrast Typography */
+  input,
+  textarea,
+  select {
+    caret-color: #fbbf24; /* Amber-400 cursor */
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: #ffffff;
+  }
+
+  input::placeholder,
+  textarea::placeholder,
+  select::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+  }
+
+  /* Specific fix for autocomplete styles in Chrome/Edge/Safari */
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill,
+  .dark textarea:-webkit-autofill:hover,
+  .dark textarea:-webkit-autofill:focus,
+  .dark select:-webkit-autofill,
+  .dark select:-webkit-autofill:hover,
+  .dark select:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #090d16 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #fbbf24 !important;
+  }
+
+  .light input:-webkit-autofill,
+  .light input:-webkit-autofill:hover,
+  .light input:-webkit-autofill:focus,
+  .light textarea:-webkit-autofill,
+  .light textarea:-webkit-autofill:hover,
+  .light textarea:-webkit-autofill:focus,
+  .light select:-webkit-autofill,
+  .light select:-webkit-autofill:hover,
+  .light select:-webkit-autofill:focus {
+    -webkit-text-fill-color: #0f172a !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #d97706 !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-500/20 hover:from-amber-400 hover:to-amber-300 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-slate-200 border border-slate-750 font-semibold hover:bg-slate-800 hover:text-white active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-700 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 font-semibold hover:border-amber-500 hover:text-white active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500;
+  }
+
+  .card-premium {
+    @apply bg-slate-900/90 rounded-2xl border border-slate-800 shadow-2xl hover:border-amber-500/30 transition-all duration-300;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-750 bg-slate-950 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all text-sm font-medium;
+  }
+
+  .label-base {
+    @apply block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #020617;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -1,0 +1,35 @@
+const fs = require('fs');
+const path = require('path');
+
+// Complete constitutional articles mapping
+const partsInfo = [
+  { part: 'Preamble', title: 'Preamble — The Supreme Lex of India', desc: 'Solemn resolution of the People of India establishing a Sovereign Socialist Secular Democratic Republic.', order: 0 },
+  { part: 'Part I', title: 'The Union and its Territory (Articles 1 to 4)', desc: 'Name and territory of the Union, admission or establishment of new States, and boundary reorganization.', order: 1 },
+  { part: 'Part II', title: 'Citizenship (Articles 5 to 11)', desc: 'Citizenship at commencement of the Constitution, rights of migrants, single citizenship, and parliamentary regulation.', order: 2 },
+  { part: 'Part III', title: 'Fundamental Rights (Articles 12 to 35)', desc: 'Guarantees inalienable fundamental rights: Equality (14-18), Freedoms (19-22), Right against Exploitation (23-24), Religious Freedom (25-28), Cultural & Educational Rights (29-30), and Writs (32).', order: 3 },
+  { part: 'Part IV', title: 'Directive Principles of State Policy (Articles 36 to 51)', desc: 'Fundamental principles for state governance: social welfare, equal pay, free legal aid, Panchayats, uniform civil code, environmental protection, and separation of judiciary.', order: 4 },
+  { part: 'Part IVA', title: 'Fundamental Duties (Article 51A)', desc: 'Moral and civic obligations of every Indian citizen to uphold the Constitution, preserve national heritage, protect environment, and develop scientific temper.', order: 5 },
+  { part: 'Part V', title: 'The Union (Articles 52 to 151)', desc: 'The Union Executive (President, VP, PM & Cabinet, Attorney-General), Parliament (Lok Sabha & Rajya Sabha), President Ordinances (Art 123), Supreme Court of India (Arts 124-147), and CAG (Arts 148-151).', order: 6 },
+  { part: 'Part VI', title: 'The States (Articles 152 to 237)', desc: 'State Executive (Governor, CM & Cabinet, Advocate-General), State Legislature (Vidhan Sabha & Parishad), Governor Ordinances (Art 213), High Courts (Arts 214-231), and Subordinate Judiciary (Arts 233-237).', order: 7 },
+  { part: 'Part VII', title: 'The States in Part B of First Schedule (Repealed) (Article 238)', desc: 'Historical Part B States classification repealed by Constitution (Seventh Amendment) Act, 1956.', order: 8 },
+  { part: 'Part VIII', title: 'The Union Territories (Articles 239 to 242)', desc: 'Administration of Union territories, special provisions for National Capital Territory of Delhi (Art 239AA), and High Courts for UTs.', order: 9 },
+  { part: 'Part IX', title: 'The Panchayats (Articles 243 to 243-O)', desc: 'Constitutionalization of 3-tier local self-government (73rd Amendment): Gram Sabhas, Panchayat elections, reservation for women and SC/STs, and 11th Schedule powers.', order: 10 },
+  { part: 'Part IXA', title: 'The Municipalities (Articles 243P to 243ZG)', desc: 'Urban local governance (74th Amendment): Nagar Panchayats, Municipal Councils, Municipal Corporations, Wards Committees, and 12th Schedule development planning.', order: 11 },
+  { part: 'Part IXB', title: 'The Co-operative Societies (Articles 243ZH to 243ZT)', desc: 'Incorporation, autonomous functioning, democratic control, and professional management of co-operative societies (97th Amendment).', order: 12 },
+  { part: 'Part X', title: 'The Scheduled and Tribal Areas (Articles 244 to 244A)', desc: 'Administration of Fifth Schedule and Sixth Schedule tribal areas and Autonomous District Councils.', order: 13 },
+  { part: 'Part XI', title: 'Relations Between the Union and the States (Articles 245 to 263)', desc: 'Legislative Relations (Seventh Schedule Lists, Residuary Powers Art 248, Repugnancy Art 254) and Administrative Relations (Inter-State River Disputes Art 262, Inter-State Council Art 263).', order: 14 },
+  { part: 'Part XII', title: 'Finance, Property, Contracts and Suits (Articles 264 to 300A)', desc: 'Consolidated & Contingency Funds, GST Council (Art 279A), Finance Commission (Art 280), government contracts, government suits (Art 300), and Constitutional Right to Property (Art 300A).', order: 15 },
+  { part: 'Part XIII', title: 'Trade, Commerce and Intercourse within the Territory of India (Articles 301 to 307)', desc: 'Inter-state freedom of trade, commerce and intercourse across state borders, and reasonable public interest restrictions.', order: 16 },
+  { part: 'Part XIV', title: 'Services Under the Union and the States (Articles 308 to 323)', desc: 'All-India Services (Art 312), constitutional safeguards for civil servants against arbitrary dismissal (Art 311), Union Public Service Commission (UPSC), and State PSCs.', order: 17 },
+  { part: 'Part XIVA', title: 'Tribunals (Articles 323A to 323B)', desc: 'Central and State Administrative Tribunals (CAT/SAT) and specialized tribunals (NGT, NCLT, ITAT, CESTAT).', order: 18 },
+  { part: 'Part XV', title: 'Elections (Articles 324 to 329A)', desc: 'Independent Election Commission of India (ECI), universal adult suffrage (Art 326), single electoral roll, and election petition jurisdiction.', order: 19 },
+  { part: 'Part XVI', title: 'Special Provisions Relating to Certain Classes (Articles 330 to 342A)', desc: 'Reservation of seats for SCs and STs in Parliament & Assemblies, National Commission for Scheduled Castes (Art 338), NCST (Art 338A), and NCBC (Art 338B).', order: 20 },
+  { part: 'Part XVII', title: 'Official Language (Articles 343 to 351)', desc: 'Official language of the Union (Hindi in Devanagari script), regional languages, and language to be used in the Supreme Court and High Courts (Art 348).', order: 21 },
+  { part: 'Part XVIII', title: 'Emergency Provisions (Articles 352 to 360)', desc: 'National Emergency (Art 352), failure of constitutional machinery in States / President\'s Rule (Art 356), suspension of freedoms (Arts 358-359), and Financial Emergency (Art 360).', order: 22 },
+  { part: 'Part XIX', title: 'Miscellaneous (Articles 361 to 367)', desc: 'Protection of the President and Governors (Art 361), protection of publication of parliamentary proceedings (Art 361A), treaties, definitions (Art 366), and interpretation.', order: 23 },
+  { part: 'Part XX', title: 'Amendment of the Constitution (Article 368)', desc: 'Constituent power of Parliament to amend the Constitution and procedure therefor, constrained by the Basic Structure Doctrine.', order: 24 },
+  { part: 'Part XXI', title: 'Temporary, Transitional and Special Provisions (Articles 369 to 392)', desc: 'Special provisions for States (Maharashtra, Gujarat, Nagaland, Assam, Manipur, Andhra Pradesh, Sikkim, Mizoram, Arunachal Pradesh, Goa, Karnataka - Arts 371 to 371J) and continuance of laws.', order: 25 },
+  { part: 'Part XXII', title: 'Short Title, Commencement, Authoritative Text in Hindi and Repeals (Articles 393 to 395)', desc: 'Short title ("The Constitution of India"), commencement (26 Jan 1950), authoritative text in Hindi (Art 394A), and repeal of the Indian Independence Act, 1947.', order: 26 }
+];
+
+console.log('Total parts configured:', partsInfo.length);

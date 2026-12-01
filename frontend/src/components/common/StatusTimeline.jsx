@@ -1,0 +1,93 @@
+import React from 'react';
+import { CheckCircle2, Clock, UserCheck, MessageSquare, Briefcase, Check } from 'lucide-react';
+
+const STATUS_STEPS = [
+  { key: 'NEW', label: 'Request Submitted', icon: Clock },
+  { key: 'UNDER_REVIEW', label: 'Under Review', icon: MessageSquare },
+  { key: 'LAWYER_ASSIGNED', label: 'Lawyer Assigned', icon: UserCheck },
+  { key: 'IN_PROGRESS', label: 'In Progress / Case', icon: Briefcase },
+  { key: 'RESOLVED', label: 'Resolved / Closed', icon: CheckCircle2 },
+];
+
+const getStepIndex = (status) => {
+  switch (status) {
+    case 'NEW':
+      return 0;
+    case 'UNDER_REVIEW':
+      return 1;
+    case 'LAWYER_ASSIGNED':
+    case 'CONSULTATION_PENDING':
+      return 2;
+    case 'IN_PROGRESS':
+      return 3;
+    case 'RESOLVED':
+    case 'CLOSED':
+      return 4;
+    case 'CANCELLED':
+      return -1;
+    default:
+      return 0;
+  }
+};
+
+const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
+  const currentIndex = getStepIndex(currentStatus);
+  const isCancelled = currentStatus === 'CANCELLED';
+
+  if (isCancelled) {
+    return (
+      <div className={`p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm font-medium ${className}`}>
+        This legal assistance request was cancelled or closed without resolution.
+      </div>
+    );
+  }
+
+  return (
+    <div className={`w-full py-4 ${className}`}>
+      <div className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0">
+        {/* Connecting line on desktop */}
+        <div className="hidden md:block absolute top-1/2 left-6 right-6 -translate-y-1/2 h-1 bg-slate-200 -z-0" />
+        <div
+          className="hidden md:block absolute top-1/2 left-6 -translate-y-1/2 h-1 bg-emerald-500 transition-all duration-500 -z-0"
+          style={{ width: `${(Math.max(0, currentIndex) / (STATUS_STEPS.length - 1)) * 90}%` }}
+        />
+
+        {STATUS_STEPS.map((step, idx) => {
+          const isCompleted = idx < currentIndex;
+          const isCurrent = idx === currentIndex;
+          const StepIcon = step.icon;
+
+          return (
+            <div key={step.key} className="flex md:flex-col items-center gap-3 md:gap-2 z-10">
+              <div
+                className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-300 shadow-sm ${
+                  isCompleted
+                    ? 'bg-emerald-500 text-white'
+                    : isCurrent
+                    ? 'bg-navy-800 text-gold-400 ring-4 ring-gold-400/30'
+                    : 'bg-white text-slate-400 border border-slate-300'
+                }`}
+              >
+                {isCompleted ? <Check className="w-5 h-5" /> : <StepIcon className="w-4 h-4" />}
+              </div>
+              <div className="text-left md:text-center">
+                <p
+                  className={`text-xs font-semibold ${
+                    isCompleted || isCurrent ? 'text-navy-900' : 'text-slate-400'
+                  }`}
+                >
+                  {step.label}
+                </p>
+                <p className="text-[10px] text-slate-400">
+                  {isCurrent ? 'Current Phase' : isCompleted ? 'Completed' : 'Pending'}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default StatusTimeline;
