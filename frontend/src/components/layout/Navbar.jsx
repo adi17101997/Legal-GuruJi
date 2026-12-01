@@ -177,7 +177,7 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
                       <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                         Select Account Type
                       </p>
-                      <p className="text-[10px] text-slate-400">Join the LegalGuruji ecosystem</p>
+                      <p className="text-[10px] text-slate-400">Join Legal Guruji </p>
                     </div>
 
                     <div className="space-y-1.5">
@@ -202,7 +202,6 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
                         </div>
                       </Link>
 
-                      {/* Option 2: Lawyer / Advocate */}
                       <Link
                         to="/advocate/register"
                         onClick={() => setRegisterModalOpen(false)}
