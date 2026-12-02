@@ -96,6 +96,10 @@ const FounderProfile = sequelize.define(
       allowNull: true,
       defaultValue: 'owner@legalguruji.in',
     },
+    owner_linkedin_url: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
   },
   {
     tableName: 'founder_profiles',

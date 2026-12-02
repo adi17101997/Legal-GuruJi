@@ -21,6 +21,7 @@ async function ensurePanIndiaColumns() {
   if (isPostgres) return;
   const qi = sequelize.getQueryInterface();
   await ensureColumn(qi, 'legal_categories', 'parent_id', { type: DataTypes.INTEGER, allowNull: true });
+  await ensureColumn(qi, 'founder_profiles', 'owner_linkedin_url', { type: DataTypes.STRING, allowNull: true });
   await ensureColumn(qi, 'chapters', 'chapter_type', { type: DataTypes.STRING(30), allowNull: false, defaultValue: 'CHAPTER' });
   await ensureColumn(qi, 'laws', 'hindi_title', { type: DataTypes.STRING, allowNull: true });
   await ensureColumn(qi, 'laws', 'seventh_schedule_list', { type: DataTypes.STRING(30), allowNull: true });

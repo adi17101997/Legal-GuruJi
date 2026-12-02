@@ -176,6 +176,45 @@ async function seedDatabase() {
       enactment_date: '1974-01-25',
       enforcement_date: '1974-04-01',
     },
+    {
+      title: 'The Bharatiya Nyaya Sanhita, 2023',
+      short_name: 'BNS 2023',
+      slug: 'bharatiya-nyaya-sanhita-2023',
+      year: 2023,
+      act_number: 'Act No. 45 of 2023',
+      legal_category_id: catMap['criminal-law'],
+      law_type: 'CENTRAL_ACT',
+      jurisdiction: 'ALL_INDIA',
+      description: 'India’s modern substantive criminal code replacing IPC 1860.',
+      enactment_date: '2023-12-25',
+      enforcement_date: '2024-07-01',
+    },
+    {
+      title: 'The Bharatiya Nagarik Suraksha Sanhita, 2023',
+      short_name: 'BNSS 2023',
+      slug: 'bharatiya-nagarik-suraksha-sanhita-2023',
+      year: 2023,
+      act_number: 'Act No. 46 of 2023',
+      legal_category_id: catMap['criminal-law'],
+      law_type: 'CENTRAL_ACT',
+      jurisdiction: 'ALL_INDIA',
+      description: 'India’s modern criminal procedure code replacing CrPC 1973.',
+      enactment_date: '2023-12-25',
+      enforcement_date: '2024-07-01',
+    },
+    {
+      title: 'The Bharatiya Sakshya Adhiniyam, 2023',
+      short_name: 'BSA 2023',
+      slug: 'bharatiya-sakshya-adhiniyam-2023',
+      year: 2023,
+      act_number: 'Act No. 47 of 2023',
+      legal_category_id: catMap['criminal-law'],
+      law_type: 'CENTRAL_ACT',
+      jurisdiction: 'ALL_INDIA',
+      description: 'India’s modern evidence law replacing Indian Evidence Act 1872.',
+      enactment_date: '2023-12-25',
+      enforcement_date: '2024-07-01',
+    },
     // 3. Environmental Laws (MoEFCC Patronage)
     {
       title: 'The Environment (Protection) Act, 1986',
@@ -2196,7 +2235,7 @@ A specialized corporate law syllabus module examining creditor rights, corporate
   // Users
   const ownerUser = await User.create({
     full_name: 'Vijya Kashyap',
-    email: 'owner@legalguruji.in',
+    email: 'vijyakashyap.cnlu@gmail.com',
     phone: '+91 98100 11223',
     password_hash: ownerHash,
     role: 'OWNER',
@@ -2205,7 +2244,7 @@ A specialized corporate law syllabus module examining creditor rights, corporate
   });
 
   const adminUser = await User.create({
-    full_name: 'Aditya Akash Kashyap',
+    full_name: 'Aditya Kashyap',
     email: 'admin@legalguruji.in',
     phone: '+91 98765 00000',
     password_hash: adminHash,
@@ -2214,193 +2253,7 @@ A specialized corporate law syllabus module examining creditor rights, corporate
     is_verified: true,
   });
 
-  const clientUser = await User.create({
-    full_name: 'Rohan Sharma (Law Student)',
-    email: 'student@legalguruji.in',
-    phone: '+91 98111 00001',
-    password_hash: clientHash,
-    role: 'CLIENT',
-    status: 'ACTIVE',
-    is_verified: true,
-  });
-
-  const clientProfile = await Client.create({
-    user_id: clientUser.id,
-    address: '14/B, Janakpuri District Centre',
-    city: 'New Delhi',
-    state: 'Delhi',
-    pincode: '110058',
-  });
-
-  // Verified Advocates (Team Lawyers List)
-  const adv1User = await User.create({
-    full_name: 'Adv. Vikramaditya Sen',
-    email: 'advocate.vikram@legalguruji.in',
-    phone: '+91 98111 22334',
-    password_hash: advocateHash,
-    role: 'ADVOCATE',
-    status: 'ACTIVE',
-    is_verified: true,
-  });
-
-  const adv1 = await Advocate.create({
-    user_id: adv1User.id,
-    bar_council_enrollment_number: 'D/1428/2014',
-    state_bar_council: 'Bar Council of Delhi',
-    experience_years: 12,
-    city: 'New Delhi',
-    state: 'Delhi',
-    office_address: 'Chamber 412, Lawyers Chambers Block, Delhi High Court',
-    bio: 'Practicing advocate before the High Court of Delhi and District Courts with over 12 years standing in criminal trials (BNS/BNSS), bail jurisprudence, and cyber offence litigation.',
-    practice_areas: ['Criminal Law & Procedure', 'Constitutional & Administrative Law', 'Cyber & Technology Law'],
-    languages: ['English', 'Hindi'],
-    consultation_fee: 750,
-    verification_status: 'VERIFIED',
-    is_available: true,
-    is_published: true,
-    verified_at: new Date(),
-    rating: 5.0,
-  });
-
-  const adv2User = await User.create({
-    full_name: 'Adv. Ananya Roy',
-    email: 'advocate.ananya@legalguruji.in',
-    phone: '+91 98222 33445',
-    password_hash: advocateHash,
-    role: 'ADVOCATE',
-    status: 'ACTIVE',
-    is_verified: true,
-  });
-
-  const adv2 = await Advocate.create({
-    user_id: adv2User.id,
-    bar_council_enrollment_number: 'WB/892/2016',
-    state_bar_council: 'Bar Council of West Bengal',
-    experience_years: 10,
-    city: 'Kolkata',
-    state: 'West Bengal',
-    office_address: 'Chambers at 12/A, Old Post Office Street, Kolkata',
-    bio: 'Advocate at Calcutta High Court specializing in property title dispute resolution, RERA petitions, consumer forum compensation claims, and environmental matters before NGT.',
-    practice_areas: ['Property, Land & Real Estate Law', 'Consumer Protection Law', 'Environmental & Forest Law'],
-    languages: ['English', 'Bengali', 'Hindi'],
-    consultation_fee: 600,
-    verification_status: 'VERIFIED',
-    is_available: true,
-    is_published: true,
-    verified_at: new Date(),
-    rating: 4.9,
-  });
-
-  const adv3User = await User.create({
-    full_name: 'Adv. Karthik Sundaram',
-    email: 'advocate.karthik@legalguruji.in',
-    phone: '+91 98333 44556',
-    password_hash: advocateHash,
-    role: 'ADVOCATE',
-    status: 'ACTIVE',
-    is_verified: true,
-  });
-
-  const adv3 = await Advocate.create({
-    user_id: adv3User.id,
-    bar_council_enrollment_number: 'MS/645/2012',
-    state_bar_council: 'Bar Council of Tamil Nadu & Puducherry',
-    experience_years: 14,
-    city: 'Chennai',
-    state: 'Tamil Nadu',
-    office_address: 'High Court Chamber Block II, Chennai',
-    bio: 'Specialist in commercial arbitration under 1996 Act, Mediation Act 2023, company insolvency before NCLT Chennai, and SARFAESI banking recovery.',
-    practice_areas: ['Company & Corporate Law', 'Arbitration & ADR', 'Banking & Financial Law'],
-    languages: ['English', 'Tamil', 'Hindi'],
-    consultation_fee: 1000,
-    verification_status: 'VERIFIED',
-    is_available: true,
-    is_published: true,
-    verified_at: new Date(),
-    rating: 5.0,
-  });
-
-  const adv4User = await User.create({
-    full_name: 'Adv. Megha Kashyap',
-    email: 'advocate.megha@legalguruji.in',
-    phone: '+91 98444 55667',
-    password_hash: advocateHash,
-    role: 'ADVOCATE',
-    status: 'ACTIVE',
-    is_verified: true,
-  });
-
-  const adv4 = await Advocate.create({
-    user_id: adv4User.id,
-    bar_council_enrollment_number: 'MAH/2311/2015',
-    state_bar_council: 'Bar Council of Maharashtra & Goa',
-    experience_years: 11,
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    office_address: 'Fort Chambers, Kala Ghoda, Mumbai',
-    bio: 'Senior practitioner before the Bombay High Court dealing with POSH workplace tribunal compliance, employee rights, trademark litigation, and commercial civil suits.',
-    practice_areas: ['Labour & Employment Law', 'Women’s Rights & Gender Justice', 'Intellectual Property Law (IPR)'],
-    languages: ['English', 'Marathi', 'Hindi'],
-    consultation_fee: 800,
-    verification_status: 'VERIFIED',
-    is_available: true,
-    is_published: true,
-    verified_at: new Date(),
-    rating: 4.8,
-  });
-
-  // Seed Advocate Availabilities
-  const days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
-  for (const adv of [adv1, adv2, adv3, adv4]) {
-    for (const day of days) {
-      await Availability.create({
-        advocate_id: adv.id,
-        day_of_week: day,
-        start_time: '16:00',
-        end_time: '19:00',
-        slot_duration_minutes: 30,
-        is_active: true,
-      });
-    }
-  }
-
-  // Sample Legal Request & Case
-  const sampleRequest = await LegalRequest.create({
-    request_number: 'LG-2026-904128',
-    client_id: clientProfile.id,
-    legal_category_id: catMap['consumer-law'],
-    title: 'Defective Electric Vehicle Battery & Warranty Refusal',
-    description: 'Purchased an electric two-wheeler in Jan 2026 with 3-year warranty. Battery failed completely in 4 months. Service center refusing replacement demanding ₹45,000 additional payment.',
-    state: 'Delhi',
-    city: 'New Delhi',
-    has_fir: false,
-    has_court_case: false,
-    has_legal_notice: false,
-    is_urgent: false,
-    preferred_contact_method: 'PHONE',
-    contact_name: 'Rohan Sharma',
-    contact_phone: '+91 98111 00001',
-    status: 'ASSIGNED',
-    advocate_id: adv1.id,
-  });
-
-  await Case.create({
-    case_number: 'LG-CASE-2026-0042',
-    legal_request_id: sampleRequest.id,
-    client_id: clientProfile.id,
-    advocate_id: adv1.id,
-    legal_category_id: catMap['consumer-law'],
-    description: 'Complaint seeking compensation for defective battery and deficiency of service under Consumer Protection Act 2019.',
-    title: 'Sharma vs ElectroDrive Motors (Consumer Compensation Suit)',
-    status: 'ACTIVE',
-    court_name: 'District Consumer Disputes Redressal Commission (West Delhi)',
-    docket_number: 'CC/2026/184',
-    agreed_fee: 15000,
-    next_hearing_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
-    filing_date: new Date(),
-  });
-
-  console.log('✅ Seeded Users, Verified Advocates (Team Lawyers List), Availabilities, Sample Request & Case.');
+  console.log('✅ Seeded Owner & Admin governance accounts (Clients & Advocates come from live registration).');
 
   // ==========================================
   // 9. MASTER LEGAL EDUCATION COURSES & LESSONS
@@ -2523,17 +2376,7 @@ Under Section 103(2) of the Bharatiya Nyaya Sanhita, 2023, mob lynching by a gro
     author_id: adminUser.id,
   });
 
-  // Seed Student Enrollment Progress for Demo
-  await UserProgress.create({
-    user_id: clientUser.id,
-    course_id: course1.id,
-    completed_lessons: [1],
-    quiz_scores: { 1: 85 },
-    completion_percentage: 50,
-    last_accessed_at: new Date(),
-  });
-
-  console.log('✅ Seeded 4 Master Legal Education Courses, Modules, Lessons & Student Progress.');
+  console.log('✅ Seeded 4 Master Legal Education Courses, Modules & Lessons.');
   console.log('🎉 26-Domain Statutory Knowledge Database Seeding Complete!');
 }
 

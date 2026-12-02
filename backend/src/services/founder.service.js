@@ -5,10 +5,10 @@ class FounderService {
     let profile = await FounderProfile.findOne();
     if (!profile) {
       profile = await FounderProfile.create({
-        name: 'Aditya Akash Kashyap',
+        name: 'Aditya Kashyap',
         title: 'Founder & Software Engineer',
         bio_short:
-          'Aditya Akash Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
+          'Aditya Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
         story:
           'Recognizing the immense procedural opacity and informational barrier everyday Indian citizens face when encountering legal issues, software engineer Aditya Akash Kashyap conceptualized LegalGuruji. Under the institutional guidance of senior legal officers, the platform was created to democratize legal awareness through technology, plain-language statutory explanations, and transparent access to verified advocates.',
         vision:

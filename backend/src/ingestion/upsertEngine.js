@@ -116,6 +116,9 @@ async function upsertStatutoryPackage(pkg, sourceName = 'package') {
 
       let law = await Law.findOne({ where: { slug: lawData.slug } });
       if (law) {
+        if (!lawData.description && law.description) {
+          lawPayload.description = law.description;
+        }
         await law.update(lawPayload);
       } else {
         law = await Law.create(lawPayload);
