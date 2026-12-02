@@ -250,11 +250,11 @@ const LawsPage = () => {
                   className="p-7 rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 transition-all flex flex-col justify-between group shadow-xl backdrop-blur-md"
                 >
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30 truncate max-w-[78%]">
                         {law.short_name || `Act of ${law.year}`}
                       </span>
-                      <span className="text-xs font-mono text-slate-400 font-bold">{law.year}</span>
+                      <span className="text-xs font-mono text-slate-400 font-bold shrink-0">{law.year}</span>
                     </div>
 
                     <div>
@@ -271,9 +271,9 @@ const LawsPage = () => {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-3 text-xs text-slate-400">
                     <span
-                      className={`flex items-center gap-1.5 font-mono ${
+                      className={`flex items-center gap-1.5 font-mono whitespace-nowrap shrink-0 ${
                         law.status === 'REPEALED' ? 'text-rose-400' : 'text-emerald-400'
                       }`}
                     >
@@ -282,10 +282,14 @@ const LawsPage = () => {
                           law.status === 'REPEALED' ? 'bg-rose-400' : 'bg-emerald-400 animate-pulse'
                         }`}
                       />
-                      {law.status || 'IN_FORCE'}
+                      {law.status === 'REPEALED'
+                        ? 'Repealed'
+                        : law.status === 'AMENDED'
+                        ? 'Amended'
+                        : 'In Force'}
                     </span>
-                    <span className="text-amber-400 group-hover:translate-x-1 transition-transform flex items-center font-bold">
-                      Read Bare Act &amp; Sections <ChevronRight className="w-4 h-4 ml-1" />
+                    <span className="text-amber-400 group-hover:translate-x-1 transition-transform flex items-center font-bold whitespace-nowrap shrink-0">
+                      Read Bare Act <ChevronRight className="w-4 h-4 ml-1" />
                     </span>
                   </div>
                 </Link>

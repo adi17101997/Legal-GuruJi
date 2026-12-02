@@ -15,7 +15,9 @@ import {
   ArrowRight,
   GraduationCap,
   Gavel,
-  CheckCircle2
+  CheckCircle2,
+  Linkedin,
+  ExternalLink
 } from 'lucide-react';
 import { fetchFounderRequest } from '../../store/slices/founderSlice';
 import Button from '../../components/common/Button';
@@ -33,7 +35,7 @@ const FounderPage = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-poppins selection:bg-amber-500 selection:text-slate-950 py-10 sm:py-16 md:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12 sm:space-y-16 md:space-y-20">
-        
+
         {/* ========================================================================= */}
         {/* 1. HERO HEADER WITH PROPER TYPOGRAPHY & SPACING */}
         {/* ========================================================================= */}
@@ -59,9 +61,9 @@ const FounderPage = () => {
         {/* 2. DUAL LEADERSHIP SPOTLIGHT (OWNER & FOUNDER) */}
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-          
+
           {/* CARD 1: INSTITUTIONAL PATRON & OWNER — VIJYA KASHYAP */}
-          <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border border-amber-500/30 shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between group hover:border-amber-500/60 transition-all duration-300">
+          <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border border-amber-500/30 shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between hover:border-amber-500/60 transition-all duration-300">
             <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="space-y-6 relative z-10">
@@ -71,7 +73,7 @@ const FounderPage = () => {
                   Institutional Patron & Owner
                 </span>
                 <span className="text-xs text-amber-400/90 font-mono font-bold flex items-center gap-1.5">
-                  <Building className="w-4 h-4 text-amber-400" /> Ex MoEFCC, Govt. of India
+                  <Building className="w-4 h-4 text-amber-400" /> Legal Head - TCS, Ex MoEFCC, Govt. of India
                 </span>
               </div>
 
@@ -103,13 +105,12 @@ const FounderPage = () => {
               </div>
 
               {/* Bio Block */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/80 border border-slate-800 text-slate-300 text-xs sm:text-sm leading-relaxed md:leading-loose">
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-950/80 border border-slate-800 text-slate-300 text-xs sm:text-sm italic leading-relaxed md:leading-loose">
                 <p>
-                  {founder?.owner_bio ||
-                    'Vijya Kashyap is an esteemed former Law Officer with the Ministry of Environment, Forest and Climate Change (MoEFCC), Government of India. With decades of distinguished legal service in statutory drafting, administrative jurisprudence, and environmental regulation, she serves as the institutional patron and owner of LegalGuruji.'}
+                  &ldquo;{founder?.owner_bio ||
+                    'Vijya Kashyap is an esteemed former Law Officer with the Ministry of Environment, Forest and Climate Change (MoEFCC), Government of India. With decades of distinguished legal service in statutory drafting, administrative jurisprudence, and environmental regulation, she serves as the institutional patron and owner of LegalGuruji.'}&rdquo;
                 </p>
               </div>
-
               {/* Key Jurisprudence Pillars */}
               <div className="space-y-2 pt-2 text-xs text-slate-300">
                 <div className="flex items-center gap-2">
@@ -129,16 +130,25 @@ const FounderPage = () => {
 
             {/* Footer Contact Info */}
             <div className="mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-400" />
                 <span className="font-mono text-slate-300">{founder?.owner_email || 'owner@legalguruji.in'}</span>
-              </div>
-              <span className="text-amber-400 font-semibold">Institutional Patron</span>
+              </div> */}
+              <a
+                href={founder?.owner_linkedin_url || 'https://www.linkedin.com/in/vijya-kashyap-11598118b/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold hover:bg-amber-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>View LinkedIn</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
           {/* CARD 2: FOUNDER & SOFTWARE ARCHITECT — ADITYA AKASH KASHYAP */}
-          <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300">
+          <div className="p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between transition-all duration-300">
             <div className="absolute top-0 right-0 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="space-y-6 relative z-10">
@@ -203,11 +213,16 @@ const FounderPage = () => {
 
             {/* Footer Contact Info */}
             <div className="mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-sky-400" />
-                <span className="font-mono text-slate-300">{founder?.email || 'founder@legalguruji.in'}</span>
-              </div>
-              <span className="text-sky-400 font-semibold">Founder & Engineer</span>
+              <a
+                href={founder?.linkedin_url || 'https://www.linkedin.com/in/aditya-akash-kashyap-589388345'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>View LinkedIn</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
         </div>
@@ -319,8 +334,8 @@ const FounderPage = () => {
           </div>
         </div>
 
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 
