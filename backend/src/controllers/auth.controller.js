@@ -5,25 +5,48 @@ const { logAudit } = require('../middleware/audit.middleware');
 class AuthController {
   async register(req, res, next) {
     try {
-      const { full_name, email, password, phone, role, city, state, pincode, address, bar_council_enrollment_number, state_bar_council, experience_years, practice_areas, languages } = req.body;
-      
+      const {
+        full_name,
+        email,
+        password,
+        phone,
+        role,
+        city,
+        state,
+        pincode,
+        address,
+        office_address,
+        consultation_fee,
+        bar_council_enrollment_number,
+        state_bar_council,
+        experience_years,
+        practice_areas,
+        languages,
+        additionalData = {}
+      } = req.body;
+
+      const mergedAdditionalData = {
+        city,
+        state,
+        pincode,
+        address,
+        office_address,
+        consultation_fee,
+        bar_council_enrollment_number,
+        state_bar_council,
+        experience_years,
+        practice_areas,
+        languages,
+        ...additionalData
+      };
+
       const result = await authService.register({
         full_name,
         email,
         password,
         phone,
         role,
-        additionalData: {
-          city,
-          state,
-          pincode,
-          address,
-          bar_council_enrollment_number,
-          state_bar_council,
-          experience_years,
-          practice_areas,
-          languages
-        }
+        additionalData: mergedAdditionalData
       });
 
       await logAudit(req, 'USER_REGISTER', 'User', result.user.id, `User registered with email ${email}`);

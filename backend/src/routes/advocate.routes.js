@@ -18,7 +18,9 @@ router.post('/register', upload.single('verification_document'), async (req, res
     const result = await advocateService.registerAdvocate(req.body, req.file);
     return successResponse(res, result, 'Advocate self-registration submitted successfully', 201);
   } catch (error) {
-    return errorResponse(res, error.message, 400);
+    console.error('❌ Advocate Register Error:', error);
+    const msg = error?.errors?.[0]?.message || error.message || 'Registration failed';
+    return errorResponse(res, msg, 400);
   }
 });
 

@@ -25,6 +25,15 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/:id/toc', async (req, res) => {
+  try {
+    const toc = await lawService.getLawToc(req.params.id);
+    return successResponse(res, toc, 'Law table of contents retrieved successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 404);
+  }
+});
+
 /**
  * @openapi
  * /laws/{id}:

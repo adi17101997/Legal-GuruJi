@@ -18,6 +18,8 @@ const adminRoutes = require('./admin.routes');
 const contactRoutes = require('./contact.routes');
 const courseRoutes = require('./course.routes');
 const panIndiaRoutes = require('./panIndia.routes');
+const assistantRoutes = require('./assistant.routes');
+const aiRoutes = require('./ai.routes');
 
 router.use('/auth', authRoutes);
 router.use('/founder', founderRoutes);
@@ -39,5 +41,7 @@ router.use('/settings', settingsRoutes);
 router.use('/admin', adminRoutes);
 router.use('/contact', contactRoutes);
 router.use('/pan-india', panIndiaRoutes);
+router.use('/assistant', assistantRoutes);
+router.use('/ai', aiRoutes);
 
 module.exports = router;

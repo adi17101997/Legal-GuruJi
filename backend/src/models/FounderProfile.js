@@ -13,7 +13,7 @@ const FounderProfile = sequelize.define(
     name: {
       type: DataTypes.STRING,
       allowNull: false,
-      defaultValue: 'Aditya Akash Kashyap',
+      defaultValue: 'Aditya Kashyap',
     },
     title: {
       type: DataTypes.STRING,
@@ -24,7 +24,7 @@ const FounderProfile = sequelize.define(
       type: DataTypes.TEXT,
       allowNull: false,
       defaultValue:
-        'Aditya Akash Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
+        'Aditya Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
     },
     story: {
       type: DataTypes.TEXT,

@@ -3,6 +3,15 @@ const router = express.Router();
 const searchService = require('../services/search.service');
 const { successResponse, errorResponse } = require('../utils/response.util');
 
+router.get('/suggestions', async (req, res) => {
+  try {
+    const suggestions = await searchService.getSuggestions(req.query.q);
+    return successResponse(res, suggestions, 'Search suggestions retrieved successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 500);
+  }
+});
+
 /**
  * @openapi
  * /legal-search:

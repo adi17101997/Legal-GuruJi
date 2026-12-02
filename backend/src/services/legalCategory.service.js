@@ -3,13 +3,25 @@ const { LegalCategory, Law, LegalArticle } = require('../models');
 class LegalCategoryService {
   async getAllCategories(includeInactive = false) {
     const where = includeInactive ? {} : { is_active: true };
-    return await LegalCategory.findAll({
+    const categories = await LegalCategory.findAll({
       where,
       order: [['display_order', 'ASC'], ['name', 'ASC']],
       include: [
         { model: Law, as: 'laws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'status', 'description'], required: false },
+        { model: Law, as: 'mappedLaws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'status', 'description'], required: false },
         { model: LegalArticle, as: 'articles', attributes: ['id', 'title', 'slug', 'status'], where: { status: 'PUBLISHED' }, required: false }
       ]
+    });
+
+    return categories.map((cat) => {
+      const json = cat.toJSON();
+      const merged = new Map();
+      [...(json.laws || []), ...(json.mappedLaws || [])].forEach((law) => {
+        merged.set(law.id, law);
+      });
+      json.laws = Array.from(merged.values());
+      delete json.mappedLaws;
+      return json;
     });
   }
 
@@ -18,6 +30,7 @@ class LegalCategoryService {
       where: { slug },
       include: [
         { model: Law, as: 'laws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'description', 'status'], required: false },
+        { model: Law, as: 'mappedLaws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'description', 'status'], required: false },
         { model: LegalArticle, as: 'articles', where: { status: 'PUBLISHED' }, required: false }
       ]
     });
@@ -27,13 +40,19 @@ class LegalCategoryService {
       error.statusCode = 404;
       throw error;
     }
-    return category;
+    const json = category.toJSON();
+    const merged = new Map();
+    [...(json.laws || []), ...(json.mappedLaws || [])].forEach((law) => merged.set(law.id, law));
+    json.laws = Array.from(merged.values());
+    delete json.mappedLaws;
+    return json;
   }
 
   async getCategoryById(id) {
     const category = await LegalCategory.findByPk(id, {
       include: [
         { model: Law, as: 'laws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'description', 'status'], required: false },
+        { model: Law, as: 'mappedLaws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'description', 'status'], required: false },
         { model: LegalArticle, as: 'articles', where: { status: 'PUBLISHED' }, required: false }
       ]
     });
@@ -43,7 +62,12 @@ class LegalCategoryService {
       error.statusCode = 404;
       throw error;
     }
-    return category;
+    const json = category.toJSON();
+    const merged = new Map();
+    [...(json.laws || []), ...(json.mappedLaws || [])].forEach((law) => merged.set(law.id, law));
+    json.laws = Array.from(merged.values());
+    delete json.mappedLaws;
+    return json;
   }
 
   async createCategory(data) {

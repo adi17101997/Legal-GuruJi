@@ -58,7 +58,7 @@ class LegalRequestService {
         },
         {
           model: Lawyer,
-          as: 'assignedLawyer',
+          as: 'assignedAdvocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'phone', 'avatar_url'] }]
         },
         {
@@ -93,7 +93,7 @@ class LegalRequestService {
         { model: LegalCategory, as: 'category' },
         {
           model: Lawyer,
-          as: 'assignedLawyer',
+          as: 'assignedAdvocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'avatar_url'] }]
         }
       ],

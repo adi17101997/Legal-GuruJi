@@ -22,12 +22,12 @@ const registerValidator = [
   body('phone')
     .optional()
     .trim()
-    .matches(/^[0-9+ -]{8,20}$/)
-    .withMessage('Please provide a valid phone number'),
+    .matches(/^(\d{10}|[0-9+ -]{10,20})$/)
+    .withMessage('Please provide a valid 10-digit mobile number'),
   body('role')
     .optional()
-    .isIn(['CLIENT', 'LAWYER'])
-    .withMessage('Role must be either CLIENT or LAWYER')
+    .isIn(['CLIENT', 'LAWYER', 'ADVOCATE'])
+    .withMessage('Role must be CLIENT, LAWYER, or ADVOCATE')
 ];
 
 const loginValidator = [

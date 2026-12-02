@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const router = express.Router();
 const {
   Jurisdiction,
@@ -14,6 +16,49 @@ const { requireRole } = require('../middleware/role.middleware');
 const { successResponse, errorResponse } = require('../utils/response.util');
 const { adaptIndiaCodeExport } = require('../ingestion/indiaCodeAdapter');
 const { upsertStatutoryPackage } = require('../ingestion/upsertEngine');
+
+/**
+ * GET /api/v1/pan-india/country-codes
+ * Returns all world country dial codes (India +91 first, then alphabetical)
+ */
+router.get('/country-codes', async (req, res) => {
+  try {
+    const filePath = path.resolve(__dirname, '../../data/reference/countryCodes.json');
+    const countries = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    return successResponse(res, countries, 'Country dial codes retrieved successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 500);
+  }
+});
+
+/**
+ * GET /api/v1/pan-india/states
+ * Returns all Indian States & Union Territories from Jurisdiction DB (with JSON fallback)
+ */
+router.get('/states', async (req, res) => {
+  try {
+    let states = await Jurisdiction.findAll({
+      where: { type: ['STATE', 'UNION_TERRITORY'] },
+      attributes: ['id', 'code', 'name', 'type', 'high_court_name'],
+      order: [['name', 'ASC']],
+    });
+
+    if (!states || states.length === 0) {
+      const fallbackPath = path.resolve(
+        __dirname,
+        '../../data/statutes/central/00-jurisdictions-and-36-domains.json'
+      );
+      const parsed = JSON.parse(fs.readFileSync(fallbackPath, 'utf8'));
+      states = (parsed.jurisdictions || [])
+        .filter((j) => j.type === 'STATE' || j.type === 'UNION_TERRITORY')
+        .sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return successResponse(res, states, 'Indian States & Union Territories retrieved successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 500);
+  }
+});
 
 /**
  * GET /api/v1/pan-india/jurisdictions

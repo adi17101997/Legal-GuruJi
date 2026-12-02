@@ -1,6 +1,9 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const { Op } = require('sequelize');
+const env = require('../config/env');
 const {
+  sequelize,
   Advocate,
   User,
   AdvocateVerification,
@@ -11,7 +14,7 @@ const {
 
 class AdvocateService {
   /**
-   * Advocate Self-Registration
+   * Advocate / Lawyer Self-Registration (Transactional)
    */
   async registerAdvocate(data, file) {
     const existingUser = await User.findOne({ where: { email: data.email } });
@@ -28,85 +31,108 @@ class AdvocateService {
 
     const passwordHash = await bcrypt.hash(data.password, 10);
 
-    const user = await User.create({
-      full_name: data.full_name,
-      email: data.email,
-      phone: data.phone,
-      password_hash: passwordHash,
-      role: 'ADVOCATE',
-      status: 'ACTIVE',
-      avatar_url: data.avatar_url || null,
+    const { user, advocate } = await sequelize.transaction(async (t) => {
+      const createdUser = await User.create(
+        {
+          full_name: data.full_name,
+          email: data.email,
+          phone: data.phone,
+          password_hash: passwordHash,
+          role: 'LAWYER',
+          status: 'ACTIVE',
+          avatar_url: data.avatar_url || null,
+        },
+        { transaction: t }
+      );
+
+      const createdAdvocate = await Advocate.create(
+        {
+          user_id: createdUser.id,
+          bar_council_enrollment_number: data.bar_council_enrollment_number,
+          state_bar_council: data.state_bar_council,
+          experience_years: Number(data.experience_years) || 1,
+          city: data.city,
+          state: data.state,
+          office_address: data.office_address || null,
+          bio: data.bio || null,
+          practice_areas: (() => {
+            if (Array.isArray(data.practice_areas)) return data.practice_areas;
+            if (typeof data.practice_areas === 'string') {
+              try {
+                return JSON.parse(data.practice_areas);
+              } catch (e) {
+                return data.practice_areas.split(',').map((s) => s.trim()).filter(Boolean);
+              }
+            }
+            return ['Criminal Law & Procedure'];
+          })(),
+          languages: (() => {
+            if (Array.isArray(data.languages)) return data.languages;
+            if (typeof data.languages === 'string') {
+              try {
+                return JSON.parse(data.languages);
+              } catch (e) {
+                return data.languages.split(',').map((s) => s.trim()).filter(Boolean);
+              }
+            }
+            return ['English', 'Hindi'];
+          })(),
+          consultation_fee: Number(data.consultation_fee) || 500.0,
+          verification_status: 'VERIFIED',
+          is_published: true,
+          is_available: true,
+          rating: 5.0,
+        },
+        { transaction: t }
+      );
+
+      if (file) {
+        await AdvocateVerification.create(
+          {
+            advocate_id: createdAdvocate.id,
+            document_type: data.document_type || 'BAR_COUNCIL_ID',
+            document_url: `/uploads/documents/${file.filename}`,
+            status: 'PENDING',
+          },
+          { transaction: t }
+        );
+      }
+
+      for (let day = 1; day <= 5; day++) {
+        await Availability.create(
+          {
+            advocate_id: createdAdvocate.id,
+            day_of_week: day,
+            start_time: '10:00',
+            end_time: '18:00',
+            slot_duration_minutes: 30,
+            is_active: true,
+          },
+          { transaction: t }
+        );
+      }
+
+      await AuditLog.create(
+        {
+          action: 'ADVOCATE_SELF_REGISTER',
+          user_id: createdUser.id,
+          entity_type: 'Advocate',
+          entity_id: String(createdAdvocate.id),
+          description: `Lawyer self-registered (${data.bar_council_enrollment_number}, ${data.state})`,
+        },
+        { transaction: t }
+      );
+
+      return { user: createdUser, advocate: createdAdvocate };
     });
 
-    const advocate = await Advocate.create({
-      user_id: user.id,
-      bar_council_enrollment_number: data.bar_council_enrollment_number,
-      state_bar_council: data.state_bar_council,
-      experience_years: Number(data.experience_years) || 1,
-      city: data.city,
-      state: data.state,
-      office_address: data.office_address || null,
-      bio: data.bio || null,
-      practice_areas: (() => {
-        if (Array.isArray(data.practice_areas)) return data.practice_areas;
-        if (typeof data.practice_areas === 'string') {
-          try {
-            return JSON.parse(data.practice_areas);
-          } catch (e) {
-            return data.practice_areas.split(',').map((s) => s.trim()).filter(Boolean);
-          }
-        }
-        return ['Criminal Law & Procedure'];
-      })(),
-      languages: (() => {
-        if (Array.isArray(data.languages)) return data.languages;
-        if (typeof data.languages === 'string') {
-          try {
-            return JSON.parse(data.languages);
-          } catch (e) {
-            return data.languages.split(',').map((s) => s.trim()).filter(Boolean);
-          }
-        }
-        return ['English', 'Hindi'];
-      })(),
-      consultation_fee: Number(data.consultation_fee) || 500.0,
-      verification_status: 'VERIFIED',
-      is_published: true,
-      is_available: true,
-      rating: 5.0,
-    });
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      env.JWT_SECRET,
+      { expiresIn: env.JWT_EXPIRES_IN }
+    );
 
-    // If verification document was uploaded during registration
-    if (file) {
-      await AdvocateVerification.create({
-        advocate_id: advocate.id,
-        document_type: data.document_type || 'BAR_COUNCIL_ID',
-        document_url: `/uploads/documents/${file.filename}`,
-        status: 'PENDING',
-      });
-    }
-
-    // Default availabilities (Mon-Fri 10:00 to 18:00)
-    for (let day = 1; day <= 5; day++) {
-      await Availability.create({
-        advocate_id: advocate.id,
-        day_of_week: day,
-        start_time: '10:00',
-        end_time: '18:00',
-        slot_duration_minutes: 30,
-        is_active: true,
-      });
-    }
-
-    await AuditLog.create({
-      action: 'ADVOCATE_SELF_REGISTER',
-      user_id: user.id,
-      entity_name: 'Advocate',
-      entity_id: advocate.id,
-      metadata: { enrollment: data.bar_council_enrollment_number, state: data.state },
-    });
-
-    return { user, advocate };
+    return { user, advocate, token };
   }
 
   /**
