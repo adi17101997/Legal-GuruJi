@@ -17,6 +17,7 @@ import {
   updateAdvocateAvailabilitySuccess,
   advocateFailure,
 } from '../slices/advocateSlice';
+import { authSuccess } from '../slices/authSlice';
 
 function* handleFetchAdvocates(action) {
   try {
@@ -44,9 +45,12 @@ function* handleFetchAdvocateDetail(action) {
 
 function* handleRegisterAdvocate(action) {
   try {
-    yield call(axiosInstance.post, '/advocates/register', action.payload, {
+    const response = yield call(axiosInstance.post, '/advocates/register', action.payload, {
       headers: action.payload instanceof FormData ? { 'Content-Type': 'multipart/form-data' } : {},
     });
+    if (response?.data?.token && response?.data?.user) {
+      yield put(authSuccess({ user: response.data.user, token: response.data.token }));
+    }
     yield put(registerAdvocateSuccess());
   } catch (error) {
     yield put(advocateFailure(error.message));

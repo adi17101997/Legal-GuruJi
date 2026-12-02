@@ -19,14 +19,49 @@ import {
   Building
 } from 'lucide-react';
 import { registerRequest, clearAuthMessages } from '../../store/slices/authSlice';
+import axiosInstance from '../../services/axiosInstance';
 import Button from '../../components/common/Button';
 import FormField from '../../components/common/FormField';
 import Badge from '../../components/common/Badge';
 
-const INDIAN_STATES = [
-  'Andhra Pradesh', 'Assam', 'Bihar', 'Delhi', 'Gujarat', 'Karnataka',
-  'Kerala', 'Maharashtra', 'Punjab', 'Rajasthan', 'Tamil Nadu', 'Telangana', 'Uttar Pradesh', 'West Bengal'
-];
+const FALLBACK_INDIAN_STATES_UTS = [
+  'Andaman and Nicobar Islands',
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chandigarh',
+  'Chhattisgarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jammu and Kashmir',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Ladakh',
+  'Lakshadweep',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'NCT of Delhi',
+  'Odisha',
+  'Puducherry',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+].map((name) => ({ code: name, name }));
 
 const PRACTICE_AREAS = [
   'Criminal Law', 'Constitutional Law', 'Civil Law', 'Property & Real Estate Law',
@@ -46,9 +81,20 @@ const RegisterPage = () => {
   );
 
   const { user, isAuthenticated, loading, error } = useSelector((state) => state.auth);
+  const [statesList, setStatesList] = useState(FALLBACK_INDIAN_STATES_UTS);
 
   useEffect(() => {
     dispatch(clearAuthMessages());
+    axiosInstance
+      .get('/pan-india/states')
+      .then((stRes) => {
+        if (Array.isArray(stRes?.data) && stRes.data.length > 0) {
+          setStatesList(stRes.data);
+        }
+      })
+      .catch(() => {
+        // Keep complete 28 States + 8 UTs fallback if backend route is unavailable
+      });
   }, [dispatch]);
 
   useEffect(() => {
@@ -69,7 +115,7 @@ const RegisterPage = () => {
       password: '',
       confirm_password: '',
       city: '',
-      state: 'Delhi',
+      state: 'NCT of Delhi',
       // Lawyer specific fields
       bar_council_enrollment_number: '',
       state_bar_council: 'Bar Council of Delhi',
@@ -81,7 +127,9 @@ const RegisterPage = () => {
     validationSchema: Yup.object({
       full_name: Yup.string().required('Full name is required'),
       email: Yup.string().email('Invalid email address').required('Email is required'),
-      phone: Yup.string().required('Phone number is required'),
+      phone: Yup.string()
+        .matches(/^\d{10}$/, 'Mobile number must be exactly 10 digits')
+        .required('Phone number is required'),
       password: Yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
       confirm_password: Yup.string()
         .oneOf([Yup.ref('password'), null], 'Passwords must match')
@@ -275,25 +323,37 @@ const RegisterPage = () => {
               <FormField
                 label="Mobile Phone"
                 name="phone"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
                 value={formik.values.phone}
-                onChange={formik.handleChange}
+                onChange={(e) => {
+                  const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                  formik.setFieldValue('phone', digitsOnly);
+                }}
                 onBlur={formik.handleBlur}
                 error={formik.touched.phone && formik.errors.phone}
-                placeholder="+91 98765 43210"
+                placeholder="9876543210"
                 required
               />
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">State</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">State / UT</label>
                 <select
                   name="state"
                   value={formik.values.state}
                   onChange={formik.handleChange}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
-                  {INDIAN_STATES.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
+                  {statesList.length === 0 ? (
+                    <option value="">Loading states...</option>
+                  ) : (
+                    statesList.map((s) => (
+                      <option key={s.code || s.name} value={s.name}>
+                        {s.name}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
             </div>

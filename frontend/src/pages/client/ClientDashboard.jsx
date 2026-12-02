@@ -5,30 +5,56 @@ import {
   FileText,
   Briefcase,
   Calendar,
-  FolderLock,
   GraduationCap,
   ArrowRight,
   Clock,
   Plus,
   Video,
   CheckCircle2,
-  AlertCircle
+  UserCheck,
+  ListChecks,
 } from 'lucide-react';
 import { fetchRequestsRequest } from '../../store/slices/legalRequestSlice';
 import { fetchCasesRequest } from '../../store/slices/caseSlice';
 import { fetchAppointmentsRequest } from '../../store/slices/appointmentSlice';
 import { fetchMyLearningRequest } from '../../store/slices/courseSlice';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+import LegalAssistantChat from '../../components/client/LegalAssistantChat';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
+/**
+ * Generates a contextual Plan of Action for each raised LegalRequest
+ */
+function buildIssuePlanOfAction(req) {
+  const steps = [];
+  if (req.is_urgent) {
+    steps.push('Priority Matter: Keep all original documents, ID proof, and digital evidence ready for immediate review.');
+  }
+  if (req.status === 'NEW' || req.status === 'UNDER_REVIEW') {
+    steps.push('Awaiting advocate assignment — you can also directly book a consultation slot from the Advocates Directory.');
+  } else if (req.assignedAdvocate?.user?.full_name) {
+    steps.push(`Assigned to ${req.assignedAdvocate.user.full_name} — schedule your initial strategy consultation and upload supporting files.`);
+  }
+  if (!req.has_legal_notice && !req.has_court_case) {
+    steps.push('Step 1: Discuss sending a formal Legal Notice or pre-litigation mediation before filing in court.');
+  }
+  if (req.has_fir) {
+    steps.push('FIR Registered: Obtain a certified FIR copy and track investigation/chargesheet progress with your advocate.');
+  }
+  if (req.has_court_case) {
+    steps.push('Active Court Case: Track next hearing date, vakalatnama filing, and written submissions in My Cases.');
+  }
+  return steps;
+}
+
 const ClientDashboard = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
   const { requests, loading: reqLoading } = useSelector((state) => state.legalRequest);
-  const { cases, loading: caseLoading } = useSelector((state) => state.cases);
+  const { cases } = useSelector((state) => state.cases);
   const { appointments, loading: apptLoading } = useSelector((state) => state.appointments);
   const { myLearning } = useSelector((state) => state.courses);
 
@@ -51,7 +77,7 @@ const ClientDashboard = () => {
           <Card className="p-5 border-l-4 border-l-navy-900 flex items-center justify-between">
             <div>
               <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">
-                Active Requests
+                Raised Issues
               </span>
               <p className="text-2xl font-extrabold text-navy-900 mt-0.5">{activeRequests.length}</p>
             </div>
@@ -104,78 +130,127 @@ const ClientDashboard = () => {
               Need immediate legal assistance or advocate consultation?
             </h3>
             <p className="text-xs text-slate-300">
-              Submit a new guided matter request to get matched with an enrolled High Court / District advocate.
+              Raise a new legal issue to get matched with a verified advocate and receive a structured Plan of Action.
             </p>
           </div>
           <Link to="/legal-help">
             <Button variant="gold" size="sm" className="font-bold shadow-gold flex-shrink-0">
-              <Plus className="w-4 h-4 mr-1" /> New Legal Request
+              <Plus className="w-4 h-4 mr-1" /> Raise New Legal Issue
             </Button>
           </Link>
         </div>
 
-        {/* 2-Column Grid: Active Requests & Consultations */}
+        {/* Layman Legal Assistant & Issue Classifier Chatbot */}
+        <LegalAssistantChat />
+
+        {/* 2-Column Grid: My Raised Issues + Assigned Lawyer + Plan of Action | Consultations */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left: Active Legal Requests (7 cols) */}
+          {/* Left: My Raised Issues, Assigned Lawyer & Plan of Action (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-navy-900 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-gold-500" /> Active Legal Requests
+                <FileText className="w-4 h-4 text-gold-500" /> My Raised Issues &amp; Plan of Action
               </h2>
               <Link to="/app/legal-requests" className="text-xs font-semibold text-navy-900 hover:text-gold-600">
-                View All Requests →
+                View All Issues →
               </Link>
             </div>
 
             {reqLoading ? (
               <LoadingSpinner size="sm" />
             ) : requests.length === 0 ? (
-              <Card className="p-8 text-center text-xs text-slate-500">
-                No active legal assistance requests. Click "New Legal Request" to start.
+              <Card className="p-8 text-center text-xs text-slate-500 space-y-2">
+                <p>You have not raised any legal issues yet.</p>
+                <p>Use the Legal Assistant above to classify your problem, or click &ldquo;Raise New Legal Issue&rdquo;.</p>
               </Card>
             ) : (
-              <div className="space-y-3">
-                {requests.slice(0, 3).map((req) => (
-                  <Card key={req.id} className="p-4 hover:border-slate-300 flex flex-col justify-between">
-                    <div className="flex items-start justify-between gap-4 mb-2">
-                      <div>
-                        <span className="font-mono text-[11px] font-bold text-gold-600">
-                          {req.request_number}
-                        </span>
-                        <h4 className="text-sm font-bold text-navy-900 mt-0.5 line-clamp-1">{req.title}</h4>
-                        <p className="text-xs text-slate-500 mt-0.5">
-                          {req.category?.name} • {req.city}, {req.state}
-                        </p>
+              <div className="space-y-4">
+                {requests.slice(0, 4).map((req) => {
+                  const lawyerName = req.assignedAdvocate?.user?.full_name;
+                  const planSteps = buildIssuePlanOfAction(req);
+                  return (
+                    <Card key={req.id} className="p-5 hover:border-slate-300 space-y-3">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[11px] font-bold text-gold-600">
+                              {req.request_number}
+                            </span>
+                            {req.category?.name && (
+                              <Badge variant="info" size="xs">{req.category.name}</Badge>
+                            )}
+                          </div>
+                          <h4 className="text-sm font-bold text-navy-900 mt-1">{req.title}</h4>
+                          <p className="text-xs text-slate-500 mt-0.5">
+                            Jurisdiction: {req.city}, {req.state}
+                          </p>
+                        </div>
+                        <Badge
+                          variant={
+                            req.status === 'RESOLVED'
+                              ? 'success'
+                              : req.status === 'NEW'
+                              ? 'gold'
+                              : req.status === 'LAWYER_ASSIGNED'
+                              ? 'info'
+                              : 'navy'
+                          }
+                          size="xs"
+                        >
+                          {req.status?.replace(/_/g, ' ')}
+                        </Badge>
                       </div>
-                      <Badge
-                        variant={
-                          req.status === 'RESOLVED'
-                            ? 'success'
-                            : req.status === 'NEW'
-                            ? 'gold'
-                            : req.status === 'LAWYER_ASSIGNED'
-                            ? 'info'
-                            : 'navy'
-                        }
-                        size="xs"
-                      >
-                        {req.status?.replace(/_/g, ' ')}
-                      </Badge>
-                    </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-400">
-                        Submitted: {new Date(req.created_at).toLocaleDateString('en-IN')}
-                      </span>
-                      <Link
-                        to={`/app/legal-requests/${req.id}`}
-                        className="font-bold text-navy-900 hover:text-gold-600 inline-flex items-center"
-                      >
-                        Track Status <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                      </Link>
-                    </div>
-                  </Card>
-                ))}
+                      {/* Assigned Lawyer Box */}
+                      <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2 text-slate-700">
+                          <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>
+                            <strong>Assigned Lawyer:</strong>{' '}
+                            {lawyerName ? (
+                              <span className="text-navy-900 font-semibold">{lawyerName}</span>
+                            ) : (
+                              <span className="text-amber-700 font-medium">Pending Assignment (Legal Team Reviewing)</span>
+                            )}
+                          </span>
+                        </div>
+                        {!lawyerName && (
+                          <Link to="/advocates" className="text-navy-900 font-bold hover:text-gold-600 shrink-0">
+                            Browse Lawyers
+                          </Link>
+                        )}
+                      </div>
+
+                      {/* Plan of Action for this Issue */}
+                      <div className="px-3.5 py-3 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                          <ListChecks className="w-3.5 h-3.5 text-emerald-600" />
+                          Plan of Action
+                        </div>
+                        <ul className="space-y-1 text-xs text-slate-700">
+                          {planSteps.map((step, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span className="text-slate-400">
+                          Submitted: {new Date(req.created_at).toLocaleDateString('en-IN')}
+                        </span>
+                        <Link
+                          to={`/app/legal-requests/${req.id}`}
+                          className="font-bold text-navy-900 hover:text-gold-600 inline-flex items-center"
+                        >
+                          Track Full Timeline <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                        </Link>
+                      </div>
+                    </Card>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -207,7 +282,7 @@ const ClientDashboard = () => {
                           {appt.appointment_number}
                         </span>
                         <h4 className="text-xs font-bold text-navy-900 mt-0.5">
-                          {appt.lawyer?.user?.full_name}
+                          {appt.lawyer?.user?.full_name || appt.advocate?.user?.full_name || 'Assigned Advocate'}
                         </h4>
                       </div>
                       <Badge variant="success" size="xs">

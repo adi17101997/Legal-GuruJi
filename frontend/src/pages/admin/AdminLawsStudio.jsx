@@ -37,7 +37,7 @@ const AdminLawsStudio = () => {
     try {
       const parsed = JSON.parse(ingestJson);
       const res = await axiosInstance.post('/pan-india/ingest', parsed);
-      setIngestStatus(`Success: ${JSON.stringify(res.data?.data || res.data)}`);
+      setIngestStatus(`Success: ${JSON.stringify(res?.data || res)}`);
       dispatch(fetchLawsRequest());
     } catch (err) {
       setIngestStatus(`Error: ${err.response?.data?.message || err.message}`);

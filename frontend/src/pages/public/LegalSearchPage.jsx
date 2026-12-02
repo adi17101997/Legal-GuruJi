@@ -14,6 +14,7 @@ import {
 import { globalSearchRequest } from '../../store/slices/searchSlice';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import AskLegalAIDrawer from '../../components/common/AskLegalAIDrawer';
 
 const LegalSearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -68,6 +69,11 @@ const LegalSearchPage = () => {
             Search
           </button>
         </form>
+
+        {/* Grounded Legal AI Assistant */}
+        <div className="max-w-3xl mx-auto">
+          <AskLegalAIDrawer />
+        </div>
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 border-b border-slate-900 pb-4">

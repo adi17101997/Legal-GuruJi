@@ -32,6 +32,11 @@ const LawsPage = () => {
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category_id') || '');
   const [selectedType, setSelectedType] = useState('ALL');
+  const [selectedLawType, setSelectedLawType] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState('');
+  const [selectedLetter, setSelectedLetter] = useState('');
+  const [page, setPage] = useState(1);
+  const LIMIT = 24;
 
   const { laws, total, loading } = useSelector((state) => state.laws);
   const { categories } = useSelector((state) => state.legalCategories);
@@ -44,9 +49,14 @@ const LawsPage = () => {
     const params = {
       search: searchTerm,
       category_id: selectedCategory,
+      law_type: selectedLawType,
+      status: selectedStatus,
+      letter: selectedLetter,
+      page,
+      limit: LIMIT,
     };
     dispatch(fetchLawsRequest(params));
-  }, [dispatch, searchTerm, selectedCategory]);
+  }, [dispatch, searchTerm, selectedCategory, selectedLawType, selectedStatus, selectedLetter, page]);
 
   const safeLaws = Array.isArray(laws) ? laws : [];
   const safeCategories = Array.isArray(categories) ? categories : [];
@@ -117,33 +127,108 @@ const LawsPage = () => {
         </div>
 
         {/* ========================================================================= */}
-        {/* 3. SEARCH & CATEGORY FILTER */}
+        {/* 3. SEARCH, CATEGORY, JURISDICTION & STATUS FILTERS + A-Z BAR */}
         {/* ========================================================================= */}
-        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="sm:col-span-2 relative">
-            <Search className="absolute left-4 top-3.5 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search acts by name, short name or subject (e.g. BNS, Constitution, Environment, 138, RERA)..."
-              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner"
-            />
+        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="lg:col-span-2 relative">
+              <Search className="absolute left-4 top-3.5 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Search acts (e.g. BNS, Constitution, 138, RERA)..."
+                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner"
+              />
+            </div>
+
+            <div>
+              <select
+                value={selectedCategory}
+                onChange={(e) => {
+                  setSelectedCategory(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner cursor-pointer"
+              >
+                <option value="" className="bg-slate-900 text-slate-400">All 36 Legal Categories</option>
+                {safeCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id} className="bg-slate-900 text-white">
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <select
+                value={selectedLawType}
+                onChange={(e) => {
+                  setSelectedLawType(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+              >
+                <option value="" className="bg-slate-900 text-slate-400">All Jurisdictions</option>
+                <option value="CONSTITUTION" className="bg-slate-900 text-white">Constitution</option>
+                <option value="CENTRAL_ACT" className="bg-slate-900 text-white">Central Acts</option>
+                <option value="STATE_ACT" className="bg-slate-900 text-white">State Acts</option>
+              </select>
+            </div>
+
+            <div>
+              <select
+                value={selectedStatus}
+                onChange={(e) => {
+                  setSelectedStatus(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+              >
+                <option value="" className="bg-slate-900 text-slate-400">All Statuses</option>
+                <option value="IN_FORCE" className="bg-slate-900 text-white">In Force</option>
+                <option value="AMENDED" className="bg-slate-900 text-white">Amended</option>
+                <option value="REPEALED" className="bg-slate-900 text-white">Repealed</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner cursor-pointer"
+          {/* A-Z Quick-Jump Bar */}
+          <div className="flex flex-wrap items-center gap-1 pt-2 border-t border-slate-800">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedLetter('');
+                setPage(1);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                selectedLetter === ''
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+              }`}
             >
-              <option value="" className="bg-slate-900 text-slate-400">All 26 Legal Categories</option>
-              {safeCategories.map((cat) => (
-                <option key={cat.id} value={cat.id} className="bg-slate-900 text-white">
-                  {cat.name}
-                </option>
-              ))}
-            </select>
+              ALL
+            </button>
+            {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => (
+              <button
+                key={ch}
+                type="button"
+                onClick={() => {
+                  setSelectedLetter(ch);
+                  setPage(1);
+                }}
+                className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition ${
+                  selectedLetter === ch
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                }`}
+              >
+                {ch}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -187,12 +272,20 @@ const LawsPage = () => {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                    <span className="flex items-center gap-1.5 font-mono text-emerald-400">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      In Force
+                    <span
+                      className={`flex items-center gap-1.5 font-mono ${
+                        law.status === 'REPEALED' ? 'text-rose-400' : 'text-emerald-400'
+                      }`}
+                    >
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          law.status === 'REPEALED' ? 'bg-rose-400' : 'bg-emerald-400 animate-pulse'
+                        }`}
+                      />
+                      {law.status || 'IN_FORCE'}
                     </span>
                     <span className="text-amber-400 group-hover:translate-x-1 transition-transform flex items-center font-bold">
-                      Read Bare Act & Sections <ChevronRight className="w-4 h-4 ml-1" />
+                      Read Bare Act &amp; Sections <ChevronRight className="w-4 h-4 ml-1" />
                     </span>
                   </div>
                 </Link>
@@ -210,10 +303,41 @@ const LawsPage = () => {
                   setSearchTerm('');
                   setSelectedCategory('');
                   setSelectedType('ALL');
+                  setSelectedLawType('');
+                  setSelectedStatus('');
+                  setSelectedLetter('');
+                  setPage(1);
                 }}
               >
                 Reset Filters
               </Button>
+            </div>
+          )}
+
+          {/* Server-Side Pagination Controls */}
+          {total > LIMIT && (
+            <div className="mt-8 flex items-center justify-between border-t border-slate-800 pt-6">
+              <span className="text-xs font-mono text-slate-400">
+                Showing page {page} of {Math.ceil(total / LIMIT)} ({total} total acts)
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  Previous
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  disabled={page >= Math.ceil(total / LIMIT)}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Next
+                </Button>
+              </div>
             </div>
           )}
         </div>

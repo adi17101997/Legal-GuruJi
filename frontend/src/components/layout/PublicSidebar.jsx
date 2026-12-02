@@ -51,7 +51,7 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
   const dispatch = useDispatch();
 
   const { categories, loading } = useSelector((state) => state.legalCategories || state.legalCategory);
-  
+
   // Track open state for categories by category ID
   const [openSections, setOpenSections] = useState({
     1: true,
@@ -76,7 +76,6 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
   const isActive = (path) => location.pathname === path;
 
-  // Safe category list
   const safeCategories = useMemo(() => {
     if (!categories || !Array.isArray(categories)) return [];
     return categories;
@@ -92,7 +91,7 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}
     >
-      {/* Top Header */}
+
       <div className="p-4 border-b border-slate-850 bg-slate-900/50 flex items-center justify-between">
         <div>
           <h2 className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
@@ -129,9 +128,8 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
                 <button
                   type="button"
                   onClick={() => toggleSection(cat.id, defaultOpen)}
-                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-slate-900 font-bold transition-colors text-left ${
-                    isOpened ? 'bg-slate-900/40 text-slate-200' : 'text-slate-300'
-                  }`}
+                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-slate-900 font-bold transition-colors text-left ${isOpened ? 'bg-slate-900/40 text-slate-200' : 'text-slate-300'
+                    }`}
                 >
                   <div className="flex items-center gap-2 min-w-0 pr-2">
                     {getCategoryIcon(cat.slug, cat.name)}
@@ -213,18 +211,16 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
                             <Link
                               key={law.id}
                               to={`/laws/${law.id}`}
-                              className={`block px-2 py-1 rounded transition-colors ${
-                                isLawActive
+                              className={`block px-2 py-1 rounded transition-colors ${isLawActive
                                   ? 'text-amber-300 font-bold bg-amber-500/10'
                                   : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                              }`}
+                                }`}
                             >
                               {law.short_name || law.title}
                             </Link>
                           );
                         })}
 
-                    {/* Category Overview Link */}
                     <Link
                       to={`/categories/${cat.slug}`}
                       className="block px-2 py-1 text-[10px] font-semibold text-amber-400/90 hover:text-amber-300 hover:underline pt-0.5"
@@ -237,12 +233,9 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
             );
           })
         ) : (
-          <div className="p-3 text-slate-500 text-center">No categories loaded.</div>
+          <div className="p-3 text-slate-500 text-center">No categories loaded</div>
         )}
 
-        {/* ========================================================================= */}
-        {/* PLATFORM QUICK ACCESS */}
-        {/* ========================================================================= */}
         <div className="pt-3 border-t border-slate-850 space-y-1.5">
           <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400/90 font-mono px-2 block">
             Platform & Desk
@@ -250,11 +243,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/categories"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/categories')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/categories')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
             <span>26 Legal Practice Areas</span>
@@ -262,11 +254,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/laws"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/laws')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/laws')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <Scale className="w-3.5 h-3.5 text-amber-400" />
             <span>Master Bare Acts Library</span>
@@ -274,11 +265,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/articles"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/articles')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/articles')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <BookMarked className="w-3.5 h-3.5 text-amber-400" />
             <span>Law Articles & Decoded Guides</span>
@@ -286,11 +276,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/advocates"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/advocates')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/advocates')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <Users className="w-3.5 h-3.5 text-amber-400" />
             <span>Team's Lawyers List</span>
@@ -298,11 +287,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/legal-help"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/legal-help')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/legal-help')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <HelpCircle className="w-3.5 h-3.5 text-emerald-400" />
             <span>Get Legal Help Wizard</span>
@@ -310,11 +298,10 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
           <Link
             to="/founder"
-            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${
-              isActive('/founder')
+            className={`flex items-center gap-2 px-2.5 py-2 rounded-xl transition-all ${isActive('/founder')
                 ? 'text-amber-400 bg-amber-500/10 font-bold border border-amber-500/30'
                 : 'text-slate-300 hover:text-white hover:bg-slate-900'
-            }`}
+              }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Owner & Founder</span>

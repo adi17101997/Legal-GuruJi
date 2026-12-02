@@ -17,6 +17,7 @@ import {
 import { fetchSectionDetailRequest } from '../../store/slices/lawSlice';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import AskLegalAIDrawer from '../../components/common/AskLegalAIDrawer';
 
 const SectionDetailPage = () => {
   const { lawId, sectionId, id } = useParams();
@@ -395,6 +396,12 @@ const SectionDetailPage = () => {
             )}
           </div>
         )}
+
+        {/* CONTEXT-AWARE GROUNDED AI ASSISTANT */}
+        <AskLegalAIDrawer
+          sectionId={currentSection.id}
+          sectionLabel={`${currentSection.law?.short_name || 'Act'} Sec. ${currentSection.section_number}`}
+        />
 
         {/* CONNECT WITH AN ADVOCATE CTA */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-amber-500/20 via-slate-900 to-slate-900 border border-amber-500/40 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">

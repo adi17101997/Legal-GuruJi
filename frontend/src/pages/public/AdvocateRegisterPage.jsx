@@ -17,13 +17,54 @@ import {
 } from 'lucide-react';
 import { registerAdvocateRequest, clearAdvocateState } from '../../store/slices/advocateSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
+import axiosInstance from '../../services/axiosInstance';
 import Button from '../../components/common/Button';
 import FormField from '../../components/common/FormField';
 import Card from '../../components/common/Card';
 
+const FALLBACK_INDIAN_STATES_UTS = [
+  'Andaman and Nicobar Islands',
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chandigarh',
+  'Chhattisgarh',
+  'Dadra and Nagar Haveli and Daman and Diu',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jammu and Kashmir',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Ladakh',
+  'Lakshadweep',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'NCT of Delhi',
+  'Odisha',
+  'Puducherry',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+].map((name) => ({ code: name, name }));
+
 const AdvocateRegisterPage = () => {
   const [step, setStep] = useState(1);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [statesList, setStatesList] = useState(FALLBACK_INDIAN_STATES_UTS);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -32,10 +73,26 @@ const AdvocateRegisterPage = () => {
 
   useEffect(() => {
     dispatch(fetchCategoriesRequest());
+    axiosInstance
+      .get('/pan-india/states')
+      .then((stRes) => {
+        if (Array.isArray(stRes?.data) && stRes.data.length > 0) {
+          setStatesList(stRes.data);
+        }
+      })
+      .catch(() => {
+        // Keep complete 28 States + 8 UTs fallback if backend route is unavailable
+      });
     return () => {
       dispatch(clearAdvocateState());
     };
   }, [dispatch]);
+
+  useEffect(() => {
+    if (registerSuccess) {
+      navigate('/advocate/dashboard', { replace: true });
+    }
+  }, [registerSuccess, navigate]);
 
   const stateBarCouncils = [
     'Bar Council of Delhi',
@@ -57,7 +114,9 @@ const AdvocateRegisterPage = () => {
   const validationSchema = Yup.object({
     full_name: Yup.string().required('Full name is required as per Bar records'),
     email: Yup.string().email('Invalid email address').required('Email is required'),
-    phone: Yup.string().required('Contact mobile number is required'),
+    phone: Yup.string()
+      .matches(/^\d{10}$/, 'Mobile number must be exactly 10 digits')
+      .required('Contact mobile number is required'),
     password: Yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
     bar_council_enrollment_number: Yup.string().required('Bar Council Enrollment Number is mandatory (e.g. D/1428/2014)'),
     state_bar_council: Yup.string().required('State Bar Council is required'),
@@ -78,7 +137,7 @@ const AdvocateRegisterPage = () => {
       state_bar_council: '',
       experience_years: 3,
       city: '',
-      state: '',
+      state: 'NCT of Delhi',
       office_address: '',
       bio: '',
       practice_areas: [],
@@ -219,11 +278,17 @@ const AdvocateRegisterPage = () => {
                 <FormField
                   label="Mobile Number"
                   name="phone"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
                   value={formik.values.phone}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    formik.setFieldValue('phone', digitsOnly);
+                  }}
                   onBlur={formik.handleBlur}
                   error={formik.touched.phone && formik.errors.phone}
-                  placeholder="+91 98765 43210"
+                  placeholder="9876543210"
                   required
                 />
               </div>
@@ -317,14 +382,21 @@ const AdvocateRegisterPage = () => {
                   required
                 />
                 <FormField
-                  label="State"
+                  as="select"
+                  label="State / UT"
                   name="state"
                   value={formik.values.state}
                   onChange={formik.handleChange}
                   error={formik.touched.state && formik.errors.state}
-                  placeholder="e.g. Delhi"
                   required
-                />
+                >
+                  <option value="" className="bg-slate-900 text-slate-400">Select State / UT</option>
+                  {statesList.map((s) => (
+                    <option key={s.code || s.name} value={s.name} className="bg-slate-900 text-white">
+                      {s.name}
+                    </option>
+                  ))}
+                </FormField>
               </div>
 
               <FormField
@@ -334,6 +406,13 @@ const AdvocateRegisterPage = () => {
                 onChange={formik.handleChange}
                 placeholder="Chamber No., Court Complex / Law Chambers..."
               />
+
+              {error && (
+                <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
 
               <div className="pt-4 flex justify-between">
                 <Button type="button" variant="secondary" onClick={() => setStep(1)}>
@@ -430,6 +509,13 @@ const AdvocateRegisterPage = () => {
                 onChange={formik.handleChange}
                 placeholder="Brief summary of your litigation standing, courts of practice, and areas of expertise..."
               />
+
+              {error && (
+                <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
 
               <div className="pt-4 flex justify-between">
                 <Button type="button" variant="secondary" onClick={() => setStep(2)}>

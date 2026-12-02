@@ -128,8 +128,8 @@ const Footer = () => {
                 Statutory Regulatory Notice & Disclaimer (Bar Council of India)
               </h5>
               <p className="text-xs text-slate-400 leading-relaxed">
-                As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising in any manner. 
-                LegalGuruji is an educational and legal knowledge platform designed to provide freely accessible statutory information and enable citizens to contact independent verified advocates. 
+                As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising in any manner.
+                LegalGuruji is an educational and legal knowledge platform designed to provide freely accessible statutory information and enable citizens to contact independent verified advocates.
                 The legal content, bare act sections, and articles on this platform do not constitute formal legal advice.
               </p>
             </div>
@@ -142,7 +142,7 @@ const Footer = () => {
           <p className="flex items-center gap-1">
             Conceptualized with <Heart className="w-3.5 h-3.5 text-amber-500 fill-amber-500" /> by{' '}
             <Link to="/founder" className="text-slate-300 hover:text-amber-400 font-semibold underline">
-              Aditya Akash Kashyap
+              Aditya Kashyap
             </Link>
           </p>
         </div>

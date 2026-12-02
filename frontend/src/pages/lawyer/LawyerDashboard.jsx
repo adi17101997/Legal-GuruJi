@@ -55,7 +55,7 @@ const LawyerDashboard = () => {
                 <span>Submit your Bar Council ID and certificate to receive verified badge and public directory bookings.</span>
               </div>
             </div>
-            <Link to="/lawyer/profile">
+            <Link to="/advocate/profile">
               <Button variant="secondary" size="sm" className="text-xs">
                 Submit Credentials
               </Button>
@@ -122,7 +122,7 @@ const LawyerDashboard = () => {
               <h2 className="text-base font-bold text-navy-900 flex items-center gap-2">
                 <FileText className="w-4 h-4 text-gold-500" /> Intake Requests Assigned to You
               </h2>
-              <Link to="/lawyer/requests" className="text-xs font-semibold text-navy-900 hover:text-gold-600">
+              <Link to="/advocate/requests" className="text-xs font-semibold text-navy-900 hover:text-gold-600">
                 View All Requests →
               </Link>
             </div>
@@ -156,7 +156,7 @@ const LawyerDashboard = () => {
                       <span className="text-slate-400">
                         {new Date(req.created_at).toLocaleDateString('en-IN')}
                       </span>
-                      <Link to={`/lawyer/requests`}>
+                      <Link to="/advocate/requests">
                         <Button variant="primary" size="sm" className="text-xs">
                           Manage Request <ArrowRight className="w-3.5 h-3.5 ml-1" />
                         </Button>

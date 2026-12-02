@@ -50,11 +50,11 @@ const AdminFounderCMS = () => {
     enableReinitialize: true,
     initialValues: {
       // Founder Values
-      name: founder?.name || 'Aditya Akash Kashyap',
+      name: founder?.name || 'Aditya Kashyap',
       title: founder?.title || 'Founder & Software Engineer',
       bio_short:
         founder?.bio_short ||
-        'Aditya Akash Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
+        'Aditya Kashyap is a software engineer who wishes to serve society by making legal knowledge easier to understand and freely accessible to everyone.',
       story: founder?.story || '',
       vision: founder?.vision || '',
       mission: founder?.mission || '',
