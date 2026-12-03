@@ -14,6 +14,7 @@ import legalRequestReducer from './slices/legalRequestSlice';
 import caseReducer from './slices/caseSlice';
 import appointmentReducer from './slices/appointmentSlice';
 import documentReducer from './slices/documentSlice';
+import courseReducer from './slices/courseSlice';
 import adminReducer from './slices/adminSlice';
 import notificationReducer from './slices/notificationSlice';
 
@@ -34,9 +35,11 @@ export const store = configureStore({
     search: searchReducer,
     settings: settingsReducer,
     legalRequests: legalRequestReducer,
+    legalRequest: legalRequestReducer,
     cases: caseReducer,
     appointments: appointmentReducer,
     documents: documentReducer,
+    courses: courseReducer,
     admin: adminReducer,
     notifications: notificationReducer,
   },

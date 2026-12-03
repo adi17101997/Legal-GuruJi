@@ -53,15 +53,15 @@ function buildIssuePlanOfAction(req) {
 const ClientDashboard = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-  const { requests, loading: reqLoading } = useSelector((state) => state.legalRequest);
-  const { cases } = useSelector((state) => state.cases);
-  const { appointments, loading: apptLoading } = useSelector((state) => state.appointments);
-  const { myLearning } = useSelector((state) => state.courses);
+  const { requests = [], loading: reqLoading } = useSelector((state) => state.legalRequests || state.legalRequest || {});
+  const { cases = [] } = useSelector((state) => state.cases || {});
+  const { appointments = [], loading: apptLoading } = useSelector((state) => state.appointments || {});
+  const { myLearning = [] } = useSelector((state) => state.courses || {});
 
   useEffect(() => {
-    dispatch(fetchRequestsRequest({ limit: 5 }));
-    dispatch(fetchCasesRequest({ limit: 5 }));
-    dispatch(fetchAppointmentsRequest({ limit: 5 }));
+    dispatch(fetchRequestsRequest());
+    dispatch(fetchCasesRequest());
+    dispatch(fetchAppointmentsRequest());
     dispatch(fetchMyLearningRequest());
   }, [dispatch]);
 

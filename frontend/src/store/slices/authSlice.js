@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const getInitialUser = () => {
   try {
-    const user = localStorage.getItem('lg_user');
+    const user = sessionStorage.getItem('lg_user');
     return user ? JSON.parse(user) : null;
   } catch (e) {
     return null;
@@ -11,8 +11,8 @@ const getInitialUser = () => {
 
 const initialState = {
   user: getInitialUser(),
-  token: localStorage.getItem('lg_token') || null,
-  isAuthenticated: !!localStorage.getItem('lg_token'),
+  token: sessionStorage.getItem('lg_token') || null,
+  isAuthenticated: !!(sessionStorage.getItem('lg_token') && getInitialUser()),
   loading: false,
   error: null,
   successMessage: null,
@@ -47,14 +47,14 @@ const authSlice = createSlice({
       state.token = action.payload.token;
       state.isAuthenticated = true;
       state.error = null;
-      localStorage.setItem('lg_token', action.payload.token);
-      localStorage.setItem('lg_user', JSON.stringify(action.payload.user));
+      sessionStorage.setItem('lg_token', action.payload.token);
+      sessionStorage.setItem('lg_user', JSON.stringify(action.payload.user));
     },
     updateProfileSuccess: (state, action) => {
       state.loading = false;
       state.user = action.payload;
       state.successMessage = 'Profile updated successfully!';
-      localStorage.setItem('lg_user', JSON.stringify(action.payload));
+      sessionStorage.setItem('lg_user', JSON.stringify(action.payload));
     },
     authFailure: (state, action) => {
       state.loading = false;
@@ -67,6 +67,8 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = null;
       state.successMessage = null;
+      sessionStorage.removeItem('lg_token');
+      sessionStorage.removeItem('lg_user');
       localStorage.removeItem('lg_token');
       localStorage.removeItem('lg_user');
     },

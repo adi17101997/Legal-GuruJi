@@ -107,7 +107,7 @@ const LawyerAvailability = () => {
 
         <form onSubmit={handleSave} className="space-y-4">
           <Card className="p-6 sm:p-8 space-y-4">
-            <h3 className="text-base font-bold text-navy-900 border-b border-slate-100 pb-3">
+            <h3 className="text-base font-bold text-white border-b border-slate-100 pb-3">
               Working Days & Time Windows (30-Minute Consultation Slots)
             </h3>
 
@@ -118,11 +118,10 @@ const LawyerAvailability = () => {
                 return (
                   <div
                     key={day.id}
-                    className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                      dayState.enabled
-                        ? 'border-navy-800/60 bg-navy-50/20'
-                        : 'border-slate-200 bg-slate-50/60 opacity-60'
-                    }`}
+                    className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${dayState.enabled
+                      ? 'border-navy-800/60 bg-navy-50/20'
+                      : 'border-slate-200 bg-slate-50/60 opacity-60'
+                      }`}
                   >
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input

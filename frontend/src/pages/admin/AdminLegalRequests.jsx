@@ -25,7 +25,7 @@ const AdminLegalRequests = () => {
 
   useEffect(() => {
     dispatch(fetchRequestsRequest({ search, status: statusFilter }));
-    dispatch(fetchLawyersRequest({ limit: 100 }));
+    dispatch(fetchLawyersRequest());
   }, [dispatch, search, statusFilter]);
 
   const handleOpenAssignModal = (req) => {

@@ -8,6 +8,7 @@ import {
   authSuccess,
   updateProfileSuccess,
   authFailure,
+  logout,
 } from '../slices/authSlice';
 
 function* handleLogin(action) {
@@ -33,7 +34,7 @@ function* handleFetchMe() {
     const response = yield call(axiosInstance.get, '/auth/me');
     yield put(updateProfileSuccess(response.data));
   } catch (error) {
-    yield put(authFailure(error.message));
+    yield put(logout());
   }
 }
 

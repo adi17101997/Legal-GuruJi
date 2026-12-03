@@ -11,7 +11,7 @@ const axiosInstance = axios.create({
 // Request Interceptor: Attach JWT Token
 axiosInstance.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('lg_token');
+    const token = sessionStorage.getItem('lg_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -28,9 +28,16 @@ axiosInstance.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       // Clear expired session
+      sessionStorage.removeItem('lg_token');
+      sessionStorage.removeItem('lg_user');
       localStorage.removeItem('lg_token');
       localStorage.removeItem('lg_user');
-      if (window.location.pathname.startsWith('/app') || window.location.pathname.startsWith('/lawyer') || window.location.pathname.startsWith('/admin')) {
+      if (
+        window.location.pathname.startsWith('/app') ||
+        window.location.pathname.startsWith('/advocate/dashboard') ||
+        window.location.pathname.startsWith('/lawyer') ||
+        window.location.pathname.startsWith('/admin')
+      ) {
         window.location.href = '/login?expired=true';
       }
     }

@@ -28,7 +28,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     dispatch(fetchDashboardStatsRequest());
-    dispatch(fetchAuditLogsRequest({ limit: 6 }));
+    dispatch(fetchAuditLogsRequest());
   }, [dispatch]);
 
   const kpis = [

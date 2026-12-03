@@ -25,16 +25,17 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 const LawyerDashboard = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
-  const { requests, loading: reqLoading } = useSelector((state) => state.legalRequest);
-  const { cases, loading: caseLoading } = useSelector((state) => state.cases);
-  const { appointments, loading: apptLoading } = useSelector((state) => state.appointments);
-  const { myProfile } = useSelector((state) => state.lawyer);
+  const { requests = [], loading: reqLoading } = useSelector((state) => state.legalRequests || state.legalRequest || {});
+  const { cases = [], loading: caseLoading } = useSelector((state) => state.cases || {});
+  const { appointments = [], loading: apptLoading } = useSelector((state) => state.appointments || {});
+  const { myProfile, myChamberProfile } = useSelector((state) => state.lawyer || {});
+  const chamberProfile = myProfile || myChamberProfile;
 
   useEffect(() => {
     dispatch(fetchMyLawyerProfileRequest());
-    dispatch(fetchRequestsRequest({ limit: 5 }));
-    dispatch(fetchCasesRequest({ limit: 5 }));
-    dispatch(fetchAppointmentsRequest({ limit: 5 }));
+    dispatch(fetchRequestsRequest());
+    dispatch(fetchCasesRequest());
+    dispatch(fetchAppointmentsRequest());
   }, [dispatch]);
 
   const activeCases = cases.filter((c) => c.status === 'ACTIVE');
@@ -46,12 +47,12 @@ const LawyerDashboard = () => {
     <DashboardLayout title={`Advocate Chamber • ${user?.full_name || 'Advocate'}`}>
       <div className="space-y-8">
         {/* Verification Status Banner */}
-        {myProfile?.verification_status !== 'VERIFIED' && (
+        {chamberProfile?.verification_status !== 'VERIFIED' && (
           <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center justify-between text-xs text-amber-900 shadow-xs">
             <div className="flex items-center gap-3">
               <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
               <div>
-                <span className="font-bold block">Bar Council Verification Status: {myProfile?.verification_status || 'PENDING'}</span>
+                <span className="font-bold block">Bar Council Verification Status: {chamberProfile?.verification_status || 'PENDING'}</span>
                 <span>Submit your Bar Council ID and certificate to receive verified badge and public directory bookings.</span>
               </div>
             </div>

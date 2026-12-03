@@ -84,12 +84,12 @@ const AdminArticles = () => {
                     className="w-full h-40 object-cover"
                   />
                   <div className="p-5 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="warning" size="xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 truncate max-w-[74%]">
                         {art.category?.name || 'Legal Guide'}
-                      </Badge>
-                      <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono">
-                        <Clock className="w-3 h-3" /> {art.read_time_minutes} Mins
+                      </span>
+                      <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono whitespace-nowrap shrink-0">
+                        <Clock className="w-3 h-3 shrink-0" /> {art.read_time_minutes} Mins
                       </span>
                     </div>
 

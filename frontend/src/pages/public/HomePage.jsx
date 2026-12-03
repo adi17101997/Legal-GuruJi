@@ -48,9 +48,9 @@ const HomePage = () => {
   const { founder } = useSelector((state) => state.founder);
 
   useEffect(() => {
-    dispatch(fetchLawsRequest({ limit: 8 }));
-    dispatch(fetchAdvocatesRequest({ limit: 4 }));
-    dispatch(fetchArticlesRequest({ limit: 4 }));
+    dispatch(fetchLawsRequest());
+    dispatch(fetchAdvocatesRequest());
+    dispatch(fetchArticlesRequest());
     dispatch(fetchCategoriesRequest());
     dispatch(fetchFounderRequest());
   }, [dispatch]);
@@ -77,10 +77,10 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
           {/* Badge */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+            {/* <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-semibold uppercase tracking-wider">
               <Landmark className="w-3.5 h-3.5" />
               <span>Institutional Patron: Vijya Kashyap (Ex MoEFCC)</span>
-            </div>
+            </div> */}
             {/* <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono">
               <span>BNS 2023 &bull; BNSS 2023 &bull; BSA 2023 In Force</span>
             </div> */}
@@ -319,9 +319,11 @@ const HomePage = () => {
                 className="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 transition-all flex flex-col justify-between group shadow-lg"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge variant="warning">{law.short_name || `Act of ${law.year}`}</Badge>
-                    <span className="text-xs font-mono text-slate-400">{law.year}</span>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 truncate max-w-[76%]">
+                      {law.short_name || `Act of ${law.year}`}
+                    </span>
+                    <span className="text-xs font-mono text-slate-400 shrink-0">{law.year}</span>
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 font-serif">
                     {law.title}
@@ -331,9 +333,9 @@ const HomePage = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-mono text-amber-400/90">{law.act_number || 'Central Act'}</span>
-                  <span className="text-amber-400 group-hover:translate-x-1 transition-transform flex items-center font-semibold">
+                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="font-mono text-amber-400/90 truncate">{law.act_number || 'Central Act'}</span>
+                  <span className="text-amber-400 group-hover:translate-x-1 transition-transform flex items-center font-semibold whitespace-nowrap shrink-0">
                     Read Act <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                   </span>
                 </div>

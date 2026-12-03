@@ -19,6 +19,7 @@ import {
   Building
 } from 'lucide-react';
 import { registerRequest, clearAuthMessages } from '../../store/slices/authSlice';
+import { useToast } from '../../context/ToastContext';
 import axiosInstance from '../../services/axiosInstance';
 import Button from '../../components/common/Button';
 import FormField from '../../components/common/FormField';
@@ -81,7 +82,14 @@ const RegisterPage = () => {
   );
 
   const { user, isAuthenticated, loading, error } = useSelector((state) => state.auth);
+  const { showToast } = useToast();
   const [statesList, setStatesList] = useState(FALLBACK_INDIAN_STATES_UTS);
+
+  useEffect(() => {
+    if (error) {
+      showToast(error, 'error');
+    }
+  }, [error, showToast]);
 
   useEffect(() => {
     dispatch(clearAuthMessages());
@@ -99,13 +107,14 @@ const RegisterPage = () => {
 
   useEffect(() => {
     if (isAuthenticated && user) {
+      showToast('Account registered successfully!', 'success');
       if (user.role === 'LAWYER' || user.role === 'ADVOCATE') {
         navigate('/advocate/dashboard', { replace: true });
       } else {
         navigate('/app/dashboard', { replace: true });
       }
     }
-  }, [isAuthenticated, user, navigate]);
+  }, [isAuthenticated, user, navigate, showToast]);
 
   const formik = useFormik({
     initialValues: {
@@ -125,20 +134,54 @@ const RegisterPage = () => {
       consultation_fee: 500,
     },
     validationSchema: Yup.object({
-      full_name: Yup.string().required('Full name is required'),
-      email: Yup.string().email('Invalid email address').required('Email is required'),
+      full_name: Yup.string()
+        .trim()
+        .min(2, 'Full name must be at least 2 characters')
+        .max(100, 'Full name cannot exceed 100 characters')
+        .matches(/^[A-Za-z.\s'-]+$/, 'Full name can only contain letters, spaces, dots, and hyphens')
+        .required('Full name is required'),
+      email: Yup.string()
+        .trim()
+        .matches(
+          /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|in|org|net|edu|gov|co\.in|org\.in|ac\.in|gov\.in|nic\.in|io|co|us|uk|info|biz|me|ai|dev|tech|law)$/i,
+          'Please enter a valid email address with a recognized domain (e.g. name@gmail.com or name@example.in)'
+        )
+        .required('Email is required'),
       phone: Yup.string()
         .matches(/^\d{10}$/, 'Mobile number must be exactly 10 digits')
-        .required('Phone number is required'),
-      password: Yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
+        .required('Mobile number is required'),
+      state: Yup.string().required('State / UT is required'),
+      city: Yup.string()
+        .trim()
+        .min(2, 'City must be at least 2 characters')
+        .max(80, 'City name is too long')
+        .required('City is required'),
+      password: Yup.string()
+        .min(6, 'Password must be at least 6 characters')
+        .max(64, 'Password cannot exceed 64 characters')
+        .matches(/^(?=.*[A-Za-z])(?=.*\d)/, 'Password must contain at least one letter and one number')
+        .required('Password is required'),
       confirm_password: Yup.string()
         .oneOf([Yup.ref('password'), null], 'Passwords must match')
         .required('Confirm password is required'),
-      city: Yup.string().required('City is required'),
       ...(selectedRole === 'LAWYER' && {
-        bar_council_enrollment_number: Yup.string().required('Bar Council enrollment number is required'),
+        bar_council_enrollment_number: Yup.string()
+          .trim()
+          .min(3, 'Enter a valid Bar Council enrollment number')
+          .matches(/^[A-Za-z0-9/\- ]{3,30}$/, 'Invalid Bar Council enrollment format (e.g. D/1428/2014)')
+          .required('Bar Council enrollment number is required'),
         state_bar_council: Yup.string().required('State Bar Council is required'),
-        experience_years: Yup.number().min(0, 'Experience cannot be negative').required('Years of experience is required'),
+        experience_years: Yup.number()
+          .typeError('Experience must be a number')
+          .min(0, 'Experience cannot be negative')
+          .max(70, 'Experience cannot exceed 70 years')
+          .required('Years of experience is required'),
+        consultation_fee: Yup.number()
+          .typeError('Fee must be a number')
+          .min(0, 'Fee cannot be negative')
+          .max(500000, 'Consultation fee is too high')
+          .required('Consultation fee is required'),
+        practice_areas: Yup.array().min(1, 'Select at least one practice area'),
       }),
     }),
     onSubmit: (values) => {
@@ -288,7 +331,23 @@ const RegisterPage = () => {
         )}
 
         {/* Registration Form */}
-        <form onSubmit={formik.handleSubmit} className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const errors = await formik.validateForm();
+            if (Object.keys(errors).length > 0) {
+              const touchedAll = {};
+              Object.keys(errors).forEach((k) => {
+                touchedAll[k] = true;
+              });
+              formik.setTouched({ ...formik.touched, ...touchedAll });
+              showToast(Object.values(errors)[0], 'error');
+              return;
+            }
+            formik.handleSubmit(e);
+          }}
+          className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6"
+        >
           <div className="space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-2">
               1. Basic Credentials
@@ -312,7 +371,13 @@ const RegisterPage = () => {
                 type="email"
                 value={formik.values.email}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
+                onBlur={async (e) => {
+                  formik.handleBlur(e);
+                  const errs = await formik.validateForm();
+                  if (errs.email && e.target.value.trim()) {
+                    showToast(errs.email, 'error');
+                  }
+                }}
                 error={formik.touched.email && formik.errors.email}
                 placeholder="name@example.com"
                 required

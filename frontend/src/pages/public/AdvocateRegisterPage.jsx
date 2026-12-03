@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { registerAdvocateRequest, clearAdvocateState } from '../../store/slices/advocateSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
+import { useToast } from '../../context/ToastContext';
 import axiosInstance from '../../services/axiosInstance';
 import Button from '../../components/common/Button';
 import FormField from '../../components/common/FormField';
@@ -70,6 +71,13 @@ const AdvocateRegisterPage = () => {
 
   const { categories } = useSelector((state) => state.legalCategories);
   const { loading, error, registerSuccess } = useSelector((state) => state.advocates);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    if (error) {
+      showToast(error, 'error');
+    }
+  }, [error, showToast]);
 
   useEffect(() => {
     dispatch(fetchCategoriesRequest());
@@ -90,9 +98,10 @@ const AdvocateRegisterPage = () => {
 
   useEffect(() => {
     if (registerSuccess) {
+      showToast('Advocate registration saved successfully!', 'success');
       navigate('/advocate/dashboard', { replace: true });
     }
-  }, [registerSuccess, navigate]);
+  }, [registerSuccess, navigate, showToast]);
 
   const stateBarCouncils = [
     'Bar Council of Delhi',
@@ -112,18 +121,49 @@ const AdvocateRegisterPage = () => {
   ];
 
   const validationSchema = Yup.object({
-    full_name: Yup.string().required('Full name is required as per Bar records'),
-    email: Yup.string().email('Invalid email address').required('Email is required'),
+    full_name: Yup.string()
+      .trim()
+      .min(2, 'Full name must be at least 2 characters')
+      .max(100, 'Full name cannot exceed 100 characters')
+      .matches(/^[A-Za-z.\s'-]+$/, 'Full name can only contain letters, spaces, dots, and hyphens')
+      .required('Full name is required as per Bar records'),
+    email: Yup.string()
+      .trim()
+      .matches(
+        /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|in|org|net|edu|gov|co\.in|org\.in|ac\.in|gov\.in|nic\.in|io|co|us|uk|info|biz|me|ai|dev|tech|law)$/i,
+        'Please enter a valid email address with a recognized domain (e.g. advocate@gmail.com or name@example.in)'
+      )
+      .required('Email is required'),
     phone: Yup.string()
       .matches(/^\d{10}$/, 'Mobile number must be exactly 10 digits')
       .required('Contact mobile number is required'),
-    password: Yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
-    bar_council_enrollment_number: Yup.string().required('Bar Council Enrollment Number is mandatory (e.g. D/1428/2014)'),
+    password: Yup.string()
+      .min(6, 'Password must be at least 6 characters')
+      .max(64, 'Password cannot exceed 64 characters')
+      .matches(/^(?=.*[A-Za-z])(?=.*\d)/, 'Password must contain at least one letter and one number')
+      .required('Password is required'),
+    bar_council_enrollment_number: Yup.string()
+      .trim()
+      .min(3, 'Enter a valid Bar Council enrollment number')
+      .matches(/^[A-Za-z0-9/\- ]{3,30}$/, 'Invalid format (e.g. D/1428/2014)')
+      .required('Bar Council Enrollment Number is mandatory (e.g. D/1428/2014)'),
     state_bar_council: Yup.string().required('State Bar Council is required'),
-    experience_years: Yup.number().min(0, 'Experience cannot be negative').required('Years of experience is required'),
-    city: Yup.string().required('Chamber/Office City is required'),
-    state: Yup.string().required('State is required'),
-    consultation_fee: Yup.number().min(0, 'Fee cannot be negative').required('Consultation fee is required'),
+    experience_years: Yup.number()
+      .typeError('Experience must be a number')
+      .min(0, 'Experience cannot be negative')
+      .max(70, 'Experience cannot exceed 70 years')
+      .required('Years of experience is required'),
+    city: Yup.string()
+      .trim()
+      .min(2, 'City must be at least 2 characters')
+      .max(80, 'City name is too long')
+      .required('Chamber/Office City is required'),
+    state: Yup.string().required('State / UT is required'),
+    consultation_fee: Yup.number()
+      .typeError('Fee must be a number')
+      .min(0, 'Fee cannot be negative')
+      .max(500000, 'Consultation fee is too high')
+      .required('Consultation fee is required'),
     practice_areas: Yup.array().min(1, 'Select at least one practice area'),
   });
 
@@ -243,7 +283,23 @@ const AdvocateRegisterPage = () => {
         )}
 
         {/* Form Container */}
-        <form onSubmit={formik.handleSubmit} className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const errors = await formik.validateForm();
+            if (Object.keys(errors).length > 0) {
+              const touchedAll = {};
+              Object.keys(errors).forEach((k) => {
+                touchedAll[k] = true;
+              });
+              formik.setTouched({ ...formik.touched, ...touchedAll });
+              showToast(Object.values(errors)[0], 'error');
+              return;
+            }
+            formik.handleSubmit(e);
+          }}
+          className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6"
+        >
           {/* STEP 1: Basic Identity & Login */}
           {step === 1 && (
             <div className="space-y-4">
@@ -270,7 +326,13 @@ const AdvocateRegisterPage = () => {
                   type="email"
                   value={formik.values.email}
                   onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
+                  onBlur={async (e) => {
+                    formik.handleBlur(e);
+                    const errs = await formik.validateForm();
+                    if (errs.email && e.target.value.trim()) {
+                      showToast(errs.email, 'error');
+                    }
+                  }}
                   error={formik.touched.email && formik.errors.email}
                   placeholder="advocate@example.com"
                   required
@@ -309,11 +371,19 @@ const AdvocateRegisterPage = () => {
                 <Button
                   type="button"
                   variant="primary"
-                  onClick={() => {
-                    if (!formik.values.full_name || !formik.values.email || !formik.values.password) {
-                      formik.setFieldTouched('full_name', true);
-                      formik.setFieldTouched('email', true);
-                      formik.setFieldTouched('password', true);
+                  onClick={async () => {
+                    const errors = await formik.validateForm();
+                    formik.setTouched({
+                      ...formik.touched,
+                      full_name: true,
+                      email: true,
+                      phone: true,
+                      password: true,
+                    });
+                    if (errors.full_name || errors.email || errors.phone || errors.password) {
+                      const firstErr =
+                        errors.full_name || errors.email || errors.phone || errors.password;
+                      showToast(firstErr, 'error');
                       return;
                     }
                     setStep(2);
@@ -421,10 +491,30 @@ const AdvocateRegisterPage = () => {
                 <Button
                   type="button"
                   variant="primary"
-                  onClick={() => {
-                    if (!formik.values.bar_council_enrollment_number || !formik.values.state_bar_council || !formik.values.city) {
-                      formik.setFieldTouched('bar_council_enrollment_number', true);
-                      formik.setFieldTouched('city', true);
+                  onClick={async () => {
+                    const errors = await formik.validateForm();
+                    formik.setTouched({
+                      ...formik.touched,
+                      bar_council_enrollment_number: true,
+                      state_bar_council: true,
+                      experience_years: true,
+                      city: true,
+                      state: true,
+                    });
+                    if (
+                      errors.bar_council_enrollment_number ||
+                      errors.state_bar_council ||
+                      errors.experience_years ||
+                      errors.city ||
+                      errors.state
+                    ) {
+                      const firstErr =
+                        errors.bar_council_enrollment_number ||
+                        errors.state_bar_council ||
+                        errors.experience_years ||
+                        errors.city ||
+                        errors.state;
+                      showToast(firstErr, 'error');
                       return;
                     }
                     setStep(3);

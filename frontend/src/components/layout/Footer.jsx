@@ -141,9 +141,14 @@ const Footer = () => {
           <p>&copy; {new Date().getFullYear()} LegalGuruji. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Conceptualized with <Heart className="w-3.5 h-3.5 text-amber-500 fill-amber-500" /> by{' '}
-            <Link to="/founder" className="text-slate-300 hover:text-amber-400 font-semibold underline">
+            <a
+              href="https://www.linkedin.com/in/aditya-akash-kashyap-589388345"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-amber-400 font-semibold underline"
+            >
               Aditya Kashyap
-            </Link>
+            </a>
           </p>
         </div>
       </div>
