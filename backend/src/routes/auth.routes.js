@@ -1,9 +1,21 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const authController = require('../controllers/auth.controller');
 const { registerValidator, loginValidator, updateProfileValidator } = require('../validators/auth.validator');
 const { validate } = require('../middleware/validate.middleware');
 const { authenticate } = require('../middleware/auth.middleware');
+
+const authRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many authentication attempts. Please try again after 15 minutes.',
+  },
+});
 
 /**
  * @openapi
@@ -30,7 +42,7 @@ const { authenticate } = require('../middleware/auth.middleware');
  *       400:
  *         description: Validation error or email already in use
  */
-router.post('/register', registerValidator, validate, authController.register);
+router.post('/register', authRateLimiter, registerValidator, validate, authController.register);
 
 /**
  * @openapi
@@ -54,7 +66,7 @@ router.post('/register', registerValidator, validate, authController.register);
  *       401:
  *         description: Invalid credentials
  */
-router.post('/login', loginValidator, validate, authController.login);
+router.post('/login', authRateLimiter, loginValidator, validate, authController.login);
 
 /**
  * @openapi

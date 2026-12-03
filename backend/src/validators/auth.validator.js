@@ -29,7 +29,44 @@ const registerValidator = [
   body('role')
     .optional()
     .isIn(['CLIENT', 'LAWYER', 'ADVOCATE'])
-    .withMessage('Role must be CLIENT, LAWYER, or ADVOCATE')
+    .withMessage('Role must be CLIENT, LAWYER, or ADVOCATE'),
+
+  // Conditional validation when registering as an ADVOCATE / LAWYER
+  body('bar_council_enrollment_no')
+    .if((_, { req }) => ['ADVOCATE', 'LAWYER'].includes(req.body.role))
+    .custom((val, { req }) => {
+      const enrollment = String(val || req.body.bar_council_enrollment_number || '').trim();
+      if (!enrollment) {
+        throw new Error('Bar Council enrollment number is required for advocates.');
+      }
+      return true;
+    }),
+  body('state_bar_council')
+    .if((_, { req }) => ['ADVOCATE', 'LAWYER'].includes(req.body.role))
+    .trim()
+    .notEmpty()
+    .withMessage('State Bar Council is required for advocates.'),
+  body('practice_areas')
+    .if((_, { req }) => ['ADVOCATE', 'LAWYER'].includes(req.body.role))
+    .custom((val) => {
+      if (Array.isArray(val) && val.length > 0) return true;
+      if (typeof val === 'string' && val.trim().length > 0) return true;
+      throw new Error('At least one practice area is required for advocates.');
+    }),
+  body('city')
+    .if((_, { req }) => ['ADVOCATE', 'LAWYER'].includes(req.body.role))
+    .trim()
+    .notEmpty()
+    .withMessage('City is required for advocates.'),
+  body('state')
+    .if((_, { req }) => ['ADVOCATE', 'LAWYER'].includes(req.body.role))
+    .trim()
+    .notEmpty()
+    .withMessage('State is required for advocates.'),
+  body('bci_rule_36_accepted')
+    .optional()
+    .isBoolean()
+    .withMessage('BCI Rule 36 acceptance must be a boolean.'),
 ];
 
 const loginValidator = [

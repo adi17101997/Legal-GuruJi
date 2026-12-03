@@ -44,5 +44,6 @@ const authenticate = async (req, res, next) => {
 
 module.exports = {
   authenticate,
+  authenticateJWT: authenticate,
   authMiddleware: authenticate,
 };

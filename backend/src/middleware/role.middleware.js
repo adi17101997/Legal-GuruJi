@@ -28,5 +28,6 @@ const authorize = (...roles) => {
 
 module.exports = {
   authorize,
+  authorizeRoles: authorize,
   requireRole: authorize,
 };

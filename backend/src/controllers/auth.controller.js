@@ -17,11 +17,19 @@ class AuthController {
         address,
         office_address,
         consultation_fee,
+        bar_council_enrollment_no,
         bar_council_enrollment_number,
         state_bar_council,
+        enrollment_year,
+        years_of_experience,
         experience_years,
         practice_areas,
+        practice_courts,
+        languages_spoken,
         languages,
+        bio,
+        preferred_language,
+        bci_rule_36_accepted,
         additionalData = {}
       } = req.body;
 
@@ -32,11 +40,19 @@ class AuthController {
         address,
         office_address,
         consultation_fee,
-        bar_council_enrollment_number,
+        bar_council_enrollment_no,
+        bar_council_enrollment_number: bar_council_enrollment_no || bar_council_enrollment_number,
         state_bar_council,
-        experience_years,
+        enrollment_year,
+        years_of_experience,
+        experience_years: years_of_experience ?? experience_years,
         practice_areas,
-        languages,
+        practice_courts,
+        languages_spoken,
+        languages: languages_spoken || languages,
+        bio,
+        preferred_language,
+        bci_rule_36_accepted,
         ...additionalData
       };
 
@@ -51,7 +67,12 @@ class AuthController {
 
       await logAudit(req, 'USER_REGISTER', 'User', result.user.id, `User registered with email ${email}`);
 
-      return successResponse(res, 'Account registered successfully', result, 201);
+      const msg =
+        result.user.role === 'ADVOCATE'
+          ? 'Advocate registered successfully. Bar Council verification is pending admin approval.'
+          : 'User registered successfully.';
+
+      return successResponse(res, msg, result, 201);
     } catch (error) {
       next(error);
     }

@@ -93,13 +93,16 @@ Section.belongsTo(Law, { foreignKey: 'law_id', as: 'law' });
 LegalCategory.hasMany(LegalArticle, { foreignKey: 'legal_category_id', as: 'articles', onDelete: 'CASCADE' });
 LegalArticle.belongsTo(LegalCategory, { foreignKey: 'legal_category_id', as: 'category' });
 
-// LegalArticle <-> Author
+// LegalArticle <-> Author & Reviewer
 User.hasMany(LegalArticle, { foreignKey: 'author_id', as: 'articles', onDelete: 'SET NULL' });
 LegalArticle.belongsTo(User, { foreignKey: 'author_id', as: 'author' });
+LegalArticle.belongsTo(User, { foreignKey: 'reviewer_id', as: 'reviewer' });
 
-// LegalArticle <-> Law Ref
+// LegalArticle <-> Law & Section Ref
 Law.hasMany(LegalArticle, { foreignKey: 'law_id', as: 'articles', onDelete: 'SET NULL' });
 LegalArticle.belongsTo(Law, { foreignKey: 'law_id', as: 'law' });
+Section.hasMany(LegalArticle, { foreignKey: 'section_id', as: 'articles', onDelete: 'SET NULL' });
+LegalArticle.belongsTo(Section, { foreignKey: 'section_id', as: 'section' });
 
 // LegalArticle <-> Versions
 LegalArticle.hasMany(ArticleVersion, { foreignKey: 'article_id', as: 'versions', onDelete: 'CASCADE' });

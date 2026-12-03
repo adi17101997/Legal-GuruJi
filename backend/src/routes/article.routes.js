@@ -4,6 +4,7 @@ const articleService = require('../services/article.service');
 const { authMiddleware } = require('../middleware/auth.middleware');
 const { requireRole } = require('../middleware/role.middleware');
 const { successResponse, errorResponse } = require('../utils/response.util');
+const { logChatOrSearch } = require('../utils/chatSearchLogger.util');
 
 /**
  * @openapi
@@ -22,6 +23,21 @@ router.get('/', async (req, res) => {
     });
   } catch (error) {
     return errorResponse(res, error.message, 500);
+  }
+});
+
+router.get('/:slug/ai-guide', async (req, res) => {
+  try {
+    const guide = await articleService.getAiWebStudyGuide(req.params.slug);
+    logChatOrSearch(req, {
+      source: 'AI_ASK',
+      query: `Syllabus AI Guide: ${req.params.slug}`,
+      classified_category: guide.provider,
+      response_summary: guide.ai_notes,
+    });
+    return successResponse(res, guide, 'AI & Web study guide retrieved');
+  } catch (error) {
+    return errorResponse(res, error.message, 404);
   }
 });
 
@@ -90,6 +106,15 @@ router.patch('/:id/status', authMiddleware, requireRole(['ADMIN', 'OWNER']), asy
   try {
     const article = await articleService.updateArticleStatus(req.params.id, req.body.status, req.user.id);
     return successResponse(res, article, 'Article status updated successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 400);
+  }
+});
+
+router.delete('/:id', authMiddleware, requireRole(['ADMIN', 'OWNER', 'ADVOCATE']), async (req, res) => {
+  try {
+    const result = await articleService.deleteArticle(req.params.id);
+    return successResponse(res, result, 'Article deleted successfully');
   } catch (error) {
     return errorResponse(res, error.message, 400);
   }
