@@ -182,9 +182,9 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
                 <span className="text-xl font-black tracking-tight text-white font-serif">
                   Legal<span className="text-amber-400">Guruji</span>
                 </span>
-                <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                {/* <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/20">
                   INDIA
-                </span>
+                </span> */}
               </div>
               <span className="block text-[9px] tracking-wider uppercase font-semibold text-slate-400">
                 Indian Legal Knowledge & Platform
@@ -457,7 +457,7 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
 
               {/* Profile Dropdown */}
               {profileDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-slate-900/98 border border-slate-700/80 shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
+                <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-2xl py-2 z-[70] animate-in fade-in slide-in-from-top-2">
                   <div className="px-4 py-2.5 border-b border-slate-800">
                     <p className="text-[11px] text-slate-400 font-medium">Signed in as</p>
                     <p className="text-xs font-bold text-white truncate">{user?.email}</p>

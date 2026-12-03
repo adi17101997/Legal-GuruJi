@@ -7,6 +7,10 @@ import {
   fetchArticleDetailSuccess,
   createArticleRequest,
   createArticleSuccess,
+  updateArticleRequest,
+  updateArticleSuccess,
+  deleteArticleRequest,
+  deleteArticleSuccess,
   articleFailure,
 } from '../slices/articleSlice';
 
@@ -39,8 +43,32 @@ function* handleCreateArticle(action) {
   }
 }
 
+function* handleUpdateArticle(action) {
+  try {
+    const { id, ...data } = action.payload;
+    const response = yield call(axiosInstance.put, `/articles/${id}`, data);
+    yield put(updateArticleSuccess(response.data));
+    yield put(fetchArticlesRequest());
+  } catch (error) {
+    yield put(articleFailure(error.message));
+  }
+}
+
+function* handleDeleteArticle(action) {
+  try {
+    const id = action.payload;
+    yield call(axiosInstance.delete, `/articles/${id}`);
+    yield put(deleteArticleSuccess(id));
+    yield put(fetchArticlesRequest());
+  } catch (error) {
+    yield put(articleFailure(error.message));
+  }
+}
+
 export default function* articleSaga() {
   yield takeLatest(fetchArticlesRequest.type, handleFetchArticles);
   yield takeLatest(fetchArticleDetailRequest.type, handleFetchArticleDetail);
   yield takeLatest(createArticleRequest.type, handleCreateArticle);
+  yield takeLatest(updateArticleRequest.type, handleUpdateArticle);
+  yield takeLatest(deleteArticleRequest.type, handleDeleteArticle);
 }

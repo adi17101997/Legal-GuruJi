@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { BookOpen, Plus, FileText, Clock } from 'lucide-react';
+import { BookOpen, Plus, FileText, Clock, Edit2, Trash2 } from 'lucide-react';
 import {
   fetchArticlesRequest,
-  createArticleRequest
+  createArticleRequest,
+  updateArticleRequest,
+  deleteArticleRequest,
 } from '../../store/slices/articleSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
+import { useToast } from '../../context/ToastContext';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
@@ -15,10 +18,12 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 
 const AdminArticles = () => {
   const dispatch = useDispatch();
+  const { showToast } = useToast();
   const { articles = [], loading } = useSelector((state) => state.articles || {});
   const { categories = [] } = useSelector((state) => state.legalCategory || {});
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [title, setTitle] = useState('');
   const [excerpt, setExcerpt] = useState('');
   const [contentMarkdown, setContentMarkdown] = useState('');
@@ -31,39 +36,69 @@ const AdminArticles = () => {
     dispatch(fetchCategoriesRequest());
   }, [dispatch]);
 
-  const handleCreate = (e) => {
-    e.preventDefault();
-    dispatch(
-      createArticleRequest({
-        title,
-        excerpt,
-        content_markdown: contentMarkdown,
-        legal_category_id: Number(categoryId) || (categories[0]?.id || 1),
-        read_time_minutes: Number(readTime),
-        thumbnail_url: thumbnailUrl,
-        is_published: true,
-      })
-    );
-    setModalOpen(false);
+  const openCreateModal = () => {
+    setEditingId(null);
     setTitle('');
     setExcerpt('');
     setContentMarkdown('');
-    setTimeout(() => {
-      dispatch(fetchArticlesRequest());
-    }, 600);
+    setCategoryId(categories[0]?.id || '');
+    setReadTime(6);
+    setThumbnailUrl('');
+    setModalOpen(true);
+  };
+
+  const openEditModal = (art) => {
+    setEditingId(art.id);
+    setTitle(art.title || '');
+    setExcerpt(art.excerpt || '');
+    setContentMarkdown(art.content_markdown || '');
+    setCategoryId(art.legal_category_id || art.category?.id || '');
+    setReadTime(art.read_time_minutes || 6);
+    setThumbnailUrl(art.thumbnail_url || '');
+    setModalOpen(true);
+  };
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    const payload = {
+      title,
+      excerpt,
+      content_markdown: contentMarkdown,
+      legal_category_id: Number(categoryId) || (categories[0]?.id || 1),
+      read_time_minutes: Number(readTime),
+      thumbnail_url: thumbnailUrl,
+      status: 'PUBLISHED',
+    };
+
+    if (editingId) {
+      dispatch(updateArticleRequest({ id: editingId, ...payload }));
+      showToast('Syllabus module updated successfully', 'success');
+    } else {
+      dispatch(createArticleRequest(payload));
+      showToast('Syllabus module published successfully', 'success');
+    }
+    setModalOpen(false);
+    setEditingId(null);
+  };
+
+  const handleDelete = (art) => {
+    if (window.confirm(`Delete syllabus module "${art.title}"?`)) {
+      dispatch(deleteArticleRequest(art.id));
+      showToast('Syllabus module deleted successfully', 'success');
+    }
   };
 
   const safeArticles = Array.isArray(articles) ? articles : [];
 
   return (
-    <DashboardLayout title="Articles & Precedents Editorial Studio">
+    <DashboardLayout title="Syllabus Modules & Articles Studio">
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Publish vetted statutory guides, case commentaries, and procedural explainers.
+            Create, edit, and manage academic syllabus modules, statutory guides, and procedural explainers ({safeArticles.length} modules).
           </p>
-          <Button onClick={() => setModalOpen(true)} variant="primary" size="sm" className="font-bold shadow-lg shadow-amber-500/20">
-            <Plus className="w-4 h-4 mr-1" /> New Article
+          <Button onClick={openCreateModal} variant="primary" size="sm" className="font-bold shadow-lg shadow-amber-500/20">
+            <Plus className="w-4 h-4 mr-1" /> Add Syllabus Module
           </Button>
         </div>
 
@@ -98,18 +133,36 @@ const AdminArticles = () => {
                   </div>
                 </div>
 
-                <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <div className="p-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Published
                   </span>
-                  <a
-                    href={`/articles/${art.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-bold text-amber-600 dark:text-amber-400 hover:underline"
-                  >
-                    Read Public Article →
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(art)}
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-500 cursor-pointer"
+                      title="Edit Module"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(art)}
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                      title="Delete Module"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                    <a
+                      href={`/articles/${art.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-amber-600 dark:text-amber-400 hover:underline ml-1"
+                    >
+                      View →
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -120,10 +173,10 @@ const AdminArticles = () => {
         <Modal
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
-          title="Publish New Legal Article"
+          title={editingId ? 'Edit Syllabus Module' : 'Add New Syllabus Module'}
           maxWidth="max-w-2xl"
         >
-          <form onSubmit={handleCreate} className="space-y-4 text-xs pt-2">
+          <form onSubmit={handleSave} className="space-y-4 text-xs pt-2">
             <FormField
               label="Article Title"
               name="title"
@@ -186,7 +239,7 @@ const AdminArticles = () => {
                 Cancel
               </Button>
               <Button type="submit" variant="primary" size="sm" className="font-bold">
-                Publish Article
+                {editingId ? 'Save Module Changes' : 'Publish Module'}
               </Button>
             </div>
           </form>

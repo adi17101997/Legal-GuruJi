@@ -49,8 +49,30 @@ const articleSlice = createSlice({
     createArticleSuccess: (state, action) => {
       state.loading = false;
       const item = action.payload?.data !== undefined ? action.payload.data : action.payload;
-      state.articles.push(item);
-      state.successMessage = 'Article published successfully!';
+      state.articles.unshift(item);
+      state.successMessage = 'Syllabus module published successfully!';
+    },
+    updateArticleRequest: (state) => {
+      state.loading = true;
+      state.error = null;
+      state.successMessage = null;
+    },
+    updateArticleSuccess: (state, action) => {
+      state.loading = false;
+      const item = action.payload?.data !== undefined ? action.payload.data : action.payload;
+      state.articles = state.articles.map((a) => (a.id === item.id ? item : a));
+      state.successMessage = 'Syllabus module updated successfully!';
+    },
+    deleteArticleRequest: (state) => {
+      state.loading = true;
+      state.error = null;
+      state.successMessage = null;
+    },
+    deleteArticleSuccess: (state, action) => {
+      state.loading = false;
+      const deletedId = action.payload;
+      state.articles = state.articles.filter((a) => a.id !== deletedId);
+      state.successMessage = 'Syllabus module deleted successfully!';
     },
     articleFailure: (state, action) => {
       state.loading = false;
@@ -70,6 +92,10 @@ export const {
   fetchArticleDetailSuccess,
   createArticleRequest,
   createArticleSuccess,
+  updateArticleRequest,
+  updateArticleSuccess,
+  deleteArticleRequest,
+  deleteArticleSuccess,
   articleFailure,
   clearArticleMessages,
 } = articleSlice.actions;

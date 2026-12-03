@@ -5,6 +5,7 @@ import { Formik, Form } from 'formik';
 import { Scale, Lock, Mail, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
 import { loginRequest, clearAuthMessages } from '../../store/slices/authSlice';
 import { loginSchema } from '../../validations/authValidation';
+import { useToast } from '../../context/ToastContext';
 import FormField from '../../components/common/FormField';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
@@ -17,13 +18,21 @@ const LoginPage = () => {
   const location = useLocation();
 
   const { user, isAuthenticated, loading, error } = useSelector((state) => state.auth);
+  const { showToast } = useToast();
 
   useEffect(() => {
     dispatch(clearAuthMessages());
   }, [dispatch]);
 
   useEffect(() => {
+    if (error) {
+      showToast(error, 'error');
+    }
+  }, [error, showToast]);
+
+  useEffect(() => {
     if (isAuthenticated && user) {
+      showToast('Login successful!', 'success');
       const redirectUrl = new URLSearchParams(location.search).get('redirect');
       if (redirectUrl) {
         navigate(redirectUrl, { replace: true });
@@ -35,7 +44,7 @@ const LoginPage = () => {
         navigate('/app/dashboard', { replace: true });
       }
     }
-  }, [isAuthenticated, user, navigate, location]);
+  }, [isAuthenticated, user, navigate, location, showToast]);
 
   const handleLogin = (values) => {
     dispatch(loginRequest(values));

@@ -9,8 +9,18 @@ const getInitialUser = () => {
   }
 };
 
+const getInitialProfile = () => {
+  try {
+    const profile = sessionStorage.getItem('lg_profile');
+    return profile ? JSON.parse(profile) : null;
+  } catch (e) {
+    return null;
+  }
+};
+
 const initialState = {
   user: getInitialUser(),
+  profile: getInitialProfile(),
   token: sessionStorage.getItem('lg_token') || null,
   isAuthenticated: !!(sessionStorage.getItem('lg_token') && getInitialUser()),
   loading: false,
@@ -44,11 +54,17 @@ const authSlice = createSlice({
     authSuccess: (state, action) => {
       state.loading = false;
       state.user = action.payload.user;
+      state.profile = action.payload.profile || null;
       state.token = action.payload.token;
       state.isAuthenticated = true;
       state.error = null;
       sessionStorage.setItem('lg_token', action.payload.token);
       sessionStorage.setItem('lg_user', JSON.stringify(action.payload.user));
+      if (action.payload.profile) {
+        sessionStorage.setItem('lg_profile', JSON.stringify(action.payload.profile));
+      } else {
+        sessionStorage.removeItem('lg_profile');
+      }
     },
     updateProfileSuccess: (state, action) => {
       state.loading = false;
@@ -62,6 +78,7 @@ const authSlice = createSlice({
     },
     logout: (state) => {
       state.user = null;
+      state.profile = null;
       state.token = null;
       state.isAuthenticated = false;
       state.loading = false;
@@ -69,6 +86,7 @@ const authSlice = createSlice({
       state.successMessage = null;
       sessionStorage.removeItem('lg_token');
       sessionStorage.removeItem('lg_user');
+      sessionStorage.removeItem('lg_profile');
       localStorage.removeItem('lg_token');
       localStorage.removeItem('lg_user');
     },

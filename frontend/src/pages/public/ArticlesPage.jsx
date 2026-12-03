@@ -14,20 +14,33 @@ import {
   Landmark,
   FileText,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Plus
 } from 'lucide-react';
-import { fetchArticlesRequest } from '../../store/slices/articleSlice';
+import { fetchArticlesRequest, createArticleRequest } from '../../store/slices/articleSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
+import { useToast } from '../../context/ToastContext';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import Modal from '../../components/common/Modal';
+import FormField from '../../components/common/FormField';
 
 const ArticlesPage = () => {
   const dispatch = useDispatch();
+  const { showToast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newCategoryId, setNewCategoryId] = useState('');
+  const [newExcerpt, setNewExcerpt] = useState('');
+  const [newContent, setNewContent] = useState('');
+  const [newReadTime, setNewReadTime] = useState(7);
 
   const { articles, total, loading } = useSelector((state) => state.articles);
   const { categories } = useSelector((state) => state.legalCategories);
+  const { isAuthenticated, user } = useSelector((state) => state.auth || {});
+  const canManageModules = isAuthenticated && ['ADMIN', 'OWNER', 'ADVOCATE'].includes(user?.role);
 
   useEffect(() => {
     dispatch(fetchCategoriesRequest());
@@ -62,13 +75,31 @@ const ArticlesPage = () => {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-serif tracking-tight leading-tight">
-            Legal Education Syllabus & Subject Modules
-          </h1>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-serif tracking-tight leading-tight">
+                Legal Education Syllabus & Subject Modules
+              </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            Pure academic law curriculum, statutory explanations, and procedural guides across Constitutional Law, Criminal Procedure (BNSS 2023), Law of Contracts, CPC 1908, Environmental Jurisprudence, and Evidence Law—structured for rigorous learning.
-          </p>
+              <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed mt-3">
+                Pure academic law curriculum, statutory explanations, and procedural guides across Constitutional Law, Criminal Procedure (BNSS 2023), Law of Contracts, CPC 1908, Environmental Jurisprudence, and Evidence Law—structured for rigorous learning.
+              </p>
+            </div>
+            {canManageModules && (
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  setNewCategoryId(safeCategories[0]?.id || '');
+                  setAddModalOpen(true);
+                }}
+                className="shrink-0 font-bold shadow-lg shadow-amber-500/20"
+              >
+                <Plus className="w-4 h-4 mr-1.5" /> Add Syllabus Module
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* ========================================================================= */}
@@ -92,7 +123,9 @@ const ArticlesPage = () => {
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner cursor-pointer"
             >
-              <option value="" className="bg-slate-900 text-slate-400">All 26 Legal Subjects</option>
+              <option value="" className="bg-slate-900 text-slate-400">
+                All {safeCategories.length || ''} Legal Subjects
+              </option>
               {safeCategories.map((cat) => (
                 <option key={cat.id} value={cat.id} className="bg-slate-900 text-white">
                   {cat.name}
@@ -176,6 +209,89 @@ const ArticlesPage = () => {
             </div>
           )}
         </div>
+
+        {/* Add Syllabus Module Modal (Admin / Advocate) */}
+        <Modal
+          isOpen={addModalOpen}
+          onClose={() => setAddModalOpen(false)}
+          title="Add New Syllabus Module"
+          maxWidth="max-w-2xl"
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              dispatch(
+                createArticleRequest({
+                  title: newTitle,
+                  excerpt: newExcerpt,
+                  content_markdown: newContent,
+                  legal_category_id: Number(newCategoryId) || (safeCategories[0]?.id || 1),
+                  read_time_minutes: Number(newReadTime) || 7,
+                  status: 'PUBLISHED',
+                })
+              );
+              showToast('New syllabus module added to curriculum', 'success');
+              setAddModalOpen(false);
+              setNewTitle('');
+              setNewExcerpt('');
+              setNewContent('');
+            }}
+            className="space-y-4 text-xs pt-2"
+          >
+            <FormField
+              label="Module Title"
+              name="newTitle"
+              placeholder="e.g. Constitutional Law Syllabus: Directive Principles & Fundamental Duties"
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              required
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField
+                label="Legal Subject Category"
+                name="newCategoryId"
+                as="select"
+                options={safeCategories.map((c) => ({ label: c.name, value: c.id }))}
+                value={newCategoryId}
+                onChange={(e) => setNewCategoryId(e.target.value)}
+                required
+              />
+              <FormField
+                label="Estimated Study Time (Minutes)"
+                name="newReadTime"
+                type="number"
+                value={newReadTime}
+                onChange={(e) => setNewReadTime(e.target.value)}
+              />
+            </div>
+            <FormField
+              label="Short Summary / Excerpt"
+              name="newExcerpt"
+              placeholder="Brief academic overview of this syllabus module..."
+              value={newExcerpt}
+              onChange={(e) => setNewExcerpt(e.target.value)}
+              required
+            />
+            <FormField
+              label="Full Syllabus Content (Markdown Supported)"
+              name="newContent"
+              as="textarea"
+              rows={8}
+              placeholder="## Module Overview&#10;Enter statutory sections, doctrines, and study notes..."
+              value={newContent}
+              onChange={(e) => setNewContent(e.target.value)}
+              required
+            />
+            <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <Button type="button" variant="secondary" size="sm" onClick={() => setAddModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary" size="sm" className="font-bold">
+                Publish Module
+              </Button>
+            </div>
+          </form>
+        </Modal>
 
       </div>
     </div>

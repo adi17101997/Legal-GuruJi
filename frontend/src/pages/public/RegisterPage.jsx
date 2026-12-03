@@ -71,6 +71,15 @@ const PRACTICE_AREAS = [
   'Labour & Employment Law', 'Taxation Law'
 ];
 
+const PRACTICE_COURTS = [
+  'Supreme Court of India',
+  'High Court',
+  'District & Sessions Court',
+  'National Green Tribunal (NGT)',
+  'NCLT / NCLAT',
+  'Consumer Commission',
+];
+
 const RegisterPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -78,7 +87,7 @@ const RegisterPage = () => {
 
   const initialRoleParam = searchParams.get('role');
   const [selectedRole, setSelectedRole] = useState(
-    initialRoleParam === 'lawyer' ? 'LAWYER' : 'CLIENT'
+    initialRoleParam === 'lawyer' || initialRoleParam === 'advocate' ? 'LAWYER' : 'CLIENT'
   );
 
   const { user, isAuthenticated, loading, error } = useSelector((state) => state.auth);
@@ -107,10 +116,11 @@ const RegisterPage = () => {
 
   useEffect(() => {
     if (isAuthenticated && user) {
-      showToast('Account registered successfully!', 'success');
       if (user.role === 'LAWYER' || user.role === 'ADVOCATE') {
+        showToast('Advocate registered successfully. Bar Council verification is pending admin approval.', 'success');
         navigate('/advocate/dashboard', { replace: true });
       } else {
+        showToast('Account registered successfully!', 'success');
         navigate('/app/dashboard', { replace: true });
       }
     }
@@ -128,10 +138,14 @@ const RegisterPage = () => {
       // Lawyer specific fields
       bar_council_enrollment_number: '',
       state_bar_council: 'Bar Council of Delhi',
+      enrollment_year: 2018,
       experience_years: 5,
       practice_areas: ['Criminal Law'],
+      practice_courts: ['High Court'],
       office_address: '',
+      bio: '',
       consultation_fee: 500,
+      bci_rule_36_accepted: false,
     },
     validationSchema: Yup.object({
       full_name: Yup.string()
@@ -182,27 +196,34 @@ const RegisterPage = () => {
           .max(500000, 'Consultation fee is too high')
           .required('Consultation fee is required'),
         practice_areas: Yup.array().min(1, 'Select at least one practice area'),
+        practice_courts: Yup.array().min(1, 'Select at least one practice court'),
+        bci_rule_36_accepted: Yup.boolean().oneOf([true], 'You must accept the Bar Council of India Rule 36 declaration'),
       }),
     }),
     onSubmit: (values) => {
+      const apiRole = selectedRole === 'LAWYER' ? 'ADVOCATE' : 'CLIENT';
       const payload = {
         full_name: values.full_name,
         email: values.email,
         phone: values.phone,
         password: values.password,
-        role: selectedRole,
-        additionalData: {
-          city: values.city,
-          state: values.state,
-          ...(selectedRole === 'LAWYER' && {
-            bar_council_enrollment_number: values.bar_council_enrollment_number,
-            state_bar_council: values.state_bar_council,
-            experience_years: Number(values.experience_years),
-            practice_areas: values.practice_areas,
-            office_address: values.office_address,
-            consultation_fee: Number(values.consultation_fee),
-          }),
-        },
+        role: apiRole,
+        city: values.city,
+        state: values.state,
+        ...(apiRole === 'ADVOCATE' && {
+          bar_council_enrollment_no: values.bar_council_enrollment_number,
+          bar_council_enrollment_number: values.bar_council_enrollment_number,
+          state_bar_council: values.state_bar_council,
+          enrollment_year: Number(values.enrollment_year) || 2018,
+          years_of_experience: Number(values.experience_years),
+          experience_years: Number(values.experience_years),
+          practice_areas: values.practice_areas,
+          practice_courts: values.practice_courts,
+          office_address: values.office_address,
+          bio: values.bio,
+          consultation_fee: Number(values.consultation_fee),
+          bci_rule_36_accepted: Boolean(values.bci_rule_36_accepted),
+        }),
       };
       dispatch(registerRequest(payload));
     },
@@ -216,6 +237,17 @@ const RegisterPage = () => {
       }
     } else {
       formik.setFieldValue('practice_areas', [...current, area]);
+    }
+  };
+
+  const togglePracticeCourt = (court) => {
+    const current = formik.values.practice_courts;
+    if (current.includes(court)) {
+      if (current.length > 1) {
+        formik.setFieldValue('practice_courts', current.filter((c) => c !== court));
+      }
+    } else {
+      formik.setFieldValue('practice_courts', [...current, court]);
     }
   };
 
@@ -466,7 +498,16 @@ const RegisterPage = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <FormField
+                  label="Enrollment Year"
+                  name="enrollment_year"
+                  type="number"
+                  value={formik.values.enrollment_year}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  placeholder="e.g. 2018"
+                />
                 <FormField
                   label="Years of Experience"
                   name="experience_years"
@@ -522,6 +563,65 @@ const RegisterPage = () => {
                     );
                   })}
                 </div>
+              </div>
+
+              {/* Practice Courts */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Practice Courts &amp; Tribunals
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {PRACTICE_COURTS.map((court) => {
+                    const isSelected = formik.values.practice_courts.includes(court);
+                    return (
+                      <button
+                        type="button"
+                        key={court}
+                        onClick={() => togglePracticeCourt(court)}
+                        className={`p-2 rounded-lg text-[11px] font-medium text-left border transition-all ${
+                          isSelected
+                            ? 'bg-sky-500/20 border-sky-400 text-sky-300 font-bold'
+                            : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:border-slate-600'
+                        }`}
+                      >
+                        {court}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bio */}
+              <FormField
+                label="Professional Bio (Optional)"
+                name="bio"
+                as="textarea"
+                rows={2}
+                value={formik.values.bio}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                placeholder="Brief overview of your legal practice and core focus areas..."
+              />
+
+              {/* BCI Rule 36 Declaration */}
+              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+                <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-300 leading-relaxed">
+                  <input
+                    type="checkbox"
+                    name="bci_rule_36_accepted"
+                    checked={Boolean(formik.values.bci_rule_36_accepted)}
+                    onChange={formik.handleChange}
+                    className="mt-0.5 rounded border-slate-600 text-amber-500 focus:ring-amber-500"
+                  />
+                  <span>
+                    I confirm under <strong>Bar Council of India Rule 36</strong> that this registration is for informational directory and chamber management purposes only, and not for solicitation or advertisement.
+                  </span>
+                </label>
+                {formik.touched.bci_rule_36_accepted && formik.errors.bci_rule_36_accepted && (
+                  <p className="text-[11px] text-rose-400 font-medium pl-6">
+                    {formik.errors.bci_rule_36_accepted}
+                  </p>
+                )}
               </div>
             </div>
           )}

@@ -25,30 +25,30 @@ export default function AskLegalAIDrawer({ sectionId = null, sectionLabel = null
   };
 
   return (
-    <div className="rounded-2xl border border-amber-500/30 bg-slate-900 p-4 sm:p-5 space-y-4 shadow-xl">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <div className="flex items-center gap-2 text-amber-400">
-          <Sparkles className="w-4 h-4" />
-          <h3 className="text-sm font-bold text-white">
+    <div className="w-full overflow-hidden rounded-2xl border border-amber-500/30 bg-slate-900 p-4 sm:p-5 space-y-4 shadow-xl">
+      <div className="flex items-start sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div className="flex items-center gap-2 text-amber-400 min-w-0">
+          <Sparkles className="w-4 h-4 shrink-0" />
+          <h3 className="text-sm font-bold text-white leading-snug">
             {sectionLabel ? `Ask AI about ${sectionLabel}` : 'Ask LegalGuruji AI (Grounded in Bare Acts)'}
           </h3>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+        <span className="shrink-0 whitespace-nowrap text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
           Hybrid RAG
         </span>
       </div>
 
-      <form onSubmit={handleAsk} className="flex gap-2">
+      <form onSubmit={handleAsk} className="flex flex-col sm:flex-row gap-2 w-full">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={sectionId ? 'Ask a follow-up about this section...' : 'Ask any Indian law question (e.g. BNS 103, NI 138)...'}
-          className="flex-1 rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+          className="w-full min-w-0 flex-1 rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
         />
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 flex items-center gap-1.5 transition shrink-0"
+          className="w-full sm:w-auto justify-center rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 flex items-center gap-1.5 transition shrink-0 whitespace-nowrap cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" />
           {loading ? 'Analyzing...' : 'Ask AI'}
