@@ -138,6 +138,36 @@ const LegalHelpPage = () => {
     dispatch(createLegalRequest(formik.values));
   };
 
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100 py-20 flex items-center justify-center px-4">
+        <div className="max-w-lg w-full p-8 sm:p-10 rounded-3xl bg-slate-900 border border-slate-800 text-center space-y-5 shadow-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto">
+            <ShieldCheck className="w-7 h-7" />
+          </div>
+          <h2 className="text-2xl font-extrabold text-white font-serif">
+            Sign In Required to Raise a Legal Request
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Please log in to your LegalGuruji account first so your verified contact details are linked with your legal request for our admin and advocates.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <Link to="/login?redirect=/legal-help">
+              <Button variant="primary" size="md" className="font-bold">
+                Sign In to Continue <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </Link>
+            <Link to="/register">
+              <Button variant="secondary" size="md">
+                Create Account
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (currentRequest) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 py-20 flex items-center justify-center px-4">

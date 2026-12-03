@@ -46,7 +46,6 @@ import LawyerRequests from '../pages/lawyer/LawyerRequests';
 import LawyerCases from '../pages/lawyer/LawyerCases';
 import LawyerCaseDetail from '../pages/lawyer/LawyerCaseDetail';
 import LawyerAppointments from '../pages/lawyer/LawyerAppointments';
-import LawyerAvailability from '../pages/lawyer/LawyerAvailability';
 import LawyerDocuments from '../pages/lawyer/LawyerDocuments';
 import LawyerProfile from '../pages/lawyer/LawyerProfile';
 
@@ -205,14 +204,6 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute allowedRoles={['ADVOCATE', 'LAWYER']}>
             <LawyerAppointments />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/advocate/availability"
-        element={
-          <ProtectedRoute allowedRoles={['ADVOCATE', 'LAWYER']}>
-            <LawyerAvailability />
           </ProtectedRoute>
         }
       />

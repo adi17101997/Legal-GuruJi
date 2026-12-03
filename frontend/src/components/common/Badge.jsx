@@ -19,7 +19,7 @@ const Badge = ({
     danger: 'bg-rose-50 text-rose-700 border border-rose-200',
     info: 'bg-sky-50 text-sky-700 border border-sky-200',
     gold: 'bg-gold-50 text-gold-600 border border-gold-300 font-semibold',
-    navy: 'bg-navy-800 text-white',
+    navy: 'bg-navy-800 text-white border border-slate-700 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
   };
 
   return (

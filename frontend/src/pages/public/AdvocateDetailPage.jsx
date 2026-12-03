@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { fetchAdvocateDetailRequest } from '../../store/slices/advocateSlice';
 import { createLegalRequest } from '../../store/slices/legalRequestSlice';
+import { useToast } from '../../context/ToastContext';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
@@ -24,11 +25,12 @@ const AdvocateDetailPage = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const { currentAdvocate, loading } = useSelector((state) => state.advocates);
-  const {  isAuthenticated } = useSelector((state) => state.auth);
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (id) {
@@ -49,6 +51,7 @@ const AdvocateDetailPage = () => {
     }),
     onSubmit: (values) => {
       if (!isAuthenticated) {
+        showToast('Please login first to raise a legal request.', 'error');
         navigate('/login?redirect=' + encodeURIComponent(window.location.pathname));
         return;
       }
@@ -60,8 +63,12 @@ const AdvocateDetailPage = () => {
           legal_category_id: 1,
           state: currentAdvocate.state,
           city: currentAdvocate.city,
+          contact_name: user?.full_name || '',
+          contact_phone: user?.phone || '',
+          contact_email: user?.email || '',
         })
       );
+      showToast(`Legal request sent to ${currentAdvocate.user?.full_name || 'the advocate'}!`, 'success');
       setSubmitSuccess(true);
     },
   });
@@ -136,7 +143,14 @@ const AdvocateDetailPage = () => {
                 variant="primary"
                 fullWidth
                 size="md"
-                onClick={() => setContactModalOpen(true)}
+                onClick={() => {
+                  if (!isAuthenticated) {
+                    showToast('Please login first to contact an advocate or raise a request.', 'error');
+                    navigate('/login?redirect=' + encodeURIComponent(window.location.pathname));
+                    return;
+                  }
+                  setContactModalOpen(true);
+                }}
                 className="font-bold shadow-lg shadow-amber-500/20"
               >
                 Contact Advocate

@@ -2,6 +2,7 @@ import { all, fork } from 'redux-saga/effects';
 import authSaga from './authSaga';
 import founderSaga from './founderSaga';
 import advocateSaga from './advocateSaga';
+import lawyerSaga from './lawyerSaga';
 import categorySaga from './categorySaga';
 import lawSaga from './lawSaga';
 import articleSaga from './articleSaga';
@@ -18,6 +19,7 @@ export default function* rootSaga() {
     fork(authSaga),
     fork(founderSaga),
     fork(advocateSaga),
+    fork(lawyerSaga),
     fork(categorySaga),
     fork(lawSaga),
     fork(articleSaga),

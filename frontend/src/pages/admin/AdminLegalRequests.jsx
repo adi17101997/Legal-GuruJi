@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { FileText, Search, UserCheck, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { FileText, Search, UserCheck } from 'lucide-react';
 import {
   fetchRequestsRequest,
   assignLawyerRequest,
   updateRequestStatusRequest
 } from '../../store/slices/legalRequestSlice';
-import { fetchLawyersRequest } from '../../store/slices/lawyerSlice';
+import axiosInstance from '../../services/axiosInstance';
+import { useToast } from '../../context/ToastContext';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
@@ -15,22 +16,37 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 
 const AdminLegalRequests = () => {
   const dispatch = useDispatch();
-  const { requests = [], loading } = useSelector((state) => state.legalRequest || {});
-  const { lawyers = [] } = useSelector((state) => state.lawyer || {});
+  const { showToast } = useToast();
+  const { requests = [], loading, error } = useSelector((state) => state.legalRequest || {});
+  const [adminAdvocates, setAdminAdvocates] = useState([]);
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [assigningRequest, setAssigningRequest] = useState(null);
   const [selectedLawyerId, setSelectedLawyerId] = useState('');
 
+  const loadAdminAdvocates = useCallback(async () => {
+    try {
+      const res = await axiosInstance.get('/admin/advocates');
+      setAdminAdvocates(Array.isArray(res?.data) ? res.data : []);
+    } catch {
+      setAdminAdvocates([]);
+    }
+  }, []);
+
   useEffect(() => {
     dispatch(fetchRequestsRequest({ search, status: statusFilter }));
-    dispatch(fetchLawyersRequest());
-  }, [dispatch, search, statusFilter]);
+    loadAdminAdvocates();
+  }, [dispatch, search, statusFilter, loadAdminAdvocates]);
+
+  useEffect(() => {
+    if (error) showToast(error, 'error');
+  }, [error, showToast]);
 
   const handleOpenAssignModal = (req) => {
     setAssigningRequest(req);
-    setSelectedLawyerId(req.assigned_lawyer_id || '');
+    setSelectedLawyerId(req.advocate_id || req.assigned_lawyer_id || '');
+    loadAdminAdvocates();
   };
 
   const handleAssign = (e) => {
@@ -43,6 +59,7 @@ const AdminLegalRequests = () => {
         lawyer_id: Number(selectedLawyerId),
       })
     );
+    showToast('Advocate assigned successfully!', 'success');
     setAssigningRequest(null);
   };
 
@@ -51,7 +68,7 @@ const AdminLegalRequests = () => {
   };
 
   const safeRequests = Array.isArray(requests) ? requests : [];
-  const safeLawyers = Array.isArray(lawyers) ? lawyers : [];
+  const safeLawyers = Array.isArray(adminAdvocates) ? adminAdvocates : [];
 
   return (
     <DashboardLayout title="Legal Assistance Intake Pipeline">
@@ -192,7 +209,7 @@ const AdminLegalRequests = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                Select Advocate:
+                Select Registered Advocate:
               </label>
               <select
                 value={selectedLawyerId}
@@ -200,10 +217,10 @@ const AdminLegalRequests = () => {
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-750 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 shadow-xs cursor-pointer"
                 required
               >
-                <option value="">Choose verified advocate...</option>
+                <option value="">Choose registered advocate...</option>
                 {safeLawyers.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {l.user?.full_name} ({l.state_bar_council} • {l.city})
+                    {l.user?.full_name || 'Advocate'} ({l.state_bar_council} • {l.city})
                   </option>
                 ))}
               </select>

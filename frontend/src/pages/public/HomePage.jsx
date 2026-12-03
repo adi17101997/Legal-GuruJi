@@ -383,9 +383,12 @@ const HomePage = () => {
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-bold text-lg shadow-md">
                       {adv.user?.full_name?.charAt(0) || 'A'}
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="text-base font-bold text-white line-clamp-1">{adv.user?.full_name}</h4>
                       <p className="text-xs text-amber-400 font-mono">{adv.experience_years} Yrs Standing</p>
+                      <span className="inline-block mt-0.5 text-[10px] font-mono text-slate-400">
+                        {adv.state_bar_council}
+                      </span>
                     </div>
                   </div>
 

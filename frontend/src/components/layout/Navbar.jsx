@@ -23,6 +23,7 @@ import {
 import { logout } from '../../store/slices/authSlice';
 import { useTheme } from '../../context/ThemeContext';
 import axiosInstance from '../../services/axiosInstance';
+import NotificationBell from '../common/NotificationBell';
 import Button from '../common/Button';
 
 const RECENT_SEARCHES_KEY = 'lg_recent_searches';
@@ -361,6 +362,8 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
               </>
             )}
           </button>
+
+          <NotificationBell />
 
           {!isAuthenticated ? (
             <div className="flex items-center space-x-2">

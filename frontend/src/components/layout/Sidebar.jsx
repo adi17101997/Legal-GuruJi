@@ -44,7 +44,6 @@ const Sidebar = ({ role = 'CLIENT', onLinkClick }) => {
           { name: 'Assigned Requests', path: '/advocate/requests', icon: FileText },
           { name: 'Active Court Cases', path: '/advocate/cases', icon: Briefcase },
           { name: 'Consultations', path: '/advocate/appointments', icon: Calendar },
-          { name: 'Availability Slots', path: '/advocate/availability', icon: Clock },
           { name: 'Document Vault', path: '/advocate/documents', icon: FolderLock },
           { name: 'Bar Profile & Credentials', path: '/advocate/profile', icon: User },
         ];

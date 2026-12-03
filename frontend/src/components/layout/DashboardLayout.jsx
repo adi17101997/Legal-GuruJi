@@ -17,6 +17,7 @@ import {
 import Sidebar from './Sidebar';
 import { logout } from '../../store/slices/authSlice';
 import { useTheme } from '../../context/ThemeContext';
+import NotificationBell from '../common/NotificationBell';
 import LegalDisclaimer from '../common/LegalDisclaimer';
 
 const DashboardLayout = ({ children, title = 'Dashboard' }) => {
@@ -123,6 +124,8 @@ const DashboardLayout = ({ children, title = 'Dashboard' }) => {
               <Home className="w-3.5 h-3.5" />
               <span>Public Site</span>
             </Link>
+
+            <NotificationBell />
 
             {/* Profile Dropdown */}
             <div className="relative" ref={profileDropdownRef}>

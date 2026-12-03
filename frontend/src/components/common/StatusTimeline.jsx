@@ -44,13 +44,14 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
 
   return (
     <div className={`w-full py-4 ${className}`}>
-      <div className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0">
-        {/* Connecting line on desktop */}
-        <div className="hidden md:block absolute top-1/2 left-6 right-6 -translate-y-1/2 h-1 bg-slate-200 dark:bg-slate-700 -z-0" />
-        <div
-          className="hidden md:block absolute top-1/2 left-6 -translate-y-1/2 h-1 bg-emerald-500 transition-all duration-500 -z-0"
-          style={{ width: `${(Math.max(0, currentIndex) / (STATUS_STEPS.length - 1)) * 90}%` }}
-        />
+      <div className="relative flex flex-col md:flex-row justify-between items-start gap-4 md:gap-0">
+        {/* Connecting line centered through the 40px (h-10) step circles on desktop */}
+        <div className="hidden md:block absolute top-5 left-[10%] right-[10%] h-1 bg-slate-200 dark:bg-slate-700 rounded-full z-0 overflow-hidden">
+          <div
+            className="h-full bg-emerald-500 transition-all duration-500 rounded-full"
+            style={{ width: `${(Math.max(0, currentIndex) / (STATUS_STEPS.length - 1)) * 100}%` }}
+          />
+        </div>
 
         {STATUS_STEPS.map((step, idx) => {
           const isCompleted = idx < currentIndex;
@@ -58,13 +59,13 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
           const StepIcon = step.icon;
 
           return (
-            <div key={step.key} className="flex md:flex-col items-center gap-3 md:gap-2 z-10">
+            <div key={step.key} className="flex md:flex-col md:flex-1 items-center gap-3 md:gap-2.5 z-10">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-300 shadow-sm ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-300 shadow-md ${
                   isCompleted
-                    ? 'bg-emerald-500 text-white'
+                    ? 'bg-emerald-500 text-white ring-4 ring-emerald-500/20'
                     : isCurrent
-                    ? 'bg-navy-800 text-gold-400 ring-4 ring-gold-400/30'
+                    ? 'bg-slate-900 text-amber-400 border-2 border-amber-400 ring-4 ring-amber-400/25'
                     : 'bg-white dark:bg-slate-800 text-slate-400 border border-slate-300 dark:border-slate-700'
                 }`}
               >
@@ -78,7 +79,15 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
                 >
                   {step.label}
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p
+                  className={`text-[10px] mt-0.5 font-medium ${
+                    isCompleted
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : isCurrent
+                      ? 'text-amber-600 dark:text-amber-400'
+                      : 'text-slate-400'
+                  }`}
+                >
                   {isCurrent ? 'Current Phase' : isCompleted ? 'Completed' : 'Pending'}
                 </p>
               </div>
