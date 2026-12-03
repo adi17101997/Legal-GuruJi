@@ -21,6 +21,7 @@ const SHORTCUT_ALIASES = {
   ART: 'Constitution of India',
   ARTICLE: 'Constitution of India',
   CONSTITUTION: 'Constitution of India',
+  COI: 'Constitution of India',
   IT: 'IT Act 2000',
   DPDP: 'DPDP Act 2023',
   RTI: 'RTI Act 2005',
@@ -29,6 +30,47 @@ const SHORTCUT_ALIASES = {
   RERA: 'RERA 2016',
   CPA: 'CPA 2019',
 };
+
+/**
+ * Parses flexible article/section queries such as:
+ * "BNS 103", "BNS Sec 103", "Section 103 BNS", "Art. 21", "Article 21A", "Section 302", "138"
+ */
+function parseSectionOrArticleQuery(raw = '') {
+  const q = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!q) return null;
+
+  // 1. "<ACT> [Sec/Section/Art/Article/Act] <NUM>" (e.g. "BNS 103", "BNS Sec 103", "NI Act 138", "Art. 21")
+  let m = q.match(/^([A-Za-z]+)\.?\s+(?:(?:sec(?:tion)?|art(?:icle)?|act)\.?\s+)?(\d+[A-Za-z]?)$/i);
+  if (m) {
+    const alias = SHORTCUT_ALIASES[m[1].toUpperCase()];
+    if (alias) {
+      return { lawFilter: alias, sectionNumber: m[2] };
+    }
+    if (/^(sec|section|art|article)$/i.test(m[1])) {
+      return {
+        lawFilter: /^art/i.test(m[1]) ? 'Constitution of India' : null,
+        sectionNumber: m[2],
+      };
+    }
+  }
+
+  // 2. "[Sec/Section/Art/Article] <NUM> [of] <ACT>" (e.g. "Section 103 BNS", "Article 21 Constitution")
+  m = q.match(/^(?:(?:sec(?:tion)?|art(?:icle)?)\.?\s+)?(\d+[A-Za-z]?)\s+(?:of\s+)?([A-Za-z]+)$/i);
+  if (m) {
+    const alias = SHORTCUT_ALIASES[m[2].toUpperCase()];
+    if (alias) {
+      return { lawFilter: alias, sectionNumber: m[1] };
+    }
+  }
+
+  // 3. Standalone section/article number (e.g. "103", "21A", "138")
+  m = q.match(/^(\d+[A-Za-z]?)$/);
+  if (m) {
+    return { lawFilter: null, sectionNumber: m[1] };
+  }
+
+  return null;
+}
 
 class SearchService {
   /**
@@ -65,28 +107,32 @@ class SearchService {
     let judgments = [];
     let checklists = [];
 
-    // Detect section shortcut like "BNS 103", "Art 21", "NI 138"
-    const shortcutMatch = q.match(/^([A-Za-z]+)\s+(\d+[A-Za-z]?)$/);
+    // Detect section/article shortcut like "BNS 103", "Art. 21", "Section 138 NI"
+    const parsedRef = parseSectionOrArticleQuery(q);
     let shortcutSections = [];
-    if (shortcutMatch && (typeFilter === 'ALL' || typeFilter === 'SECTIONS')) {
-      const prefix = shortcutMatch[1].toUpperCase();
-      const secNum = shortcutMatch[2];
-      const lawShort = SHORTCUT_ALIASES[prefix];
-      if (lawShort) {
-        shortcutSections = await Section.findAll({
-          where: { section_number: { [Op.like]: `${secNum}%` } },
-          include: [
-            {
-              model: Law,
-              as: 'law',
-              where: { short_name: { [Op.like]: `%${lawShort}%` } },
-              attributes: ['id', 'title', 'short_name', 'slug', 'status'],
-              include: [{ model: LegalCategory, as: 'category', attributes: ['id', 'name', 'slug'] }],
-            },
-          ],
-          limit: 10,
-        });
-      }
+    if (parsedRef && (typeFilter === 'ALL' || typeFilter === 'SECTIONS')) {
+      const lawWhere = parsedRef.lawFilter
+        ? {
+            [Op.or]: [
+              { short_name: { [Op.like]: `%${parsedRef.lawFilter}%` } },
+              { title: { [Op.like]: `%${parsedRef.lawFilter}%` } },
+            ],
+          }
+        : undefined;
+
+      shortcutSections = await Section.findAll({
+        where: { section_number: { [Op.like]: `${parsedRef.sectionNumber}%` } },
+        include: [
+          {
+            model: Law,
+            as: 'law',
+            ...(lawWhere ? { where: lawWhere } : {}),
+            attributes: ['id', 'title', 'short_name', 'slug', 'status'],
+            include: [{ model: LegalCategory, as: 'category', attributes: ['id', 'name', 'slug'] }],
+          },
+        ],
+        limit: 12,
+      });
     }
 
     if (typeFilter === 'ALL' || typeFilter === 'LAWS') {
@@ -225,34 +271,41 @@ class SearchService {
     const s = `%${q}%`;
     const suggestions = [];
 
-    // 1. Section shortcut match (e.g. "BNS 103", "Art 21", "NI 138")
-    const shortcutMatch = q.match(/^([A-Za-z]+)\s+(\d+[A-Za-z]?)$/);
-    if (shortcutMatch) {
-      const lawShort = SHORTCUT_ALIASES[shortcutMatch[1].toUpperCase()];
-      const secNum = shortcutMatch[2];
-      if (lawShort) {
-        const shortcutSections = await Section.findAll({
-          where: { section_number: { [Op.like]: `${secNum}%` } },
-          include: [
-            {
-              model: Law,
-              as: 'law',
-              where: { short_name: { [Op.like]: `%${lawShort}%` } },
-              attributes: ['id', 'short_name', 'slug'],
-            },
-          ],
-          limit: 4,
+    // 1. Section / Article shortcut match (e.g. "BNS 103", "Art. 21", "Section 138 NI")
+    const parsedRef = parseSectionOrArticleQuery(q);
+    if (parsedRef) {
+      const lawWhere = parsedRef.lawFilter
+        ? {
+            [Op.or]: [
+              { short_name: { [Op.like]: `%${parsedRef.lawFilter}%` } },
+              { title: { [Op.like]: `%${parsedRef.lawFilter}%` } },
+            ],
+          }
+        : undefined;
+
+      const shortcutSections = await Section.findAll({
+        where: { section_number: { [Op.like]: `${parsedRef.sectionNumber}%` } },
+        include: [
+          {
+            model: Law,
+            as: 'law',
+            ...(lawWhere ? { where: lawWhere } : {}),
+            attributes: ['id', 'title', 'short_name', 'slug'],
+          },
+        ],
+        limit: 6,
+      });
+      shortcutSections.forEach((sec) => {
+        suggestions.push({
+          type: /constitution/i.test(sec.law?.title || '') ? 'ARTICLE' : 'SECTION',
+          id: sec.id,
+          label: `${sec.law?.short_name || sec.law?.title || 'Law'} ${
+            /constitution/i.test(sec.law?.title || '') ? 'Art.' : 'Sec.'
+          } ${sec.section_number} — ${sec.title}`,
+          sublabel: sec.law?.title || 'Direct Provision Match',
+          url: `/sections/${sec.id}`,
         });
-        shortcutSections.forEach((sec) => {
-          suggestions.push({
-            type: 'SECTION',
-            id: sec.id,
-            label: `${sec.law?.short_name || ''} Sec ${sec.section_number} — ${sec.title}`,
-            sublabel: 'Direct Section Shortcut',
-            url: `/sections/${sec.id}`,
-          });
-        });
-      }
+      });
     }
 
     // 2. Laws

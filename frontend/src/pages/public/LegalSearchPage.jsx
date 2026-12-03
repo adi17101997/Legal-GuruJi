@@ -19,17 +19,29 @@ import AskLegalAIDrawer from '../../components/common/AskLegalAIDrawer';
 const LegalSearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
-  const initialQ = searchParams.get('q') || '';
+  const initialQ = searchParams.get('q') || searchParams.get('search') || '';
   const [searchTerm, setSearchTerm] = useState(initialQ);
   const [activeTab, setActiveTab] = useState('ALL');
 
   const { query, results, total, loading } = useSelector((state) => state.search);
 
   useEffect(() => {
+    setSearchTerm(initialQ);
     if (initialQ) {
       dispatch(globalSearchRequest({ q: initialQ, type: activeTab }));
     }
   }, [dispatch, initialQ, activeTab]);
+
+  // Debounced live search as the user types on LegalSearchPage (400ms)
+  useEffect(() => {
+    const trimmed = searchTerm.trim();
+    if (trimmed.length < 2 || trimmed === initialQ) return;
+    const timer = setTimeout(() => {
+      setSearchParams({ q: trimmed });
+      dispatch(globalSearchRequest({ q: trimmed, type: activeTab }));
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchTerm, initialQ, activeTab, dispatch, setSearchParams]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
