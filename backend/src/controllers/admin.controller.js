@@ -162,6 +162,15 @@ class AdminController {
     }
   }
 
+  async getChatSearchLogs(req, res, next) {
+    try {
+      const result = await adminService.getChatSearchLogs(req.query);
+      return successResponse(res, result.logs, 'Chat & search logs retrieved', 200, { total: result.total });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async getSettings(req, res, next) {
     try {
       const settings = await settingsService.getAllSettings();

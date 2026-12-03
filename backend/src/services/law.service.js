@@ -20,8 +20,8 @@ class LawService {
     if (cached) return cached;
 
     const page = parseInt(query.page, 10) || 1;
-    const limit = parseInt(query.limit, 10) || 20;
-    const offset = (page - 1) * limit;
+    const limit = query.limit ? parseInt(query.limit, 10) : null;
+    const offset = limit ? (page - 1) * limit : 0;
 
     const where = { is_active: true };
 
@@ -85,8 +85,7 @@ class LawService {
         },
       ],
       order: [['is_featured', 'DESC'], ['year', 'DESC'], ['title', 'ASC']],
-      limit,
-      offset,
+      ...(limit ? { limit, offset } : {}),
       distinct: true,
     });
 

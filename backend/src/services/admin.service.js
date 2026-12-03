@@ -13,6 +13,7 @@ const {
   Case,
   Appointment,
   AuditLog,
+  ChatSearchLog,
   PlatformSetting,
   Course,
   Module,
@@ -80,8 +81,8 @@ class AdminService {
    */
   async getUsers(query = {}) {
     const page = parseInt(query.page, 10) || 1;
-    const limit = parseInt(query.limit, 10) || 50;
-    const offset = (page - 1) * limit;
+    const limit = query.limit ? parseInt(query.limit, 10) : null;
+    const offset = limit ? (page - 1) * limit : 0;
 
     const where = {};
     if (query.role) where.role = query.role;
@@ -103,8 +104,7 @@ class AdminService {
         { model: Advocate, as: 'advocate_profile', required: false },
       ],
       order: [['created_at', 'DESC']],
-      limit,
-      offset,
+      ...(limit ? { limit, offset } : {}),
     });
 
     return {
@@ -497,8 +497,8 @@ class AdminService {
    */
   async getAuditLogs(query = {}) {
     const page = parseInt(query.page, 10) || 1;
-    const limit = parseInt(query.limit, 10) || 50;
-    const offset = (page - 1) * limit;
+    const limit = query.limit ? parseInt(query.limit, 10) : null;
+    const offset = limit ? (page - 1) * limit : 0;
 
     const where = {};
     if (query.action) where.action = query.action;
@@ -513,8 +513,51 @@ class AdminService {
         },
       ],
       order: [['created_at', 'DESC']],
+      ...(limit ? { limit, offset } : {}),
+    });
+
+    return {
+      total: count,
+      page,
       limit,
-      offset,
+      logs: rows,
+    };
+  }
+
+  /**
+   * Admin-only Chatbot & Search History Logs
+   */
+  async getChatSearchLogs(query = {}) {
+    const page = parseInt(query.page, 10) || 1;
+    const limit = query.limit ? parseInt(query.limit, 10) : null;
+    const offset = limit ? (page - 1) * limit : 0;
+
+    const where = {};
+    if (query.source) {
+      where.source = query.source;
+    }
+    if (query.search) {
+      const term = `%${String(query.search).trim()}%`;
+      where[Op.or] = [
+        { query: { [Op.like]: term } },
+        { user_email: { [Op.like]: term } },
+        { classified_category: { [Op.like]: term } },
+        { response_summary: { [Op.like]: term } },
+      ];
+    }
+
+    const { count, rows } = await ChatSearchLog.findAndCountAll({
+      where,
+      include: [
+        {
+          model: User,
+          as: 'user',
+          attributes: ['id', 'full_name', 'email', 'role'],
+          required: false,
+        },
+      ],
+      order: [['created_at', 'DESC']],
+      ...(limit ? { limit, offset } : {}),
     });
 
     return {

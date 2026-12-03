@@ -17,7 +17,7 @@ class AppointmentService {
     // 2. Prevent Double Booking: Check for conflicting appointments
     const conflictingAppointment = await Appointment.findOne({
       where: {
-        lawyer_id,
+        advocate_id: lawyer_id,
         appointment_date,
         status: { [Op.notIn]: ['CANCELLED'] },
         [Op.or]: [
@@ -60,7 +60,7 @@ class AppointmentService {
     const appointment = await Appointment.create({
       appointment_number: appointmentNumber,
       client_id,
-      lawyer_id,
+      advocate_id: lawyer_id,
       case_id: case_id || null,
       legal_request_id: legal_request_id || null,
       appointment_date,
@@ -91,7 +91,7 @@ class AppointmentService {
       include: [
         {
           model: Lawyer,
-          as: 'lawyer',
+          as: 'advocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'avatar_url', 'phone'] }]
         },
         {
@@ -112,7 +112,7 @@ class AppointmentService {
     return appointment;
   }
 
-  async getClientAppointments(clientId, { status, limit = 20, offset = 0 }) {
+  async getClientAppointments(clientId, { status, limit, offset = 0 }) {
     const where = { client_id: clientId };
     if (status) where.status = status;
 
@@ -121,19 +121,18 @@ class AppointmentService {
       include: [
         {
           model: Lawyer,
-          as: 'lawyer',
+          as: 'advocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'avatar_url', 'phone'] }]
         },
         { model: Case, as: 'case', attributes: ['id', 'case_number', 'title'] }
       ],
       order: [['appointment_date', 'DESC'], ['start_time', 'ASC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
-  async getLawyerAppointments(lawyerId, { status, date, limit = 20, offset = 0 }) {
-    const where = { lawyer_id: lawyerId };
+  async getLawyerAppointments(lawyerId, { status, date, limit, offset = 0 }) {
+    const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (date) where.appointment_date = date;
 
@@ -148,8 +147,7 @@ class AppointmentService {
         { model: Case, as: 'case', attributes: ['id', 'case_number', 'title'] }
       ],
       order: [['appointment_date', 'DESC'], ['start_time', 'ASC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
@@ -157,7 +155,7 @@ class AppointmentService {
     const appointment = await Appointment.findByPk(id, {
       include: [
         { model: Client, as: 'client' },
-        { model: Lawyer, as: 'lawyer' }
+        { model: Lawyer, as: 'advocate' }
       ]
     });
 

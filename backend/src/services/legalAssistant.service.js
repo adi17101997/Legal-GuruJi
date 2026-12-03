@@ -7,6 +7,7 @@ const {
   User,
   LegalChecklistTemplate,
 } = require('../models');
+const { searchWebContext, generateWithConfiguredLLM } = require('../utils/aiProvider.util');
 
 /**
  * Domain rules for specific Pan-India Legal Classification across all 36 categories.
@@ -421,7 +422,7 @@ class LegalAssistantService {
 
     // Fetch matching advocates in this domain
     const advocates = await Advocate.findAll({
-      where: { is_active: true },
+      where: { is_available: true },
       include: [
         {
           model: User,
@@ -526,12 +527,45 @@ class LegalAssistantService {
   }
 
   /**
-   * Conversational Layman Legal Chatbot endpoint
+   * Conversational Layman Legal Chatbot endpoint.
+   * Uses OpenAI ChatGPT / Google Gemini when configured, enriched with live Web lookup
+   * (DuckDuckGo & Wikipedia) and local Indian legal classification.
    */
   async chat(message = '') {
-    const analysis = await this.classifyIssue(message);
+    const [analysis, webResult] = await Promise.all([
+      this.classifyIssue(message),
+      searchWebContext(message),
+    ]);
+
     const catName = analysis.classification.primary_category.name;
     const secondary = analysis.classification.secondary_categories.map((c) => c.name);
+    const lawsText = (analysis.applicable_laws || [])
+      .map((l) => l.short_name || l.title)
+      .filter(Boolean)
+      .join(', ');
+
+    const systemPrompt = `You are LegalGuruji AI, a helpful Indian legal assistant. Answer the user's question clearly in plain English using Indian law (including BNS/BNSS/BSA 2023 where relevant), the provided legal classification, and any live web context. Be accurate, structured, and concise. End with a one-line note that this is general legal information, not formal legal advice.`;
+
+    const userPrompt = [
+      `USER QUESTION: ${message}`,
+      `PRIMARY LEGAL CATEGORY: ${catName} (${analysis.classification.confidence_percent}% match)`,
+      lawsText ? `APPLICABLE LAWS: ${lawsText}` : '',
+      `LOCAL SUMMARY: ${analysis.layman_explanation}`,
+      webResult.summary ? `LIVE WEB CONTEXT:\n${webResult.summary}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    const llmResult = await generateWithConfiguredLLM(systemPrompt, userPrompt);
+
+    if (llmResult?.text) {
+      return {
+        reply: llmResult.text,
+        provider: llmResult.provider,
+        web_sources: webResult.sources,
+        analysis,
+      };
+    }
 
     const replyParts = [
       `Based on what you shared, your issue primarily falls under **${catName}** (${analysis.classification.confidence_percent}% match)${
@@ -545,8 +579,21 @@ class LegalAssistantService {
       `**Key Documents to Keep Ready:** ${analysis.required_documents.join(', ')}.`,
     ];
 
+    if (webResult.summary) {
+      replyParts.push('', `**Live Web Knowledge Lookup:**\n${webResult.summary}`);
+    }
+
+    if (webResult.sources.length > 0) {
+      replyParts.push(
+        '',
+        `**Web References:**\n${webResult.sources.map((s) => `• ${s.title}: ${s.url}`).join('\n')}`
+      );
+    }
+
     return {
       reply: replyParts.join('\n'),
+      provider: webResult.summary ? 'web+local' : 'local',
+      web_sources: webResult.sources,
       analysis,
     };
   }

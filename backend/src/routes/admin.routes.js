@@ -30,6 +30,7 @@ router.delete('/courses/:id', adminController.deleteCourse);
 
 // Audit Logs & Settings
 router.get('/audit-logs', adminController.getAuditLogs);
+router.get('/chat-search-logs', adminController.getChatSearchLogs);
 router.get('/settings', adminController.getSettings);
 router.post('/settings', adminController.updateSetting);
 

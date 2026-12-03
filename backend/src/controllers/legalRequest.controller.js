@@ -41,7 +41,7 @@ class LegalRequestController {
         if (!client || request.client_id !== client.id) {
           return errorResponse(res, 'Unauthorized to view this legal request', 403);
         }
-      } else if (req.user.role === 'LAWYER') {
+      } else if (req.user.role === 'LAWYER' || req.user.role === 'ADVOCATE') {
         const lawyer = await Lawyer.findOne({ where: { user_id: req.user.id } });
         if (!lawyer || (request.lawyer_id && request.lawyer_id !== lawyer.id)) {
           return errorResponse(res, 'Unauthorized to view this legal request', 403);
@@ -61,7 +61,7 @@ class LegalRequestController {
         if (!client) return successResponse(res, 'Requests', [], 200, { total: 0 });
         const result = await legalRequestService.getClientRequests(client.id, req.query);
         return successResponse(res, 'My legal requests', result.rows, 200, { total: result.count });
-      } else if (req.user.role === 'LAWYER') {
+      } else if (req.user.role === 'LAWYER' || req.user.role === 'ADVOCATE') {
         const lawyer = await Lawyer.findOne({ where: { user_id: req.user.id } });
         if (!lawyer) return successResponse(res, 'Requests', [], 200, { total: 0 });
         const result = await legalRequestService.getLawyerRequests(lawyer.id, req.query);

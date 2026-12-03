@@ -2,6 +2,7 @@ const express = require('express');
 const { askLegalAssistant } = require('../services/llmService');
 const { Section, Law } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response.util');
+const { logChatOrSearch } = require('../utils/chatSearchLogger.util');
 
 const router = express.Router();
 
@@ -27,6 +28,12 @@ router.post('/ask', aiLimiter, async (req, res) => {
       return errorResponse(res, 'Query is required', 400);
     }
     const result = await askLegalAssistant(String(query).trim(), sectionId || null);
+    await logChatOrSearch(req, {
+      source: 'AI_ASK',
+      query: String(query).trim(),
+      classified_category: result?.citations?.[0]?.lawTitle || null,
+      response_summary: result?.answer || null,
+    });
     return successResponse(res, result, 'AI legal response generated');
   } catch (err) {
     return errorResponse(res, err.message, 500);

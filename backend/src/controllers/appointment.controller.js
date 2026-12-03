@@ -40,7 +40,7 @@ class AppointmentController {
         if (!client) return successResponse(res, 'Appointments', [], 200, { total: 0 });
         const result = await appointmentService.getClientAppointments(client.id, req.query);
         return successResponse(res, 'Client appointments', result.rows, 200, { total: result.count });
-      } else if (req.user.role === 'LAWYER') {
+      } else if (req.user.role === 'LAWYER' || req.user.role === 'ADVOCATE') {
         const lawyer = await Lawyer.findOne({ where: { user_id: req.user.id } });
         if (!lawyer) return successResponse(res, 'Appointments', [], 200, { total: 0 });
         const result = await appointmentService.getLawyerAppointments(lawyer.id, req.query);

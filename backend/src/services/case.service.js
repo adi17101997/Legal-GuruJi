@@ -15,7 +15,7 @@ class CaseService {
       case_number: caseNumber,
       legal_request_id: legal_request_id || null,
       client_id,
-      lawyer_id,
+      advocate_id: lawyer_id,
       legal_category_id,
       title,
       description,
@@ -64,7 +64,7 @@ class CaseService {
         },
         {
           model: Lawyer,
-          as: 'lawyer',
+          as: 'advocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'phone', 'avatar_url'] }]
         },
         {
@@ -91,7 +91,7 @@ class CaseService {
     return singleCase;
   }
 
-  async getClientCases(clientId, { status, search, limit = 20, offset = 0 }) {
+  async getClientCases(clientId, { status, search, limit, offset = 0 }) {
     const where = { client_id: clientId };
     if (status) where.status = status;
     if (search) {
@@ -107,18 +107,17 @@ class CaseService {
         { model: LegalCategory, as: 'category' },
         {
           model: Lawyer,
-          as: 'lawyer',
+          as: 'advocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email', 'avatar_url'] }]
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
-  async getLawyerCases(lawyerId, { status, search, limit = 20, offset = 0 }) {
-    const where = { lawyer_id: lawyerId };
+  async getLawyerCases(lawyerId, { status, search, limit, offset = 0 }) {
+    const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (search) {
       where[Op.or] = [
@@ -138,12 +137,11 @@ class CaseService {
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
-  async getAllCases({ status, priority, category_id, search, limit = 20, offset = 0 }) {
+  async getAllCases({ status, priority, category_id, search, limit, offset = 0 }) {
     const where = {};
     if (status) where.status = status;
     if (priority) where.priority = priority;
@@ -171,8 +169,7 @@ class CaseService {
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 

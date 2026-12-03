@@ -47,6 +47,7 @@ const Document = require('./Document');
 const FounderProfile = require('./FounderProfile');
 const PlatformSetting = require('./PlatformSetting');
 const AuditLog = require('./AuditLog');
+const ChatSearchLog = require('./ChatSearchLog');
 const Notification = require('./Notification');
 const ContactMessage = require('./ContactMessage');
 
@@ -192,6 +193,9 @@ Notification.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 User.hasMany(AuditLog, { foreignKey: 'user_id', as: 'auditLogs', onDelete: 'SET NULL' });
 AuditLog.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
+User.hasMany(ChatSearchLog, { foreignKey: 'user_id', as: 'chatSearchLogs', onDelete: 'SET NULL' });
+ChatSearchLog.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+
 // ==========================================
 // PAN-INDIA STATUTORY & PRECEDENT ASSOCIATIONS
 // ==========================================
@@ -279,6 +283,7 @@ module.exports = {
   FounderProfile,
   PlatformSetting,
   AuditLog,
+  ChatSearchLog,
   Notification,
   ContactMessage,
 };

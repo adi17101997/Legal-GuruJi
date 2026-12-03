@@ -1,29 +1,18 @@
 const { Op } = require('sequelize');
 const { Law, Section } = require('../models');
 const legalAssistantService = require('./legalAssistant.service');
-
-const MODEL = process.env.LLM_MODEL || 'gemini-2.5-flash';
+const { searchWebContext, generateWithConfiguredLLM } = require('../utils/aiProvider.util');
 
 const SYSTEM_PROMPT = `
 You are LegalGuruji AI, an Indian legal information assistant.
 Rules:
-1. Base statutory answers strictly on the provided Indian bare-act context.
+1. Base statutory answers on the provided Indian bare-act context and live web context.
 2. Always cite the exact Act Name, Year, and Section/Article number.
 3. If an old law (IPC, CrPC, IEA) is mentioned, also note its BNS/BNSS/BSA 2023 equivalent if present in context.
 4. Explain in clear plain language, followed by procedural flags (Cognizable/Bailable/Punishment) when applicable.
 5. Never invent section numbers. If the provided context lacks the answer, state that clearly.
 6. End with a one-line disclaimer that this is legal information, not formal legal advice.
 `;
-
-function getGenAIClient() {
-  if (!process.env.GEMINI_API_KEY) return null;
-  try {
-    const { GoogleGenAI } = require('@google/genai');
-    return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  } catch {
-    return null;
-  }
-}
 
 /**
  * Grounded Hybrid-RAG Legal Assistant:
@@ -76,21 +65,22 @@ async function askLegalAssistant(userQuery, sectionId = null) {
         .join('\n---\n')
     : 'No direct section matched in local DB. Answer cautiously and flag that bare text should be verified.';
 
-  const ai = getGenAIClient();
+  const webResult = matchedSections.length < 2 ? await searchWebContext(userQuery) : { summary: '', sources: [] };
+  const llmUserPrompt = [
+    `STATUTORY CONTEXT:\n${contextBlock}`,
+    webResult.summary ? `LIVE WEB CONTEXT:\n${webResult.summary}` : '',
+    `USER QUESTION:\n${userQuery}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const llmResult = await generateWithConfiguredLLM(SYSTEM_PROMPT, llmUserPrompt);
   let answerText = '';
 
-  if (ai) {
-    const response = await ai.models.generateContent({
-      model: MODEL,
-      contents: `STATUTORY CONTEXT:\n${contextBlock}\n\nUSER QUESTION:\n${userQuery}`,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        temperature: 0.2,
-      },
-    });
-    answerText = response.text;
+  if (llmResult?.text) {
+    answerText = llmResult.text;
   } else {
-    // Graceful grounded fallback when GEMINI_API_KEY is not configured locally
+    // Graceful grounded fallback when OPENAI_API_KEY / GEMINI_API_KEY is not configured locally
     const fallback = await legalAssistantService.chat(userQuery);
     const bareExcerpts = matchedSections.length
       ? `\n\n**Matched Statutory Provisions in Database:**\n` +
@@ -103,12 +93,14 @@ async function askLegalAssistant(userQuery, sectionId = null) {
           )
           .join('\n')
       : '';
-    answerText = `${fallback.reply}${bareExcerpts}\n\n_Note: Running in local grounded mode (set GEMINI_API_KEY in backend/.env to enable Gemini LLM generation). This is legal information, not formal legal advice._`;
+    answerText = `${fallback.reply}${bareExcerpts}\n\n_Note: Running in web+local grounded mode (set OPENAI_API_KEY or GEMINI_API_KEY in backend/.env to enable full ChatGPT/Gemini generation). This is legal information, not formal legal advice._`;
   }
 
   return {
     answer: answerText,
-    grounded_with_llm: Boolean(ai),
+    grounded_with_llm: Boolean(llmResult?.text),
+    provider: llmResult?.provider || 'web+local',
+    web_sources: webResult.sources,
     citations: matchedSections.map((s) => ({
       sectionId: s.id,
       lawId: s.law?.id,

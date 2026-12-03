@@ -13,6 +13,8 @@ const registerValidator = [
     .withMessage('Email is required')
     .isEmail()
     .withMessage('Please provide a valid email address')
+    .matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|in|org|net|edu|gov|co\.in|org\.in|ac\.in|gov\.in|nic\.in|io|co|us|uk|info|biz|me|ai|dev|tech|law)$/i)
+    .withMessage('Please provide an email with a valid domain (e.g. .com, .in, .org)')
     .normalizeEmail(),
   body('password')
     .notEmpty()
@@ -37,6 +39,8 @@ const loginValidator = [
     .withMessage('Email is required')
     .isEmail()
     .withMessage('Please provide a valid email address')
+    .matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|in|org|net|edu|gov|co\.in|org\.in|ac\.in|gov\.in|nic\.in|io|co|us|uk|info|biz|me|ai|dev|tech|law)$/i)
+    .withMessage('Please provide an email with a valid domain (e.g. .com, .in, .org)')
     .normalizeEmail(),
   body('password')
     .notEmpty()

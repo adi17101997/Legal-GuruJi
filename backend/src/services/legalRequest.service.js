@@ -77,7 +77,7 @@ class LegalRequestService {
     return request;
   }
 
-  async getClientRequests(clientId, { status, search, limit = 20, offset = 0 }) {
+  async getClientRequests(clientId, { status, search, limit, offset = 0 }) {
     const where = { client_id: clientId };
     if (status) where.status = status;
     if (search) {
@@ -98,13 +98,12 @@ class LegalRequestService {
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
-  async getLawyerRequests(lawyerId, { status, search, limit = 20, offset = 0 }) {
-    const where = { lawyer_id: lawyerId };
+  async getLawyerRequests(lawyerId, { status, search, limit, offset = 0 }) {
+    const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (search) {
       where[Op.or] = [
@@ -124,12 +123,11 @@ class LegalRequestService {
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
-  async getAllRequests({ status, category_id, is_urgent, search, limit = 20, offset = 0 }) {
+  async getAllRequests({ status, category_id, is_urgent, search, limit, offset = 0 }) {
     const where = {};
     if (status) where.status = status;
     if (category_id) where.legal_category_id = category_id;
@@ -153,13 +151,12 @@ class LegalRequestService {
         },
         {
           model: Lawyer,
-          as: 'assignedLawyer',
+          as: 'assignedAdvocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email'] }]
         }
       ],
       order: [['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10)
+      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
     });
   }
 
