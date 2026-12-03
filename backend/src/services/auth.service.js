@@ -148,7 +148,7 @@ class AuthService {
           { transaction: t }
         );
 
-        const days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
+        const days = [1, 2, 3, 4, 5]; // Monday to Friday (0=Sun .. 6=Sat)
         for (const day of days) {
           await Availability.create(
             {

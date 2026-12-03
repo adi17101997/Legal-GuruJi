@@ -87,6 +87,15 @@ class AdminController {
     }
   }
 
+  async updateAdvocateAvailability(req, res, next) {
+    try {
+      const slots = await adminService.updateAdvocateAvailability(req.params.id, req.body.availabilities || []);
+      return successResponse(res, slots, 'Advocate timings updated successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async updateAdvocate(req, res, next) {
     try {
       const advocate = await adminService.updateAdvocate(req.params.id, req.body, req.user.id);

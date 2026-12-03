@@ -3,6 +3,7 @@ const { Op } = require('sequelize');
 const {
   User,
   Advocate,
+  Availability,
   Client,
   AdvocateVerification,
   Law,
@@ -289,11 +290,36 @@ class AdminService {
           as: 'user',
           attributes: ['id', 'full_name', 'email', 'phone', 'avatar_url', 'status'],
         },
+        {
+          model: Availability,
+          as: 'availabilities',
+          required: false,
+        },
       ],
       order: [['experience_years', 'DESC']],
     });
 
     return advocates;
+  }
+
+  async updateAdvocateAvailability(advocateId, availabilities = []) {
+    const advocate = await Advocate.findByPk(advocateId);
+    if (!advocate) throw new Error('Advocate not found.');
+
+    await Availability.destroy({ where: { advocate_id: advocate.id } });
+    const created = [];
+    for (const item of availabilities) {
+      const slot = await Availability.create({
+        advocate_id: advocate.id,
+        day_of_week: Number(item.day_of_week),
+        start_time: item.start_time,
+        end_time: item.end_time,
+        slot_duration_minutes: Number(item.slot_duration_minutes) || 30,
+        is_active: true,
+      });
+      created.push(slot);
+    }
+    return created;
   }
 
   async updateAdvocate(advocateId, data, adminId) {

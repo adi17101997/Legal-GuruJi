@@ -132,6 +132,60 @@ router.post('/availability', authMiddleware, requireRole(['ADVOCATE', 'ADMIN', '
 
 /**
  * @openapi
+ * /advocates/availability/all:
+ *   post:
+ *     summary: Save weekly consultation timings for ALL registered lawyers/advocates (Admin/Owner)
+ *     tags: [Advocates]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.post('/availability/all', authMiddleware, requireRole(['ADMIN', 'OWNER']), async (req, res) => {
+  try {
+    const result = await advocateService.updateAllLawyersAvailability(req.body.availabilities || []);
+    return successResponse(res, result, 'Weekly timings saved for all lawyers successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 400);
+  }
+});
+
+/**
+ * @openapi
+ * /advocates/availability:
+ *   delete:
+ *     summary: Delete all saved availability timings for the authenticated advocate
+ *     tags: [Advocates]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.delete('/availability', authMiddleware, requireRole(['ADVOCATE', 'ADMIN', 'OWNER']), async (req, res) => {
+  try {
+    const result = await advocateService.deleteAvailability(req.user.id, null);
+    return successResponse(res, result, 'All availability timings deleted successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 400);
+  }
+});
+
+/**
+ * @openapi
+ * /advocates/availability/{day}:
+ *   delete:
+ *     summary: Delete a specific day availability timing (0=Sun..6=Sat)
+ *     tags: [Advocates]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.delete('/availability/:day', authMiddleware, requireRole(['ADVOCATE', 'ADMIN', 'OWNER']), async (req, res) => {
+  try {
+    const result = await advocateService.deleteAvailability(req.user.id, req.params.day);
+    return successResponse(res, result, 'Day availability timing deleted successfully');
+  } catch (error) {
+    return errorResponse(res, error.message, 400);
+  }
+});
+
+/**
+ * @openapi
  * /advocates/{id}:
  *   get:
  *     summary: Get Single Advocate Public Profile

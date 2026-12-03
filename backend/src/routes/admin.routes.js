@@ -20,6 +20,7 @@ router.patch('/users/:id/role', adminController.updateUserRole);
 // Lawyer & Advocate Database Management
 router.get('/advocates', adminController.getAdvocates);
 router.put('/advocates/:id', adminController.updateAdvocate);
+router.post('/advocates/:id/availability', adminController.updateAdvocateAvailability);
 router.delete('/advocates/:id', adminController.deleteAdvocate);
 router.get('/verifications', adminController.getVerifications);
 router.post('/verifications/:id/review', adminController.reviewVerification);

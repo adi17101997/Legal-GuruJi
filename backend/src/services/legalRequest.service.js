@@ -1,4 +1,4 @@
-const { LegalRequest, LegalCategory, Client, User, Lawyer, CaseDocument, Notification } = require('../models');
+const { LegalRequest, LegalCategory, Client, User, Lawyer, Availability, CaseDocument, Notification } = require('../models');
 const { generateLegalRequestId } = require('../utils/idGenerator.util');
 const { sendEmail } = require('../utils/email.util');
 const { Op } = require('sequelize');
@@ -14,10 +14,19 @@ class LegalRequestService {
       exists = await LegalRequest.findOne({ where: { request_number: requestNumber } });
     }
 
+    let targetLawyer = null;
+    if (data.advocate_id) {
+      targetLawyer = await Lawyer.findByPk(data.advocate_id, {
+        include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email'] }],
+      });
+    }
+
     const legalRequest = await LegalRequest.create({
       request_number: requestNumber,
       client_id: clientId,
       legal_category_id: data.legal_category_id,
+      advocate_id: targetLawyer ? targetLawyer.id : null,
+      assigned_at: targetLawyer ? new Date() : null,
       title: data.title,
       description: data.description,
       incident_date: data.incident_date || null,
@@ -30,8 +39,19 @@ class LegalRequestService {
       contact_name: data.contact_name || null,
       contact_phone: data.contact_phone || null,
       contact_email: data.contact_email || null,
-      status: 'NEW'
+      status: targetLawyer ? 'LAWYER_ASSIGNED' : 'NEW'
     });
+
+    // Notify target lawyer immediately if user contacted a specific lawyer
+    if (targetLawyer && targetLawyer.user_id) {
+      await Notification.create({
+        user_id: targetLawyer.user_id,
+        title: `New Client Request (${requestNumber})`,
+        message: `${data.contact_name || 'A client'} sent you a legal assistance request: "${data.title}".`,
+        type: 'REQUEST',
+        link: '/advocate/requests',
+      });
+    }
 
     // Create confirmation notification for client
     const client = await Client.findByPk(clientId, {
@@ -209,7 +229,7 @@ class LegalRequestService {
       throw error;
     }
 
-    request.lawyer_id = lawyerId;
+    request.advocate_id = lawyerId;
     request.status = 'LAWYER_ASSIGNED';
     request.assigned_at = new Date();
     if (reviewNotes) request.review_notes = reviewNotes;

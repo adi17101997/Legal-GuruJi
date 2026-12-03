@@ -3,7 +3,7 @@ const router = express.Router();
 const legalRequestController = require('../controllers/legalRequest.controller');
 const { createLegalRequestValidator, updateStatusValidator } = require('../validators/legalRequest.validator');
 const { validate } = require('../middleware/validate.middleware');
-const { authenticate, optionalAuthenticate } = require('../middleware/auth.middleware');
+const { authenticate } = require('../middleware/auth.middleware');
 const { authorize } = require('../middleware/role.middleware');
 
 /**
@@ -18,7 +18,7 @@ const { authorize } = require('../middleware/role.middleware');
  *       201:
  *         description: Request submitted
  */
-router.post('/', optionalAuthenticate, createLegalRequestValidator, validate, legalRequestController.create);
+router.post('/', authenticate, createLegalRequestValidator, validate, legalRequestController.create);
 
 /**
  * @openapi

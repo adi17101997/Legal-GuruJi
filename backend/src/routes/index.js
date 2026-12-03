@@ -20,10 +20,12 @@ const courseRoutes = require('./course.routes');
 const panIndiaRoutes = require('./panIndia.routes');
 const assistantRoutes = require('./assistant.routes');
 const aiRoutes = require('./ai.routes');
+const notificationRoutes = require('./notification.routes');
 
 router.use('/auth', authRoutes);
 router.use('/founder', founderRoutes);
 router.use('/advocates', advocateRoutes);
+router.use('/lawyers', advocateRoutes);
 router.use('/categories', categoryRoutes);
 router.use('/legal-categories', categoryRoutes);
 router.use('/laws', lawRoutes);
@@ -43,5 +45,6 @@ router.use('/contact', contactRoutes);
 router.use('/pan-india', panIndiaRoutes);
 router.use('/assistant', assistantRoutes);
 router.use('/ai', aiRoutes);
+router.use('/notifications', notificationRoutes);
 
 module.exports = router;
