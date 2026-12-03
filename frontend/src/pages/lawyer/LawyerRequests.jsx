@@ -92,14 +92,14 @@ const LawyerRequests = () => {
                 placeholder="Search matter title or Request ID..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900"
               />
             </div>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900 cursor-pointer"
             >
               <option value="">All Statuses</option>
               <option value="LAWYER_ASSIGNED">Assigned</option>
@@ -123,10 +123,10 @@ const LawyerRequests = () => {
           <div className="space-y-4">
             {requests.map((req) => (
               <Card key={req.id} className="p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="font-mono text-xs font-bold text-gold-600 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
+                      <span className="font-mono text-xs font-bold text-gold-600 dark:text-amber-300 bg-gold-50 dark:bg-amber-500/15 px-2 py-0.5 rounded border border-gold-200 dark:border-amber-500/30">
                         {req.request_number}
                       </span>
                       <Badge variant="navy" size="xs">
@@ -134,30 +134,30 @@ const LawyerRequests = () => {
                       </Badge>
                       {req.is_urgent && <Badge variant="danger" size="xs">Urgent Matter</Badge>}
                     </div>
-                    <h3 className="text-base font-bold text-navy-900">{req.title}</h3>
+                    <h3 className="text-base font-bold text-navy-900 dark:text-white">{req.title}</h3>
                   </div>
 
                   <span className="text-xs text-slate-400">
-                    Assigned: {new Date(req.assigned_at || req.created_at).toLocaleDateString('en-IN')}
+                    Assigned: {(req.assigned_at || req.created_at || req.createdAt) ? new Date(req.assigned_at || req.created_at || req.createdAt).toLocaleDateString('en-IN') : '-'}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600 dark:text-slate-300">
                   <div>
                     <span className="text-slate-400 block">Client:</span>
-                    <span className="font-bold text-navy-900">{req.client?.user?.full_name || req.contact_name}</span>
+                    <span className="font-bold text-navy-900 dark:text-white">{req.client?.user?.full_name || req.contact_name}</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block">Contact Phone / Email:</span>
-                    <span className="font-semibold text-slate-800">{req.contact_phone || req.client?.user?.phone}</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{req.contact_phone || req.client?.user?.phone}</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block">Jurisdiction:</span>
-                    <span className="font-semibold text-slate-800">{req.city}, {req.state}</span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{req.city}, {req.state}</span>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                   {req.description}
                 </p>
 

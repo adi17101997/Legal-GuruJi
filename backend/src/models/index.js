@@ -168,6 +168,9 @@ Case.belongsTo(LegalCategory, { foreignKey: 'legal_category_id', as: 'category' 
 // Case <-> CaseDocument
 Case.hasMany(CaseDocument, { foreignKey: 'case_id', as: 'documents', onDelete: 'CASCADE' });
 CaseDocument.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+LegalRequest.hasMany(CaseDocument, { foreignKey: 'legal_request_id', as: 'documents', onDelete: 'CASCADE' });
+CaseDocument.belongsTo(LegalRequest, { foreignKey: 'legal_request_id', as: 'legalRequest' });
+CaseDocument.belongsTo(User, { foreignKey: 'uploaded_by_user_id', as: 'uploader' });
 
 // Case <-> CaseNote
 Case.hasMany(CaseNote, { foreignKey: 'case_id', as: 'notes', onDelete: 'CASCADE' });
@@ -181,6 +184,12 @@ Appointment.belongsTo(Client, { foreignKey: 'client_id', as: 'client' });
 // Advocate <-> Appointments
 Advocate.hasMany(Appointment, { foreignKey: 'advocate_id', as: 'appointments' });
 Appointment.belongsTo(Advocate, { foreignKey: 'advocate_id', as: 'advocate' });
+
+// Case / LegalRequest <-> Appointments
+Case.hasMany(Appointment, { foreignKey: 'case_id', as: 'appointments' });
+Appointment.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+LegalRequest.hasMany(Appointment, { foreignKey: 'legal_request_id', as: 'appointments' });
+Appointment.belongsTo(LegalRequest, { foreignKey: 'legal_request_id', as: 'legalRequest' });
 
 // User <-> Documents Vault
 User.hasMany(Document, { foreignKey: 'user_id', as: 'documents', onDelete: 'CASCADE' });

@@ -160,8 +160,10 @@ const Navbar = ({ onToggleSidebar = () => { }, sidebarOpen = false }) => {
         {/* Left: Sidebar Toggle + Brand Logo */}
         <div className="flex items-center space-x-3.5 shrink-0">
           <button
+            type="button"
             onClick={onToggleSidebar}
-            className="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-900 border border-slate-800 transition-all focus:outline-none"
+            aria-expanded={sidebarOpen}
+            className="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-900 border border-slate-800 transition-all focus:outline-none cursor-pointer"
             title="Toggle Law Curriculum & Acts Sidebar"
           >
             <Menu className="w-5 h-5" />

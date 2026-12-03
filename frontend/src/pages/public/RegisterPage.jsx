@@ -16,7 +16,8 @@ import {
   Phone,
   Lock,
   MapPin,
-  Building
+  Building,
+  RefreshCw
 } from 'lucide-react';
 import { registerRequest, clearAuthMessages } from '../../store/slices/authSlice';
 import { useToast } from '../../context/ToastContext';
@@ -93,15 +94,29 @@ const RegisterPage = () => {
   const { user, isAuthenticated, loading, error } = useSelector((state) => state.auth);
   const { showToast } = useToast();
   const [statesList, setStatesList] = useState(FALLBACK_INDIAN_STATES_UTS);
+  const [captcha, setCaptcha] = useState({ captcha_id: '', svg: '' });
+
+  const loadCaptcha = async () => {
+    try {
+      const res = await axiosInstance.get('/auth/captcha');
+      if (res?.data?.captcha_id) {
+        setCaptcha(res.data);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     if (error) {
       showToast(error, 'error');
+      loadCaptcha();
     }
   }, [error, showToast]);
 
   useEffect(() => {
     dispatch(clearAuthMessages());
+    loadCaptcha();
     axiosInstance
       .get('/pan-india/states')
       .then((stRes) => {
@@ -146,6 +161,7 @@ const RegisterPage = () => {
       bio: '',
       consultation_fee: 500,
       bci_rule_36_accepted: false,
+      captcha_text: '',
     },
     validationSchema: Yup.object({
       full_name: Yup.string()
@@ -178,6 +194,10 @@ const RegisterPage = () => {
       confirm_password: Yup.string()
         .oneOf([Yup.ref('password'), null], 'Passwords must match')
         .required('Confirm password is required'),
+      captcha_text: Yup.string()
+        .trim()
+        .min(4, 'Enter the CAPTCHA code shown above')
+        .required('CAPTCHA verification is mandatory'),
       ...(selectedRole === 'LAWYER' && {
         bar_council_enrollment_number: Yup.string()
           .trim()
@@ -210,6 +230,8 @@ const RegisterPage = () => {
         role: apiRole,
         city: values.city,
         state: values.state,
+        captcha_id: captcha.captcha_id,
+        captcha_text: values.captcha_text.trim(),
         ...(apiRole === 'ADVOCATE' && {
           bar_council_enrollment_no: values.bar_council_enrollment_number,
           bar_council_enrollment_number: values.bar_council_enrollment_number,
@@ -656,6 +678,51 @@ const RegisterPage = () => {
                 placeholder="••••••••"
                 required
               />
+            </div>
+          </div>
+
+          {/* Mandatory Security CAPTCHA */}
+          <div className="space-y-3 pt-4 border-t border-slate-800">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-2">
+              {selectedRole === 'LAWYER' ? '4. Security Verification (CAPTCHA)' : '3. Security Verification (CAPTCHA)'}
+            </h3>
+
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-300">
+                  CAPTCHA Challenge <span className="text-amber-400">*</span>
+                </label>
+                <div className="flex items-center gap-2">
+                  <div
+                    className="rounded-xl border border-slate-700 bg-slate-950 overflow-hidden h-[46px] w-[180px] flex items-center justify-center"
+                    dangerouslySetInnerHTML={{ __html: captcha.svg }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      formik.setFieldValue('captcha_text', '');
+                      loadCaptcha();
+                    }}
+                    title="Refresh CAPTCHA"
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1">
+                <FormField
+                  label="Enter CAPTCHA Code"
+                  name="captcha_text"
+                  value={formik.values.captcha_text}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.captcha_text && formik.errors.captcha_text}
+                  placeholder="Enter characters shown"
+                  required
+                />
+              </div>
             </div>
           </div>
 

@@ -33,14 +33,14 @@ const ClientLegalRequests = () => {
                 placeholder="Search by Request ID or title..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900"
               />
             </div>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900 cursor-pointer"
             >
               <option value="">All Statuses</option>
               <option value="NEW">New</option>
@@ -76,7 +76,7 @@ const ClientLegalRequests = () => {
               <Card key={req.id} className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-gold-600 bg-gold-50 px-2 py-0.5 rounded border border-gold-200">
+                    <span className="font-mono text-xs font-bold text-gold-600 dark:text-amber-300 bg-gold-50 dark:bg-amber-500/15 px-2 py-0.5 rounded border border-gold-200 dark:border-amber-500/30">
                       {req.request_number}
                     </span>
                     <Badge
@@ -95,22 +95,24 @@ const ClientLegalRequests = () => {
                     </Badge>
                   </div>
 
-                  <h3 className="text-sm font-bold text-navy-900">{req.title}</h3>
+                  <h3 className="text-sm font-bold text-navy-900 dark:text-white">{req.title}</h3>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                    <span>Category: <strong className="text-slate-700">{req.category?.name}</strong></span>
-                    <span>Location: <strong className="text-slate-700">{req.city}, {req.state}</strong></span>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                    <span>Category: <strong className="text-slate-700 dark:text-slate-200">{req.category?.name}</strong></span>
+                    <span>Location: <strong className="text-slate-700 dark:text-slate-200">{req.city}, {req.state}</strong></span>
                     {req.assignedLawyer && (
-                      <span className="text-emerald-700 font-semibold flex items-center gap-1">
+                      <span className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5" /> Assigned: {req.assignedLawyer?.user?.full_name}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 text-xs border-t md:border-t-0 pt-3 md:pt-0">
-                  <span className="text-slate-400">
-                    {new Date(req.created_at).toLocaleDateString('en-IN')}
+                <div className="flex items-center gap-4 text-xs border-t border-slate-100 dark:border-slate-800 md:border-t-0 pt-3 md:pt-0">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    {(req.created_at || req.createdAt)
+                      ? new Date(req.created_at || req.createdAt).toLocaleDateString('en-IN')
+                      : '-'}
                   </span>
                   <Link to={`/app/legal-requests/${req.id}`}>
                     <Button variant="primary" size="sm" className="text-xs">

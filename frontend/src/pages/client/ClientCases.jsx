@@ -33,14 +33,14 @@ const ClientCases = () => {
                 placeholder="Search by Case Number or Title..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900"
               />
             </div>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900 cursor-pointer"
             >
               <option value="">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -68,7 +68,7 @@ const ClientCases = () => {
               <Card key={c.id} className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded border border-slate-200">
+                    <span className="font-mono text-xs font-bold text-navy-900 dark:text-amber-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
                       {c.case_number}
                     </span>
                     <Badge variant={c.status === 'ACTIVE' ? 'success' : 'default'} size="xs">
@@ -79,15 +79,15 @@ const ClientCases = () => {
                     </Badge>
                   </div>
 
-                  <h3 className="text-base font-bold text-navy-900">{c.title}</h3>
+                  <h3 className="text-base font-bold text-navy-900 dark:text-white">{c.title}</h3>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                    <span>Category: <strong className="text-slate-700">{c.category?.name}</strong></span>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                    <span>Category: <strong className="text-slate-700 dark:text-slate-200">{c.category?.name}</strong></span>
                     {c.court_name && (
-                      <span>Court: <strong className="text-slate-700">{c.court_name}</strong></span>
+                      <span>Court: <strong className="text-slate-700 dark:text-slate-200">{c.court_name}</strong></span>
                     )}
                     {c.lawyer && (
-                      <span>Counsel: <strong className="text-slate-700">{c.lawyer?.user?.full_name}</strong></span>
+                      <span>Counsel: <strong className="text-slate-700 dark:text-slate-200">{c.lawyer?.user?.full_name}</strong></span>
                     )}
                     {c.next_hearing_date && (
                       <span className="text-amber-800 font-semibold flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded">

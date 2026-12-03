@@ -48,16 +48,16 @@ const ClientProfile = () => {
         )}
 
         <Card className="p-6 sm:p-10 space-y-6">
-          <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
+          <div className="flex items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
             <img
               src={user?.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200'}
               alt={user?.full_name}
               className="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow-sm"
             />
             <div>
-              <h2 className="text-lg font-bold text-navy-900">{user?.full_name}</h2>
-              <p className="text-xs text-slate-500">{user?.email}</p>
-              <span className="inline-block mt-1 px-2.5 py-0.5 text-[10px] font-bold bg-navy-100 text-navy-900 rounded-md">
+              <h2 className="text-lg font-bold text-navy-900 dark:text-white">{user?.full_name}</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
+              <span className="inline-block mt-1 px-2.5 py-0.5 text-[10px] font-bold bg-navy-100 dark:bg-amber-500/15 text-navy-900 dark:text-amber-300 border border-transparent dark:border-amber-500/30 rounded-md">
                 Role: {user?.role}
               </span>
             </div>

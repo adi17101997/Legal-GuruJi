@@ -164,7 +164,7 @@ class CaseService {
         },
         {
           model: Lawyer,
-          as: 'lawyer',
+          as: 'advocate',
           include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email'] }]
         }
       ],

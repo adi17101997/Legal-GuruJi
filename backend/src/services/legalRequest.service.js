@@ -1,5 +1,6 @@
 const { LegalRequest, LegalCategory, Client, User, Lawyer, CaseDocument, Notification } = require('../models');
 const { generateLegalRequestId } = require('../utils/idGenerator.util');
+const { sendEmail } = require('../utils/email.util');
 const { Op } = require('sequelize');
 
 class LegalRequestService {
@@ -33,14 +34,43 @@ class LegalRequestService {
     });
 
     // Create confirmation notification for client
-    const client = await Client.findByPk(clientId);
+    const client = await Client.findByPk(clientId, {
+      include: [{ model: User, as: 'user', attributes: ['id', 'full_name', 'email'] }],
+    });
     if (client) {
       await Notification.create({
         user_id: client.user_id,
         title: 'Legal Request Submitted',
-        message: `Your request (${requestNumber}) has been received and is under review by our legal team.`,
+        message: `Your request (${requestNumber}) has been received and sent to our admin team.`,
         type: 'REQUEST',
         link: `/app/legal-requests/${legalRequest.id}`
+      });
+    }
+
+    // Notify all Admin / Owner accounts so the issue appears in Admin workspace immediately
+    const admins = await User.findAll({
+      where: { role: { [Op.in]: ['ADMIN', 'OWNER'] }, status: 'ACTIVE' },
+      attributes: ['id'],
+    });
+    for (const admin of admins) {
+      await Notification.create({
+        user_id: admin.id,
+        title: `New Legal Assistance Request (${requestNumber})`,
+        message: `${data.contact_name || client?.user?.full_name || 'A citizen'} submitted "${data.title}" (${data.city}, ${data.state}).`,
+        type: 'REQUEST',
+        link: '/admin/legal-requests',
+      });
+    }
+
+    // Send confirmation email to the user's email address
+    const recipientEmail = data.contact_email || client?.user?.email;
+    const recipientName = data.contact_name || client?.user?.full_name || 'User';
+    if (recipientEmail) {
+      await sendEmail({
+        to: recipientEmail,
+        subject: `LegalGuruji — Your Issue Has Been Saved & Sent to Admin (${requestNumber})`,
+        text: `Dear ${recipientName},\n\nYour issue ("${data.title}") has been successfully saved and sent to our admin. Our team will contact you soon.\n\nTracking Reference: ${requestNumber}\nJurisdiction: ${data.city}, ${data.state}\n\nRegards,\nLegalGuruji Support Team`,
+        html: `<p>Dear <strong>${recipientName}</strong>,</p><p>Your issue (<strong>${data.title}</strong>) has been successfully saved and sent to our admin. Our team will contact you soon.</p><p><strong>Tracking Reference:</strong> ${requestNumber}<br/><strong>Jurisdiction:</strong> ${data.city}, ${data.state}</p><p>Regards,<br/>LegalGuruji Support Team</p>`,
       });
     }
 

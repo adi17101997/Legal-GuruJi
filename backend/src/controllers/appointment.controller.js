@@ -1,5 +1,5 @@
 const appointmentService = require('../services/appointment.service');
-const { Lawyer, Client } = require('../models');
+const { Appointment, Lawyer, Client, User } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response.util');
 const { logAudit } = require('../middleware/audit.middleware');
 
@@ -48,7 +48,7 @@ class AppointmentController {
       } else {
         const result = await Appointment.findAndCountAll({
           include: [
-            { model: Lawyer, as: 'lawyer', include: [{ model: User, as: 'user' }] },
+            { model: Lawyer, as: 'advocate', include: [{ model: User, as: 'user' }] },
             { model: Client, as: 'client', include: [{ model: User, as: 'user' }] }
           ],
           order: [['appointment_date', 'DESC']]

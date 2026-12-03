@@ -36,7 +36,7 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
 
   if (isCancelled) {
     return (
-      <div className={`p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-sm font-medium ${className}`}>
+      <div className={`p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-800 dark:text-rose-300 text-sm font-medium ${className}`}>
         This legal assistance request was cancelled or closed without resolution.
       </div>
     );
@@ -46,7 +46,7 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
     <div className={`w-full py-4 ${className}`}>
       <div className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0">
         {/* Connecting line on desktop */}
-        <div className="hidden md:block absolute top-1/2 left-6 right-6 -translate-y-1/2 h-1 bg-slate-200 -z-0" />
+        <div className="hidden md:block absolute top-1/2 left-6 right-6 -translate-y-1/2 h-1 bg-slate-200 dark:bg-slate-700 -z-0" />
         <div
           className="hidden md:block absolute top-1/2 left-6 -translate-y-1/2 h-1 bg-emerald-500 transition-all duration-500 -z-0"
           style={{ width: `${(Math.max(0, currentIndex) / (STATUS_STEPS.length - 1)) * 90}%` }}
@@ -65,7 +65,7 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
                     ? 'bg-emerald-500 text-white'
                     : isCurrent
                     ? 'bg-navy-800 text-gold-400 ring-4 ring-gold-400/30'
-                    : 'bg-white text-slate-400 border border-slate-300'
+                    : 'bg-white dark:bg-slate-800 text-slate-400 border border-slate-300 dark:border-slate-700'
                 }`}
               >
                 {isCompleted ? <Check className="w-5 h-5" /> : <StepIcon className="w-4 h-4" />}
@@ -73,7 +73,7 @@ const StatusTimeline = ({ currentStatus = 'NEW', className = '' }) => {
               <div className="text-left md:text-center">
                 <p
                   className={`text-xs font-semibold ${
-                    isCompleted || isCurrent ? 'text-navy-900' : 'text-slate-400'
+                    isCompleted || isCurrent ? 'text-navy-900 dark:text-white' : 'text-slate-400'
                   }`}
                 >
                   {step.label}

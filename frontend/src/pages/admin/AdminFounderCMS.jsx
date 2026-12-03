@@ -91,7 +91,7 @@ const AdminFounderCMS = () => {
     <DashboardLayout title="Leadership & Patronage CMS">
       <div className="max-w-4xl space-y-6">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900  font-serif">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-serif">
             Leadership & Patronage Governance
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -174,7 +174,7 @@ const AdminFounderCMS = () => {
                 rows={4}
                 value={formik.values.owner_bio}
                 onChange={formik.handleChange}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-750 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-750 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans leading-relaxed"
               />
             </div>
           </div>
@@ -183,7 +183,7 @@ const AdminFounderCMS = () => {
           <div className="space-y-6">
             <div className="flex items-center gap-2">
               <Badge variant="default">Founder & Software Architect</Badge>
-              <span className="text-sm font-bold text-slate-900 font-serif">Aditya Akash Kashyap</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-white font-serif">Aditya Akash Kashyap</span>
             </div>
 
             {/* Photo Avatar Preview */}

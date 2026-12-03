@@ -58,6 +58,30 @@
   html.light .text-white {
     color: #0f172a !important;
   }
+  /* Preserve white text on dark/colored banners, gradients, and solid buttons in light mode */
+  html.light .bg-navy-900,
+  html.light .bg-navy-900 .text-white,
+  html.light .bg-navy-800,
+  html.light .bg-navy-800 .text-white,
+  html.light [class*="from-navy-900"] .text-white,
+  html.light [class*="from-navy-800"] .text-white,
+  html.light .bg-emerald-500 .text-white,
+  html.light .bg-emerald-600 .text-white,
+  html.light .bg-rose-500 .text-white,
+  html.light .bg-rose-600 .text-white,
+  html.light .bg-indigo-600 .text-white,
+  html.light .bg-amber-600 .text-white,
+  html.light .bg-sky-600 .text-white,
+  html.light .text-white.bg-navy-900,
+  html.light .text-white.bg-navy-800,
+  html.light .text-white.bg-emerald-600,
+  html.light .text-white.bg-rose-600 {
+    color: #ffffff !important;
+  }
+  html.light .bg-navy-900 .text-slate-300,
+  html.light [class*="from-navy-900"] .text-slate-300 {
+    color: #cbd5e1 !important;
+  }
   html.light .text-slate-100 {
     color: #0f172a !important;
   }
@@ -94,10 +118,12 @@
     caret-color: #fbbf24; /* Amber-400 cursor */
   }
 
-  .dark input,
+  .dark input:not([type='checkbox']):not([type='radio']):not([type='file']),
   .dark textarea,
   .dark select {
     color: #ffffff;
+    background-color: #0f172a;
+    border-color: #334155;
   }
 
   input::placeholder,

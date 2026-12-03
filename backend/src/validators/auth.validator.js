@@ -1,4 +1,5 @@
 const { body } = require('express-validator');
+const { verifyCaptcha } = require('../utils/captcha.util');
 
 const registerValidator = [
   body('full_name')
@@ -67,6 +68,20 @@ const registerValidator = [
     .optional()
     .isBoolean()
     .withMessage('BCI Rule 36 acceptance must be a boolean.'),
+  body('captcha_id')
+    .trim()
+    .notEmpty()
+    .withMessage('CAPTCHA challenge is required. Please refresh CAPTCHA.'),
+  body('captcha_text')
+    .trim()
+    .notEmpty()
+    .withMessage('Please enter the CAPTCHA code.')
+    .custom((value, { req }) => {
+      if (!verifyCaptcha(req.body.captcha_id, value)) {
+        throw new Error('Invalid or expired CAPTCHA code. Please try again.');
+      }
+      return true;
+    }),
 ];
 
 const loginValidator = [

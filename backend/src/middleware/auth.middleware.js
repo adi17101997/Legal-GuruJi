@@ -42,8 +42,31 @@ const authenticate = async (req, res, next) => {
   }
 };
 
+const optionalAuthenticate = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.split(' ')[1];
+      const decoded = jwt.verify(token, env.JWT_SECRET);
+      const user = await User.findByPk(decoded.id, {
+        include: [
+          { model: Advocate, as: 'advocateProfile' },
+          { model: Client, as: 'clientProfile' },
+        ],
+      });
+      if (user && user.status === 'ACTIVE') {
+        req.user = user;
+      }
+    }
+  } catch {
+    // ignore invalid/expired token for optional auth routes
+  }
+  next();
+};
+
 module.exports = {
   authenticate,
   authenticateJWT: authenticate,
   authMiddleware: authenticate,
+  optionalAuthenticate,
 };

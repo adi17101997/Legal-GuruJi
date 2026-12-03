@@ -64,19 +64,19 @@ const ClientLegalRequestDetail = () => {
         {/* Top Back Nav */}
         <Link
           to="/app/legal-requests"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-gold-600"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 dark:text-amber-400 hover:text-gold-600"
         >
           <ChevronLeft className="w-4 h-4" /> Back to My Requests
         </Link>
 
         {/* Visual Timeline Card */}
         <Card className="p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3 mb-2">
             <div>
               <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                 Lifecycle Progression
               </span>
-              <h3 className="text-base font-bold text-navy-900">
+              <h3 className="text-base font-bold text-navy-900 dark:text-white">
                 Tracking Ref: {currentRequest.request_number}
               </h3>
             </div>
@@ -93,16 +93,16 @@ const ClientLegalRequestDetail = () => {
           {/* Left Details (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
             <Card className="p-6 sm:p-8 space-y-4">
-              <h2 className="text-lg font-bold text-navy-900 border-b border-slate-100 pb-2">
+              <h2 className="text-lg font-bold text-navy-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2">
                 {currentRequest.title}
               </h2>
 
-              <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              <div className="prose prose-slate dark:prose-invert max-w-none text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                 {currentRequest.description}
               </div>
 
               {/* Checklist Badges */}
-              <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
                 {currentRequest.has_fir && <Badge variant="warning">FIR / GD Registered</Badge>}
                 {currentRequest.has_court_case && <Badge variant="info">Ongoing Litigation</Badge>}
                 {currentRequest.has_legal_notice && <Badge variant="navy">Legal Notice Involved</Badge>}
@@ -110,25 +110,25 @@ const ClientLegalRequestDetail = () => {
               </div>
 
               {currentRequest.review_notes && (
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1 mt-4">
-                  <span className="font-bold text-navy-900 block">Legal Desk Notes:</span>
-                  <p className="text-slate-600">{currentRequest.review_notes}</p>
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-1 mt-4">
+                  <span className="font-bold text-navy-900 dark:text-white block">Legal Desk Notes:</span>
+                  <p className="text-slate-600 dark:text-slate-300">{currentRequest.review_notes}</p>
                 </div>
               )}
             </Card>
 
             {/* Document Vault */}
             <Card className="p-6 sm:p-8 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 className="text-base font-bold text-navy-900">Matter Documents & Exhibits</h3>
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+                <h3 className="text-base font-bold text-navy-900 dark:text-white">Matter Documents & Exhibits</h3>
                 <span className="text-xs text-slate-400">
                   {currentRequest.documents?.length || 0} Files Attached
                 </span>
               </div>
 
               {/* Upload Form */}
-              <form onSubmit={handleFileUpload} className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-                <label className="block text-xs font-semibold text-slate-700">
+              <form onSubmit={handleFileUpload} className="p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Upload Additional Document / Notice / FIR:
                 </label>
                 <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -200,7 +200,7 @@ const ClientLegalRequestDetail = () => {
                       className="w-12 h-12 rounded-xl object-cover border border-slate-200"
                     />
                     <div>
-                      <h4 className="text-sm font-bold text-navy-900">
+                      <h4 className="text-sm font-bold text-navy-900 dark:text-white">
                         {currentRequest.assignedLawyer.user?.full_name}
                       </h4>
                       <Badge variant="success" size="xs">
@@ -209,16 +209,16 @@ const ClientLegalRequestDetail = () => {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 text-xs space-y-1.5">
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1.5">
                     <div className="flex justify-between">
                       <span className="text-slate-400">Enrollment:</span>
-                      <span className="font-mono text-slate-800 font-semibold">
+                      <span className="font-mono text-slate-800 dark:text-slate-200 font-semibold">
                         {currentRequest.assignedLawyer.bar_council_enrollment_number}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Council:</span>
-                      <span className="text-slate-800">{currentRequest.assignedLawyer.state_bar_council}</span>
+                      <span className="text-slate-800 dark:text-slate-200">{currentRequest.assignedLawyer.state_bar_council}</span>
                     </div>
                   </div>
 
@@ -229,9 +229,9 @@ const ClientLegalRequestDetail = () => {
                   </Link>
                 </div>
               ) : (
-                <div className="p-4 bg-slate-50 rounded-xl text-center space-y-2">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/70 rounded-xl text-center space-y-2 border border-slate-200 dark:border-slate-700">
                   <Clock className="w-6 h-6 text-gold-500 mx-auto" />
-                  <p className="text-xs text-slate-600 font-medium">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                     Our legal intake desk is reviewing your matter and assigning a specialized advocate.
                   </p>
                 </div>
@@ -240,25 +240,27 @@ const ClientLegalRequestDetail = () => {
 
             {/* Jurisdiction Details */}
             <Card className="p-6 space-y-3 text-xs">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2">
                 Jurisdiction & Subject
               </h3>
               <div className="flex justify-between">
                 <span className="text-slate-400">Category:</span>
-                <span className="font-bold text-navy-900">{currentRequest.category?.name}</span>
+                <span className="font-bold text-navy-900 dark:text-white">{currentRequest.category?.name}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">State:</span>
-                <span className="font-semibold text-slate-800">{currentRequest.state}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">{currentRequest.state}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">City / District:</span>
-                <span className="font-semibold text-slate-800">{currentRequest.city}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">{currentRequest.city}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Submitted On:</span>
-                <span className="text-slate-700">
-                  {new Date(currentRequest.created_at).toLocaleDateString('en-IN', { dateStyle: 'medium' })}
+                <span className="text-slate-700 dark:text-slate-300">
+                  {(currentRequest.created_at || currentRequest.createdAt)
+                    ? new Date(currentRequest.created_at || currentRequest.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })
+                    : '-'}
                 </span>
               </div>
             </Card>

@@ -19,7 +19,7 @@ import {
 function* handleFetchLawyers(action) {
   try {
     const params = action.payload || {};
-    const response = yield call(axiosInstance.get, '/lawyers', { params });
+    const response = yield call(axiosInstance.get, '/advocates', { params });
     yield put(fetchLawyersSuccess({ lawyers: response.data, total: response.meta?.total || response.data.length }));
   } catch (error) {
     yield put(lawyerFailure(error.message));
@@ -28,7 +28,7 @@ function* handleFetchLawyers(action) {
 
 function* handleFetchLawyerDetail(action) {
   try {
-    const response = yield call(axiosInstance.get, `/lawyers/${action.payload}`);
+    const response = yield call(axiosInstance.get, `/advocates/${action.payload}`);
     yield put(fetchLawyerDetailSuccess(response.data));
   } catch (error) {
     yield put(lawyerFailure(error.message));
@@ -37,7 +37,7 @@ function* handleFetchLawyerDetail(action) {
 
 function* handleFetchMyLawyerProfile() {
   try {
-    const response = yield call(axiosInstance.get, '/lawyers/profile/me');
+    const response = yield call(axiosInstance.get, '/advocates/profile/me');
     yield put(fetchMyLawyerProfileSuccess(response.data));
   } catch (error) {
     yield put(lawyerFailure(error.message));
@@ -46,7 +46,7 @@ function* handleFetchMyLawyerProfile() {
 
 function* handleUpdateLawyerProfile(action) {
   try {
-    const response = yield call(axiosInstance.put, '/lawyers/profile/me', action.payload);
+    const response = yield call(axiosInstance.put, '/advocates/profile/me', action.payload);
     yield put(updateLawyerProfileSuccess(response.data));
     yield put(fetchMyLawyerProfileRequest());
   } catch (error) {
@@ -56,7 +56,7 @@ function* handleUpdateLawyerProfile(action) {
 
 function* handleUpdateAvailability(action) {
   try {
-    yield call(axiosInstance.post, '/lawyers/availability', action.payload);
+    yield call(axiosInstance.post, '/advocates/availability', action.payload);
     yield put(updateAvailabilitySuccess());
     yield put(fetchMyLawyerProfileRequest());
   } catch (error) {
@@ -66,7 +66,7 @@ function* handleUpdateAvailability(action) {
 
 function* handleSubmitVerification(action) {
   try {
-    yield call(axiosInstance.post, '/lawyers/verification', action.payload);
+    yield call(axiosInstance.post, '/advocates/verification', action.payload);
     yield put(submitVerificationSuccess());
     yield put(fetchMyLawyerProfileRequest());
   } catch (error) {

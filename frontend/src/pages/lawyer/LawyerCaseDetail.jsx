@@ -102,18 +102,18 @@ const LawyerCaseDetail = () => {
     <DashboardLayout title={`Case Docket: ${currentCase.case_number}`}>
       <div className="space-y-6">
         <Link
-          to="/lawyer/cases"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-gold-600"
+          to="/advocate/cases"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 dark:text-amber-400 hover:text-gold-600"
         >
           <ChevronLeft className="w-4 h-4" /> Back to Active Cases
         </Link>
 
         {/* Header Summary */}
         <Card className="p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-mono text-xs font-bold text-navy-900 bg-slate-100 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-navy-900 dark:text-amber-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                   {currentCase.case_number}
                 </span>
                 <Badge variant={currentCase.status === 'ACTIVE' ? 'success' : 'default'} size="xs">
@@ -123,17 +123,17 @@ const LawyerCaseDetail = () => {
                   {currentCase.priority} Priority
                 </Badge>
               </div>
-              <h1 className="text-xl font-bold text-navy-900">{currentCase.title}</h1>
+              <h1 className="text-xl font-bold text-navy-900 dark:text-white">{currentCase.title}</h1>
             </div>
 
             <div className="text-right sm:text-left text-xs">
               <span className="text-slate-400 block">Client Name</span>
-              <p className="font-bold text-navy-900">{currentCase.client?.user?.full_name}</p>
-              <p className="text-slate-500">{currentCase.client?.user?.phone}</p>
+              <p className="font-bold text-navy-900 dark:text-white">{currentCase.client?.user?.full_name}</p>
+              <p className="text-slate-500 dark:text-slate-400">{currentCase.client?.user?.phone}</p>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {currentCase.description}
           </p>
         </Card>
@@ -144,7 +144,7 @@ const LawyerCaseDetail = () => {
           <div className="lg:col-span-7 space-y-6">
             {/* Add Note Card */}
             <Card className="p-6 space-y-4">
-              <h3 className="text-base font-bold text-navy-900 border-b border-slate-100 pb-2">
+              <h3 className="text-base font-bold text-navy-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2">
                 Record Proceeding Note / Entry
               </h3>
 
@@ -154,19 +154,19 @@ const LawyerCaseDetail = () => {
                   placeholder="Record order summary, evidence tendered, or strategy note..."
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-950"
                   required
                 />
 
                 <div className="flex items-center justify-between">
-                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isInternalNote}
                       onChange={(e) => setIsInternalNote(e.target.checked)}
-                      className="rounded text-navy-900 focus:ring-navy-600"
+                      className="rounded text-amber-500 focus:ring-amber-500"
                     />
-                    <span className="flex items-center gap-1 text-slate-600">
+                    <span className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
                       <Lock className="w-3.5 h-3.5 text-amber-600" /> Internal Chamber Note (Hidden from Client)
                     </span>
                   </label>

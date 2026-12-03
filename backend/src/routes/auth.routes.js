@@ -5,6 +5,8 @@ const authController = require('../controllers/auth.controller');
 const { registerValidator, loginValidator, updateProfileValidator } = require('../validators/auth.validator');
 const { validate } = require('../middleware/validate.middleware');
 const { authenticate } = require('../middleware/auth.middleware');
+const { generateCaptcha } = require('../utils/captcha.util');
+const { successResponse } = require('../utils/response.util');
 
 const authRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -15,6 +17,11 @@ const authRateLimiter = rateLimit({
     success: false,
     message: 'Too many authentication attempts. Please try again after 15 minutes.',
   },
+});
+
+router.get('/captcha', (req, res) => {
+  const challenge = generateCaptcha();
+  return successResponse(res, 'CAPTCHA generated', challenge);
 });
 
 /**

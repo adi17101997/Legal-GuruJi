@@ -1,16 +1,36 @@
 const legalRequestService = require('../services/legalRequest.service');
-const { Lawyer, Client } = require('../models');
+const { Lawyer, Client, User } = require('../models');
 const { successResponse, errorResponse } = require('../utils/response.util');
 const { logAudit } = require('../middleware/audit.middleware');
 
 class LegalRequestController {
   async create(req, res, next) {
     try {
+      let activeUser = req.user || null;
+
+      if (!activeUser) {
+        const email = String(req.body.contact_email || '').trim().toLowerCase();
+        if (!email) {
+          return errorResponse(res, 'Email address is required to submit a legal request.', 400);
+        }
+        activeUser = await User.findOne({ where: { email } });
+        if (!activeUser) {
+          activeUser = await User.create({
+            full_name: req.body.contact_name || 'Citizen Visitor',
+            email,
+            phone: req.body.contact_phone || null,
+            password_hash: `Guest#${Date.now()}Aa1`,
+            role: 'CLIENT',
+            status: 'ACTIVE',
+          });
+        }
+      }
+
       // Find or create Client profile
-      let client = await Client.findOne({ where: { user_id: req.user.id } });
+      let client = await Client.findOne({ where: { user_id: activeUser.id } });
       if (!client) {
         client = await Client.create({
-          user_id: req.user.id,
+          user_id: activeUser.id,
           city: req.body.city || '',
           state: req.body.state || ''
         });
@@ -18,11 +38,12 @@ class LegalRequestController {
 
       const request = await legalRequestService.createRequest(client.id, {
         ...req.body,
-        contact_name: req.body.contact_name || req.user.full_name,
-        contact_email: req.body.contact_email || req.user.email,
-        contact_phone: req.body.contact_phone || req.user.phone
+        contact_name: req.body.contact_name || activeUser.full_name,
+        contact_email: req.body.contact_email || activeUser.email,
+        contact_phone: req.body.contact_phone || activeUser.phone
       });
 
+      req.user = activeUser;
       await logAudit(req, 'CREATE_LEGAL_REQUEST', 'LegalRequest', request.id, `Created request ${request.request_number}`);
 
       return successResponse(res, 'Your legal assistance request has been submitted.', request, 201);

@@ -85,10 +85,14 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
     <aside
       className={`
         fixed lg:sticky top-20 left-0 z-40 lg:z-30
-        w-72 shrink-0 h-[calc(100vh-5rem)]
-        bg-slate-950 border-r border-slate-850 flex flex-col font-poppins selection:bg-amber-500 selection:text-slate-950
-        transition-transform duration-300 ease-in-out
-        ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        h-[calc(100vh-5rem)]
+        bg-slate-950 flex flex-col font-poppins selection:bg-amber-500 selection:text-slate-950
+        transition-all duration-300 ease-in-out
+        ${
+          isOpen
+            ? 'w-72 shrink-0 border-r border-slate-850 translate-x-0 opacity-100'
+            : 'w-72 lg:w-0 shrink-0 border-r-0 -translate-x-full lg:translate-x-0 lg:overflow-hidden lg:opacity-0 lg:pointer-events-none'
+        }
       `}
     >
 

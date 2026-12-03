@@ -20,6 +20,7 @@ import {
 import { createLegalRequest, clearRequestStatus } from '../../store/slices/legalRequestSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
 import { fetchFeePolicyRequest } from '../../store/slices/settingsSlice';
+import { useToast } from '../../context/ToastContext';
 import Button from '../../components/common/Button';
 import FormField from '../../components/common/FormField';
 import Badge from '../../components/common/Badge';
@@ -33,6 +34,7 @@ const LegalHelpPage = () => {
   const { currentRequest, loading, error, successMessage } = useSelector((state) => state.legalRequests);
   const { feePolicy } = useSelector((state) => state.settings);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
+  const { showToast } = useToast();
 
   useEffect(() => {
     dispatch(fetchCategoriesRequest());
@@ -42,17 +44,43 @@ const LegalHelpPage = () => {
     };
   }, [dispatch]);
 
+  useEffect(() => {
+    if (error) {
+      showToast(error, 'error');
+    }
+  }, [error, showToast]);
+
+  useEffect(() => {
+    if (currentRequest) {
+      showToast('Your issue has been successfully saved and sent to our admin. The team will contact you soon.', 'success');
+    }
+  }, [currentRequest, showToast]);
+
   const validationSchema = Yup.object({
     legal_category_id: Yup.number().required('Please select a legal problem category'),
-    title: Yup.string().required('Brief title / summary of the legal issue is required'),
-    description: Yup.string().min(20, 'Please describe your situation in at least 20 characters').required('Detailed description is required'),
-    state: Yup.string().required('State is required for jurisdiction'),
-    city: Yup.string().required('City / District is required'),
-    contact_name: Yup.string().required('Contact name is required'),
-    contact_phone: Yup.string().required('Contact phone number is required'),
+    title: Yup.string()
+      .trim()
+      .min(5, 'Matter title must be at least 5 characters')
+      .required('Brief title / summary of the legal issue is required'),
+    description: Yup.string()
+      .trim()
+      .min(20, 'Please describe your situation in at least 20 characters')
+      .required('Detailed description is required'),
+    state: Yup.string().trim().required('State is required for jurisdiction'),
+    city: Yup.string().trim().required('City / District is required'),
+    contact_name: Yup.string().trim().required('Contact name is required'),
+    contact_phone: Yup.string()
+      .trim()
+      .matches(/^\d{10}$/, 'Mobile number must be exactly 10 digits')
+      .required('Contact phone number is required'),
+    contact_email: Yup.string()
+      .trim()
+      .email('Please enter a valid email address')
+      .required('Email address is required for confirmation'),
   });
 
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: {
       legal_category_id: 1,
       title: '',
@@ -74,6 +102,42 @@ const LegalHelpPage = () => {
     },
   });
 
+  const handleStep2Continue = async () => {
+    await formik.setTouched({
+      ...formik.touched,
+      title: true,
+      description: true,
+      city: true,
+      state: true,
+    });
+    const errors = await formik.validateForm();
+    const step2Err = errors.title || errors.description || errors.city || errors.state;
+    if (step2Err) {
+      showToast(step2Err, 'error');
+      return;
+    }
+    setStep(3);
+  };
+
+  const handleGuardedSubmit = async (e) => {
+    e.preventDefault();
+    const errors = await formik.validateForm();
+    const allFields = Object.keys(formik.values);
+    const touchedMap = allFields.reduce((acc, k) => ({ ...acc, [k]: true }), {});
+    await formik.setTouched(touchedMap);
+
+    if (Object.keys(errors).length > 0) {
+      const firstErr = Object.values(errors)[0];
+      showToast(firstErr, 'error');
+      if (errors.title || errors.description || errors.city || errors.state) {
+        setStep(2);
+      }
+      return;
+    }
+
+    dispatch(createLegalRequest(formik.values));
+  };
+
   if (currentRequest) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 py-20 flex items-center justify-center px-4">
@@ -84,10 +148,12 @@ const LegalHelpPage = () => {
 
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-serif">
-              Legal Assistance Request Initiated
+              Legal Assistance Request Sent to Admin
             </h2>
             <p className="text-sm text-slate-300">
-              Your intake coordinates have been safely recorded in the LegalGuruji vault.
+              Your issue has been successfully saved and sent to our admin. A confirmation mail has been sent to{' '}
+              <span className="text-amber-400 font-semibold">{currentRequest.contact_email || user?.email}</span>{' '}
+              and our team will contact you soon.
             </p>
           </div>
 
@@ -162,7 +228,7 @@ const LegalHelpPage = () => {
         </div>
 
         {/* Multi-step Form */}
-        <form onSubmit={formik.handleSubmit} className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
+        <form onSubmit={handleGuardedSubmit} className="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6">
           {/* STEP 1: Category Selection */}
           {step === 1 && (
             <div className="space-y-4">
@@ -255,7 +321,7 @@ const LegalHelpPage = () => {
                 <Button type="button" variant="secondary" onClick={() => setStep(1)}>
                   <ArrowLeft className="w-4 h-4 mr-1.5" /> Back
                 </Button>
-                <Button type="button" variant="primary" onClick={() => setStep(3)}>
+                <Button type="button" variant="primary" onClick={handleStep2Continue}>
                   Continue <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </div>
@@ -302,7 +368,7 @@ const LegalHelpPage = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <FormField
                   label="Contact Full Name"
                   name="contact_name"
@@ -317,6 +383,17 @@ const LegalHelpPage = () => {
                   value={formik.values.contact_phone}
                   onChange={formik.handleChange}
                   error={formik.touched.contact_phone && formik.errors.contact_phone}
+                  placeholder="10-digit mobile"
+                  required
+                />
+                <FormField
+                  label="Email Address"
+                  name="contact_email"
+                  type="email"
+                  value={formik.values.contact_email}
+                  onChange={formik.handleChange}
+                  error={formik.touched.contact_email && formik.errors.contact_email}
+                  placeholder="name@example.com"
                   required
                 />
               </div>

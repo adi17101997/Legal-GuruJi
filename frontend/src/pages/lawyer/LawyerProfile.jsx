@@ -162,7 +162,7 @@ const LawyerProfile = () => {
           >
             {({ errors, touched, getFieldProps }) => (
               <Form className="space-y-4">
-                <h3 className="text-base font-bold text-navy-900 border-b border-slate-100 pb-2">
+                <h3 className="text-base font-bold text-navy-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2">
                   Advocate Chamber Details
                 </h3>
 

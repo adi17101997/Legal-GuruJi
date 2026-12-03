@@ -30,7 +30,7 @@ const LawyerAppointments = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600 bg-white max-w-xs"
+            className="px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-900 max-w-xs cursor-pointer"
           >
             <option value="">All Appointments</option>
             <option value="REQUESTED">Requested</option>
@@ -55,7 +55,7 @@ const LawyerAppointments = () => {
               <Card key={appt.id} className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-navy-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                    <span className="font-mono text-xs font-bold text-navy-900 dark:text-amber-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                       {appt.appointment_number}
                     </span>
                     <Badge
@@ -74,12 +74,12 @@ const LawyerAppointments = () => {
                     </Badge>
                   </div>
 
-                  <h3 className="text-sm font-bold text-navy-900">
+                  <h3 className="text-sm font-bold text-navy-900 dark:text-white">
                     Client: {appt.client?.user?.full_name}
                   </h3>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-800 flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-slate-400" /> {appt.appointment_date} at {appt.start_time} - {appt.end_time}
                     </span>
                     <span>Contact: <strong>{appt.client?.user?.phone || appt.client?.user?.email}</strong></span>
