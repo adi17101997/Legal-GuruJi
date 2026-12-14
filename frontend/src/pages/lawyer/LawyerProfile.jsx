@@ -39,7 +39,7 @@ const LawyerProfile = () => {
 
   useEffect(() => {
     dispatch(fetchMyLawyerProfileRequest());
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
     return () => {
       dispatch(clearLawyerMessages());
     };

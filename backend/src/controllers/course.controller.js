@@ -7,7 +7,7 @@ class CourseController {
   async getCourses(req, res, next) {
     try {
       const result = await learningService.getCourses(req.query);
-      return successResponse(res, 'Courses retrieved', result.rows, 200, { total: result.count });
+      return successResponse(res, 'Courses retrieved', result.rows, 200, result.meta);
     } catch (error) {
       next(error);
     }

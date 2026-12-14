@@ -34,11 +34,7 @@ router.post('/register', upload.single('verification_document'), async (req, res
 router.get('/', async (req, res) => {
   try {
     const data = await advocateService.getPublicAdvocates(req.query);
-    return successResponse(res, data.advocates, 'Advocates retrieved successfully', 200, {
-      total: data.total,
-      page: data.page,
-      limit: data.limit,
-    });
+    return successResponse(res, data.advocates, 'Advocates retrieved successfully', 200, data.meta);
   } catch (error) {
     return errorResponse(res, error.message, 500);
   }

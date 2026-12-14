@@ -15,12 +15,15 @@ import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const AdminArticles = () => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
-  const { articles = [], loading } = useSelector((state) => state.articles || {});
+  const { articles = [], total = 0, meta, loading } = useSelector((state) => state.articles || {});
   const { categories = [] } = useSelector((state) => state.legalCategory || {});
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -32,8 +35,11 @@ const AdminArticles = () => {
   const [thumbnailUrl, setThumbnailUrl] = useState('');
 
   useEffect(() => {
-    dispatch(fetchArticlesRequest());
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchArticlesRequest({ page, size: SIZE }));
+  }, [dispatch, page]);
+
+  useEffect(() => {
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   const openCreateModal = () => {
@@ -168,6 +174,8 @@ const AdminArticles = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Modal */}
         <Modal

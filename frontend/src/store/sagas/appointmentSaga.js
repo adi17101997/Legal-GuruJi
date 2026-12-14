@@ -14,7 +14,7 @@ function* handleFetchAppointments(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/appointments', { params });
-    yield put(fetchAppointmentsSuccess({ appointments: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchAppointmentsSuccess({ appointments: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(appointmentFailure(error.message));
   }

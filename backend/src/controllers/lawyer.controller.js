@@ -6,7 +6,7 @@ class LawyerController {
   async getLawyers(req, res, next) {
     try {
       const result = await lawyerService.getLawyers(req.query);
-      return successResponse(res, 'Lawyers retrieved', result.lawyers, 200, { total: result.total });
+      return successResponse(res, 'Lawyers retrieved', result.lawyers, 200, result.meta);
     } catch (error) {
       next(error);
     }

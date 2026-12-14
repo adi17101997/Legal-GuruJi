@@ -24,12 +24,15 @@ import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
+import Pagination from '../../components/common/Pagination';
 
 const ArticlesPage = () => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCategoryId, setNewCategoryId] = useState('');
@@ -37,22 +40,24 @@ const ArticlesPage = () => {
   const [newContent, setNewContent] = useState('');
   const [newReadTime, setNewReadTime] = useState(7);
 
-  const { articles, total, loading } = useSelector((state) => state.articles);
+  const { articles, total, meta, loading } = useSelector((state) => state.articles);
   const { categories } = useSelector((state) => state.legalCategories);
   const { isAuthenticated, user } = useSelector((state) => state.auth || {});
   const canManageModules = isAuthenticated && ['ADMIN', 'OWNER', 'ADVOCATE'].includes(user?.role);
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   useEffect(() => {
     const params = {
       search: searchTerm,
       category_id: selectedCategory,
+      page,
+      size: SIZE,
     };
     dispatch(fetchArticlesRequest(params));
-  }, [dispatch, searchTerm, selectedCategory]);
+  }, [dispatch, searchTerm, selectedCategory, page]);
 
   const safeArticles = Array.isArray(articles) ? articles : [];
   const safeCategories = Array.isArray(categories) ? categories : [];
@@ -208,6 +213,8 @@ const ArticlesPage = () => {
               </Button>
             </div>
           )}
+
+          <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
         </div>
 
         {/* Add Syllabus Module Modal (Admin / Advocate) */}

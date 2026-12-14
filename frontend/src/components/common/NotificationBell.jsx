@@ -90,7 +90,7 @@ const NotificationBell = () => {
         type="button"
         onClick={handleToggle}
         title="Notifications"
-        className="relative p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 border border-slate-750 hover:border-amber-500/40 transition-all cursor-pointer focus:outline-none shadow-sm"
+        className="relative p-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-amber-600 dark:text-amber-400 border border-slate-200 dark:border-slate-750 hover:border-amber-500/40 transition-all cursor-pointer focus:outline-none shadow-sm"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
@@ -101,46 +101,46 @@ const NotificationBell = () => {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-slate-700 shadow-2xl overflow-hidden z-[75]">
-          <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-[75]">
+          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-mono">
               Notifications ({unreadCount} unread)
             </span>
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={handleMarkAllRead}
-                className="text-[11px] text-slate-300 hover:text-amber-400 inline-flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 inline-flex items-center gap-1 cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" /> Mark all read
               </button>
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70">
+          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70">
             {loading && notifications.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-400">Loading notifications...</div>
+              <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400">Loading notifications...</div>
             ) : notifications.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-400">No notifications yet.</div>
+              <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400">No notifications yet.</div>
             ) : (
               notifications.map((n) => (
                 <button
                   key={n.id}
                   type="button"
                   onClick={() => handleItemClick(n)}
-                  className={`w-full text-left px-4 py-3 hover:bg-slate-800/70 transition flex items-start gap-2.5 cursor-pointer ${
-                    !n.is_read ? 'bg-amber-500/5' : ''
+                  className={`w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition flex items-start gap-2.5 cursor-pointer ${
+                    !n.is_read ? 'bg-amber-50/70 dark:bg-amber-500/5' : 'bg-white dark:bg-transparent'
                   }`}
                 >
                   <span
                     className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
-                      !n.is_read ? 'bg-amber-400' : 'bg-slate-600'
+                      !n.is_read ? 'bg-amber-500 dark:bg-amber-400' : 'bg-slate-300 dark:bg-slate-600'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-white truncate">{n.title}</p>
-                    <p className="text-[11px] text-slate-300 line-clamp-2 mt-0.5">{n.message}</p>
-                    <p className="text-[10px] text-slate-500 font-mono mt-1">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{n.title}</p>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2 mt-0.5">{n.message}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-1">
                       {new Date(n.createdAt || n.created_at).toLocaleString('en-IN')}
                     </p>
                   </div>

@@ -23,13 +23,16 @@ import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import Pagination from '../../components/common/Pagination';
 
 const LawyerRequests = () => {
   const dispatch = useDispatch();
-  const { requests, loading } = useSelector((state) => state.legalRequest);
+  const { requests, total, meta, loading } = useSelector((state) => state.legalRequest);
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   // Convert to case modal state
   const [convertingRequest, setConvertingRequest] = useState(null);
@@ -40,8 +43,8 @@ const LawyerRequests = () => {
   const [priority, setPriority] = useState('MEDIUM');
 
   useEffect(() => {
-    dispatch(fetchRequestsRequest({ search, status: statusFilter }));
-  }, [dispatch, search, statusFilter]);
+    dispatch(fetchRequestsRequest({ search, status: statusFilter, page, size: SIZE }));
+  }, [dispatch, search, statusFilter, page]);
 
   const handleUpdateStatus = (id, status) => {
     dispatch(updateRequestStatusRequest({ id, status }));
@@ -199,6 +202,7 @@ const LawyerRequests = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Modal: Convert Request to Formal Court Case */}
         <Modal

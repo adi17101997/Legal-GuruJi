@@ -5,6 +5,7 @@ import { fetchAuditLogsRequest } from '../../store/slices/adminSlice';
 import axiosInstance from '../../services/axiosInstance';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const SOURCE_BADGE_CLASSES = {
   CHATBOT: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
@@ -14,40 +15,46 @@ const SOURCE_BADGE_CLASSES = {
 
 const AdminAuditLogs = () => {
   const dispatch = useDispatch();
-  const { auditLogs = [], totalLogs = 0, loading } = useSelector((state) => state.admin || {});
+  const { auditLogs = [], totalLogs = 0, logsMeta, loading } = useSelector((state) => state.admin || {});
   const [activeTab, setActiveTab] = useState('audit');
   const [actionFilter, setActionFilter] = useState('');
+  const [auditPage, setAuditPage] = useState(0);
+  const SIZE = 10;
 
   // Chatbot & Search History state (Admin-only)
   const [chatLogs, setChatLogs] = useState([]);
   const [chatTotal, setChatTotal] = useState(0);
+  const [chatMeta, setChatMeta] = useState(null);
+  const [chatPage, setChatPage] = useState(0);
   const [chatLoading, setChatLoading] = useState(false);
   const [sourceFilter, setSourceFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     if (activeTab === 'audit') {
-      dispatch(fetchAuditLogsRequest({ action: actionFilter }));
+      dispatch(fetchAuditLogsRequest({ action: actionFilter, page: auditPage, size: SIZE }));
     }
-  }, [dispatch, actionFilter, activeTab]);
+  }, [dispatch, actionFilter, auditPage, activeTab]);
 
   const loadChatSearchLogs = useCallback(async () => {
     setChatLoading(true);
     try {
-      const params = {};
+      const params = { page: chatPage, size: SIZE };
       if (sourceFilter) params.source = sourceFilter;
       if (searchQuery.trim()) params.search = searchQuery.trim();
       const res = await axiosInstance.get('/admin/chat-search-logs', { params });
       const rows = Array.isArray(res?.data) ? res.data : [];
       setChatLogs(rows);
+      setChatMeta(res?.meta || null);
       setChatTotal(res?.meta?.total ?? rows.length);
     } catch {
       setChatLogs([]);
+      setChatMeta(null);
       setChatTotal(0);
     } finally {
       setChatLoading(false);
     }
-  }, [sourceFilter, searchQuery]);
+  }, [sourceFilter, searchQuery, chatPage]);
 
   useEffect(() => {
     if (activeTab === 'chat-search') {
@@ -167,6 +174,8 @@ const AdminAuditLogs = () => {
                 </table>
               </div>
             </div>
+
+            <Pagination meta={logsMeta} page={auditPage} size={SIZE} total={totalLogs} onPageChange={setAuditPage} />
           </>
         ) : (
           <>
@@ -280,6 +289,8 @@ const AdminAuditLogs = () => {
                 </table>
               </div>
             </div>
+
+            <Pagination meta={chatMeta} page={chatPage} size={SIZE} total={chatTotal} onPageChange={setChatPage} />
           </>
         )}
       </div>

@@ -4,8 +4,8 @@ const { successResponse } = require('../utils/response.util');
 class LegalCategoryController {
   async getAll(req, res, next) {
     try {
-      const categories = await legalCategoryService.getAllCategories(req.query.all === 'true');
-      return successResponse(res, 'Categories fetched', categories);
+      const result = await legalCategoryService.getAllCategories(req.query);
+      return successResponse(res, 'Categories fetched', result.categories, 200, result.meta);
     } catch (error) {
       next(error);
     }

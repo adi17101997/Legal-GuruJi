@@ -24,6 +24,7 @@ import { fetchLawsRequest } from '../../store/slices/lawSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import Pagination from '../../components/common/Pagination';
 
 const LawsPage = () => {
   const dispatch = useDispatch();
@@ -35,14 +36,14 @@ const LawsPage = () => {
   const [selectedLawType, setSelectedLawType] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedLetter, setSelectedLetter] = useState('');
-  const [page, setPage] = useState(1);
-  const LIMIT = 24;
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
-  const { laws, total, loading } = useSelector((state) => state.laws);
+  const { laws, total, meta, loading } = useSelector((state) => state.laws);
   const { categories } = useSelector((state) => state.legalCategories);
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -53,7 +54,7 @@ const LawsPage = () => {
       status: selectedStatus,
       letter: selectedLetter,
       page,
-      limit: LIMIT,
+      size: SIZE,
     };
     dispatch(fetchLawsRequest(params));
   }, [dispatch, searchTerm, selectedCategory, selectedLawType, selectedStatus, selectedLetter, page]);
@@ -138,7 +139,7 @@ const LawsPage = () => {
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
-                  setPage(1);
+                  setPage(0);
                 }}
                 placeholder="Search acts (e.g. BNS, Constitution, 138, RERA)..."
                 className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner"
@@ -150,7 +151,7 @@ const LawsPage = () => {
                 value={selectedCategory}
                 onChange={(e) => {
                   setSelectedCategory(e.target.value);
-                  setPage(1);
+                  setPage(0);
                 }}
                 className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 shadow-inner cursor-pointer"
               >
@@ -168,7 +169,7 @@ const LawsPage = () => {
                 value={selectedLawType}
                 onChange={(e) => {
                   setSelectedLawType(e.target.value);
-                  setPage(1);
+                  setPage(0);
                 }}
                 className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
               >
@@ -184,7 +185,7 @@ const LawsPage = () => {
                 value={selectedStatus}
                 onChange={(e) => {
                   setSelectedStatus(e.target.value);
-                  setPage(1);
+                  setPage(0);
                 }}
                 className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-750 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
               >
@@ -202,7 +203,7 @@ const LawsPage = () => {
               type="button"
               onClick={() => {
                 setSelectedLetter('');
-                setPage(1);
+                setPage(0);
               }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
                 selectedLetter === ''
@@ -218,7 +219,7 @@ const LawsPage = () => {
                 type="button"
                 onClick={() => {
                   setSelectedLetter(ch);
-                  setPage(1);
+                  setPage(0);
                 }}
                 className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition ${
                   selectedLetter === ch
@@ -310,7 +311,7 @@ const LawsPage = () => {
                   setSelectedLawType('');
                   setSelectedStatus('');
                   setSelectedLetter('');
-                  setPage(1);
+                  setPage(0);
                 }}
               >
                 Reset Filters
@@ -319,31 +320,7 @@ const LawsPage = () => {
           )}
 
           {/* Server-Side Pagination Controls */}
-          {total > LIMIT && (
-            <div className="mt-8 flex items-center justify-between border-t border-slate-800 pt-6">
-              <span className="text-xs font-mono text-slate-400">
-                Showing page {page} of {Math.ceil(total / LIMIT)} ({total} total acts)
-              </span>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                >
-                  Previous
-                </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  disabled={page >= Math.ceil(total / LIMIT)}
-                  onClick={() => setPage((p) => p + 1)}
-                >
-                  Next
-                </Button>
-              </div>
-            </div>
-          )}
+          <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
         </div>
 
       </div>

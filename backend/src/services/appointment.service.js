@@ -1,6 +1,7 @@
 const { Appointment, Lawyer, Client, User, Case, LegalRequest, Notification } = require('../models');
 const { generateAppointmentNumber } = require('../utils/idGenerator.util');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class AppointmentService {
   async bookAppointment({ client_id, lawyer_id, case_id, legal_request_id, appointment_date, start_time, end_time, consultation_type = 'ONLINE_VIDEO', notes }) {
@@ -112,11 +113,13 @@ class AppointmentService {
     return appointment;
   }
 
-  async getClientAppointments(clientId, { status, limit, offset = 0 }) {
+  async getClientAppointments(clientId, query = {}) {
+    const { status } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { client_id: clientId };
     if (status) where.status = status;
 
-    return await Appointment.findAndCountAll({
+    const result = await Appointment.findAndCountAll({
       where,
       include: [
         {
@@ -127,16 +130,20 @@ class AppointmentService {
         { model: Case, as: 'case', attributes: ['id', 'case_number', 'title'] }
       ],
       order: [['appointment_date', 'DESC'], ['start_time', 'ASC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
-  async getLawyerAppointments(lawyerId, { status, date, limit, offset = 0 }) {
+  async getLawyerAppointments(lawyerId, query = {}) {
+    const { status, date } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (date) where.appointment_date = date;
 
-    return await Appointment.findAndCountAll({
+    const result = await Appointment.findAndCountAll({
       where,
       include: [
         {
@@ -147,8 +154,10 @@ class AppointmentService {
         { model: Case, as: 'case', attributes: ['id', 'case_number', 'title'] }
       ],
       order: [['appointment_date', 'DESC'], ['start_time', 'ASC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
   async updateStatus(id, status, { cancellation_reason, meeting_link } = {}) {

@@ -18,11 +18,7 @@ class AdminController {
   async getUsers(req, res, next) {
     try {
       const result = await adminService.getUsers(req.query);
-      return successResponse(res, result.users, 'Users retrieved', 200, {
-        total: result.total,
-        page: result.page,
-        limit: result.limit,
-      });
+      return successResponse(res, result.users, 'Users retrieved', 200, result.meta);
     } catch (error) {
       next(error);
     }
@@ -80,8 +76,8 @@ class AdminController {
   // ==========================================
   async getAdvocates(req, res, next) {
     try {
-      const advocates = await adminService.getAdvocates(req.query);
-      return successResponse(res, advocates, 'Advocates retrieved');
+      const result = await adminService.getAdvocates(req.query);
+      return successResponse(res, result.advocates, 'Advocates retrieved', 200, result.meta);
     } catch (error) {
       next(error);
     }
@@ -117,7 +113,7 @@ class AdminController {
   async getVerifications(req, res, next) {
     try {
       const result = await adminService.getPendingVerifications(req.query);
-      return successResponse(res, result, 'Verification requests retrieved');
+      return successResponse(res, result.verifications, 'Verification requests retrieved', 200, result.meta);
     } catch (error) {
       next(error);
     }
@@ -165,7 +161,7 @@ class AdminController {
   async getAuditLogs(req, res, next) {
     try {
       const result = await adminService.getAuditLogs(req.query);
-      return successResponse(res, result.logs, 'Audit logs retrieved', 200, { total: result.total });
+      return successResponse(res, result.logs, 'Audit logs retrieved', 200, result.meta);
     } catch (error) {
       next(error);
     }
@@ -174,7 +170,7 @@ class AdminController {
   async getChatSearchLogs(req, res, next) {
     try {
       const result = await adminService.getChatSearchLogs(req.query);
-      return successResponse(res, result.logs, 'Chat & search logs retrieved', 200, { total: result.total });
+      return successResponse(res, result.logs, 'Chat & search logs retrieved', 200, result.meta);
     } catch (error) {
       next(error);
     }

@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 const {
   User,
   Advocate,
@@ -81,9 +82,7 @@ class AdminService {
    * ==========================================
    */
   async getUsers(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where = {};
     if (query.role) where.role = query.role;
@@ -106,12 +105,13 @@ class AdminService {
       ],
       order: [['created_at', 'DESC']],
       ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
+    const meta = buildPaginationMeta(count, page, size);
     return {
-      total: count,
-      page,
-      limit,
+      ...meta,
+      meta,
       users: rows,
     };
   }
@@ -271,6 +271,7 @@ class AdminService {
    * ==========================================
    */
   async getAdvocates(query = {}) {
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = {};
     if (query.verification_status) where.verification_status = query.verification_status;
     if (query.search) {
@@ -282,7 +283,7 @@ class AdminService {
       ];
     }
 
-    const advocates = await Advocate.findAll({
+    const { count, rows } = await Advocate.findAndCountAll({
       where,
       include: [
         {
@@ -297,9 +298,14 @@ class AdminService {
         },
       ],
       order: [['experience_years', 'DESC']],
+      ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
-    return advocates;
+    return {
+      advocates: rows,
+      meta: buildPaginationMeta(count, page, size),
+    };
   }
 
   async updateAdvocateAvailability(advocateId, availabilities = []) {
@@ -392,10 +398,11 @@ class AdminService {
   }
 
   async getPendingVerifications(query = {}) {
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = {};
     if (query.status) where.status = query.status;
 
-    const verifications = await AdvocateVerification.findAll({
+    const { count, rows } = await AdvocateVerification.findAndCountAll({
       where,
       include: [
         {
@@ -411,9 +418,14 @@ class AdminService {
         },
       ],
       order: [['created_at', 'DESC']],
+      ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
-    return verifications;
+    return {
+      verifications: rows,
+      meta: buildPaginationMeta(count, page, size),
+    };
   }
 
   async verifyAdvocate(verificationId, status, reviewRemarks, adminId) {
@@ -522,9 +534,7 @@ class AdminService {
    * ==========================================
    */
   async getAuditLogs(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where = {};
     if (query.action) where.action = query.action;
@@ -540,12 +550,13 @@ class AdminService {
       ],
       order: [['created_at', 'DESC']],
       ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
+    const meta = buildPaginationMeta(count, page, size);
     return {
-      total: count,
-      page,
-      limit,
+      ...meta,
+      meta,
       logs: rows,
     };
   }
@@ -554,9 +565,7 @@ class AdminService {
    * Admin-only Chatbot & Search History Logs
    */
   async getChatSearchLogs(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where = {};
     if (query.source) {
@@ -584,12 +593,13 @@ class AdminService {
       ],
       order: [['created_at', 'DESC']],
       ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
+    const meta = buildPaginationMeta(count, page, size);
     return {
-      total: count,
-      page,
-      limit,
+      ...meta,
+      meta,
       logs: rows,
     };
   }

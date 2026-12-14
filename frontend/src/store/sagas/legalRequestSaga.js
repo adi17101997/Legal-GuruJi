@@ -18,7 +18,7 @@ function* handleFetchRequests(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/legal-requests', { params });
-    yield put(fetchRequestsSuccess({ requests: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchRequestsSuccess({ requests: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(legalRequestFailure(error.message));
   }

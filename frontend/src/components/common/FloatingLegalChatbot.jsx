@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, X, Send, Sparkles, Tag, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Scale, X, Send, Sparkles, Tag, CheckCircle2, ArrowRight } from 'lucide-react';
 import axiosInstance from '../../services/axiosInstance';
 
 const QUICK_PROMPTS = [
@@ -10,8 +10,37 @@ const QUICK_PROMPTS = [
   'Employer unpaid salary',
 ];
 
+const BUTTON_SIZE = 70;
+const VIEWPORT_PADDING = 16;
+
+const clampPosition = (x, y) => {
+  if (typeof window === 'undefined') return { x: 20, y: 20 };
+  const maxX = Math.max(VIEWPORT_PADDING, window.innerWidth - BUTTON_SIZE - VIEWPORT_PADDING);
+  const maxY = Math.max(VIEWPORT_PADDING, window.innerHeight - BUTTON_SIZE - VIEWPORT_PADDING);
+  return {
+    x: Math.min(Math.max(VIEWPORT_PADDING, x), maxX),
+    y: Math.min(Math.max(VIEWPORT_PADDING, y), maxY),
+  };
+};
+
 const FloatingLegalChatbot = () => {
   const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [position, setPosition] = useState(() => {
+    if (typeof window === 'undefined') return { x: 20, y: 20 };
+    return clampPosition(
+      window.innerWidth - BUTTON_SIZE - 24,
+      window.innerHeight - BUTTON_SIZE - 24
+    );
+  });
+  const dragRef = useRef({
+    active: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0,
+  });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([
@@ -55,24 +84,112 @@ const FloatingLegalChatbot = () => {
     }
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      setPosition((prev) => clampPosition(prev.x, prev.y));
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handlePointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: position.x,
+      origY: position.y,
+    };
+
+    const handlePointerMove = (moveEvent) => {
+      if (!dragRef.current.active) return;
+      const dx = moveEvent.clientX - dragRef.current.startX;
+      const dy = moveEvent.clientY - dragRef.current.startY;
+      if (Math.hypot(dx, dy) > 5) {
+        dragRef.current.moved = true;
+      }
+      setPosition(clampPosition(dragRef.current.origX + dx, dragRef.current.origY + dy));
+    };
+
+    const handlePointerUp = () => {
+      dragRef.current.active = false;
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+  };
+
+  const handleLauncherClick = () => {
+    if (dragRef.current.moved) {
+      dragRef.current.moved = false;
+      return;
+    }
+    setOpen(true);
+  };
+
+  if (dismissed) return null;
+
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const drawerWidth = Math.min(400, vw * 0.92);
+  const drawerHeight = Math.min(540, vh - 32);
+  const drawerLeft = Math.min(
+    Math.max(VIEWPORT_PADDING, position.x + BUTTON_SIZE - drawerWidth),
+    Math.max(VIEWPORT_PADDING, vw - drawerWidth - VIEWPORT_PADDING)
+  );
+  const drawerTop = Math.min(
+    Math.max(VIEWPORT_PADDING, position.y + BUTTON_SIZE - drawerHeight),
+    Math.max(VIEWPORT_PADDING, vh - drawerHeight - VIEWPORT_PADDING)
+  );
+
   return (
-    <div className="fixed bottom-5 right-5 z-[90]">
+    <>
       {!open ? (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-2xl shadow-amber-500/30 border border-amber-300 transition-transform hover:scale-105"
+        <div
+          style={{ left: `${position.x}px`, top: `${position.y}px` }}
+          className="fixed z-[90] select-none touch-none"
         >
-          <Bot className="w-5 h-5" />
-          <span>Ask LegalGuruji AI</span>
-        </button>
+          <div className="relative group">
+            <button
+              type="button"
+              onPointerDown={handlePointerDown}
+              onClick={handleLauncherClick}
+              title="Ask LegalGuruji AI (Drag to move)"
+              aria-label="Open LegalGuruji AI Chatbot"
+              className="w-[70px] h-[70px] rounded-full bg-white border-2 border-amber-500 shadow-[0_0_24px_rgba(245,158,11,0.45)] hover:shadow-[0_0_28px_rgba(245,158,11,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform hover:scale-105 focus:outline-none"
+            >
+              <div className="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 shadow-sm pointer-events-none">
+                <Scale className="w-6 h-6 stroke-[2.2]" />
+              </div>
+            </button>
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                setDismissed(true);
+              }}
+              aria-label="Close LegalGuruji AI launcher"
+              className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 border-2 border-white shadow-md flex items-center justify-center transition-transform hover:scale-110"
+            >
+              <X className="w-3.5 h-3.5 stroke-[2.75]" />
+            </button>
+          </div>
+        </div>
       ) : (
-        <div className="w-[92vw] sm:w-[400px] h-[540px] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden text-slate-100">
+        <div
+          style={{ left: `${drawerLeft}px`, top: `${drawerTop}px`, width: `${drawerWidth}px`, height: `${drawerHeight}px` }}
+          className="fixed z-[90] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl flex flex-col overflow-hidden text-slate-100"
+        >
           {/* Header */}
           <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-                <Bot className="w-4 h-4" />
+                <Scale className="w-4 h-4" />
               </div>
               <div>
                 <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
@@ -177,7 +294,7 @@ const FloatingLegalChatbot = () => {
           </form>
         </div>
       )}
-    </div>
+    </>
   );
 };
 

@@ -2,6 +2,8 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   categories: [],
+  total: 0,
+  meta: null,
   selectedCategory: null,
   loading: false,
   error: null,
@@ -30,6 +32,8 @@ const legalCategorySlice = createSlice({
         list = payload.message;
       }
       state.categories = list;
+      state.meta = payload?.meta || null;
+      state.total = payload?.meta?.total ?? payload?.total ?? list.length;
     },
     fetchCategoryDetailRequest: (state) => {
       state.loading = true;

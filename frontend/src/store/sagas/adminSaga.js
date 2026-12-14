@@ -35,7 +35,7 @@ function* handleFetchUsers(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/admin/users', { params });
-    yield put(fetchUsersSuccess({ users: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchUsersSuccess({ users: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(adminFailure(error.message));
   }
@@ -65,7 +65,7 @@ function* handleFetchVerifications(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/admin/verifications', { params });
-    yield put(fetchVerificationsSuccess({ verifications: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchVerificationsSuccess({ verifications: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(adminFailure(error.message));
   }
@@ -85,7 +85,7 @@ function* handleFetchAuditLogs(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/admin/audit-logs', { params });
-    yield put(fetchAuditLogsSuccess({ logs: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchAuditLogsSuccess({ logs: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(adminFailure(error.message));
   }

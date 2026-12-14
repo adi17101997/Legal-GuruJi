@@ -8,15 +8,18 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import Pagination from '../../components/common/Pagination';
 
 const LawyerAppointments = () => {
   const dispatch = useDispatch();
-  const { appointments, loading } = useSelector((state) => state.appointments);
+  const { appointments, total, meta, loading } = useSelector((state) => state.appointments);
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchAppointmentsRequest({ status: statusFilter }));
-  }, [dispatch, statusFilter]);
+    dispatch(fetchAppointmentsRequest({ status: statusFilter, page, size: SIZE }));
+  }, [dispatch, statusFilter, page]);
 
   const handleUpdateStatus = (id, status) => {
     dispatch(updateAppointmentStatusRequest({ id, status }));
@@ -126,6 +129,7 @@ const LawyerAppointments = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </div>
     </DashboardLayout>
   );

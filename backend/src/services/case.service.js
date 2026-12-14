@@ -1,6 +1,7 @@
 const { Case, LegalRequest, Client, Lawyer, User, LegalCategory, CaseDocument, CaseNote, Notification } = require('../models');
 const { generateCaseNumber } = require('../utils/idGenerator.util');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class CaseService {
   async createCase({ legal_request_id, client_id, lawyer_id, legal_category_id, title, description, priority = 'MEDIUM', court_name, case_filing_number }) {
@@ -91,7 +92,9 @@ class CaseService {
     return singleCase;
   }
 
-  async getClientCases(clientId, { status, search, limit, offset = 0 }) {
+  async getClientCases(clientId, query = {}) {
+    const { status, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { client_id: clientId };
     if (status) where.status = status;
     if (search) {
@@ -101,7 +104,7 @@ class CaseService {
       ];
     }
 
-    return await Case.findAndCountAll({
+    const result = await Case.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -112,11 +115,15 @@ class CaseService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
-  async getLawyerCases(lawyerId, { status, search, limit, offset = 0 }) {
+  async getLawyerCases(lawyerId, query = {}) {
+    const { status, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (search) {
@@ -126,7 +133,7 @@ class CaseService {
       ];
     }
 
-    return await Case.findAndCountAll({
+    const result = await Case.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -137,11 +144,15 @@ class CaseService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
-  async getAllCases({ status, priority, category_id, search, limit, offset = 0 }) {
+  async getAllCases(query = {}) {
+    const { status, priority, category_id, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = {};
     if (status) where.status = status;
     if (priority) where.priority = priority;
@@ -153,7 +164,7 @@ class CaseService {
       ];
     }
 
-    return await Case.findAndCountAll({
+    const result = await Case.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -169,8 +180,10 @@ class CaseService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
   async updateCaseStatus(caseId, status, { next_hearing_date, court_name } = {}) {

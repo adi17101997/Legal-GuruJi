@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   laws: [],
   total: 0,
+  meta: null,
   currentLaw: null,
   currentSection: null,
   loading: false,
@@ -32,7 +33,8 @@ const lawSlice = createSlice({
         list = payload.message;
       }
       state.laws = list;
-      state.total = payload?.meta?.total || list.length;
+      state.meta = payload?.meta || null;
+      state.total = payload?.meta?.total ?? payload?.total ?? list.length;
     },
     fetchLawDetailRequest: (state) => {
       state.loading = true;

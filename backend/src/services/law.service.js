@@ -9,6 +9,7 @@ const {
   LawAmendment,
 } = require('../models');
 const cache = require('../config/cache');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class LawService {
   /**
@@ -19,9 +20,7 @@ class LawService {
     const cached = await cache.get(cacheKey);
     if (cached) return cached;
 
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where = { is_active: true };
 
@@ -89,10 +88,10 @@ class LawService {
       distinct: true,
     });
 
+    const meta = buildPaginationMeta(count, page, size);
     const result = {
-      total: count,
-      page,
-      limit,
+      ...meta,
+      meta,
       laws: rows.map((law) => {
         const json = law.toJSON();
         json.section_count = json.sections?.length || 0;

@@ -11,6 +11,7 @@ const {
   LegalRequest,
   AuditLog
 } = require('../models');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class AdvocateService {
   /**
@@ -139,9 +140,7 @@ class AdvocateService {
    * Public Advocate Directory (Strictly API-Driven)
    */
   async getPublicAdvocates(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where =
       query.verified_only === 'true'
@@ -165,6 +164,8 @@ class AdvocateService {
     if (query.sort_by === 'fee_desc') order = [['consultation_fee', 'DESC']];
     if (query.sort_by === 'rating_desc') order = [['rating', 'DESC']];
 
+    const hasPracticeFilter = Boolean(query.practice_area);
+
     const { count, rows } = await Advocate.findAndCountAll({
       where,
       include: [
@@ -182,12 +183,12 @@ class AdvocateService {
         },
       ],
       order,
-      ...(limit ? { limit, offset } : {}),
+      ...(limit && !hasPracticeFilter ? { limit, offset } : {}),
+      distinct: true,
     });
 
-    // Filter by practice area in memory if SQLite JSON search is needed
     let filtered = rows;
-    if (query.practice_area) {
+    if (hasPracticeFilter) {
       filtered = rows.filter((adv) => {
         const areas = adv.practice_areas || [];
         return areas.some(
@@ -196,11 +197,14 @@ class AdvocateService {
       });
     }
 
+    const total = hasPracticeFilter ? filtered.length : count;
+    const paged = hasPracticeFilter && limit ? filtered.slice(offset, offset + limit) : filtered;
+    const meta = buildPaginationMeta(total, page, size);
+
     return {
-      total: query.practice_area ? filtered.length : count,
-      page,
-      limit,
-      advocates: filtered,
+      ...meta,
+      meta,
+      advocates: paged,
     };
   }
 

@@ -21,7 +21,8 @@ function* handleFetchLaws(action) {
     yield put(
       fetchLawsSuccess({
         laws: response.data,
-        total: response.meta?.total || response.data.length,
+        meta: response.meta,
+        total: response.meta?.total ?? response.data.length,
       })
     );
   } catch (error) {

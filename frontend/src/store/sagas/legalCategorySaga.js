@@ -12,10 +12,11 @@ import {
   categoryFailure,
 } from '../slices/legalCategorySlice';
 
-function* handleFetchCategories() {
+function* handleFetchCategories(action) {
   try {
-    const response = yield call(axiosInstance.get, '/legal-categories');
-    yield put(fetchCategoriesSuccess(response.data));
+    const params = action?.payload || {};
+    const response = yield call(axiosInstance.get, '/legal-categories', { params });
+    yield put(fetchCategoriesSuccess({ categories: response.data, meta: response.meta }));
   } catch (error) {
     yield put(categoryFailure(error.message));
   }

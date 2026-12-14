@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   lawyers: [],
   total: 0,
+  meta: null,
   selectedLawyer: null,
   myProfile: null,
   loading: false,
@@ -21,7 +22,8 @@ const lawyerSlice = createSlice({
     fetchLawyersSuccess: (state, action) => {
       state.loading = false;
       state.lawyers = action.payload.lawyers;
-      state.total = action.payload.total;
+      state.meta = action.payload.meta || null;
+      state.total = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     fetchLawyerDetailRequest: (state) => {
       state.loading = true;

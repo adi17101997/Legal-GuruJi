@@ -1,8 +1,11 @@
 const { Course, Module, Lesson, Quiz, Question, Answer, UserProgress, LegalCategory, User } = require('../models');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class LearningService {
-  async getCourses({ category_id, difficulty, search, limit = 20, offset = 0 }) {
+  async getCourses(query = {}) {
+    const { category_id, difficulty, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { status: 'PUBLISHED' };
     if (category_id) where.category_id = category_id;
     if (difficulty) where.difficulty = difficulty;
@@ -13,7 +16,7 @@ class LearningService {
       ];
     }
 
-    return await Course.findAndCountAll({
+    const result = await Course.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category', attributes: ['id', 'name', 'slug', 'icon'] },
@@ -26,10 +29,14 @@ class LearningService {
         }
       ],
       order: [['is_featured', 'DESC'], ['created_at', 'DESC']],
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10),
+      ...(limit ? { limit, offset } : {}),
       distinct: true
     });
+
+    return {
+      ...result,
+      meta: buildPaginationMeta(result.count, page, size),
+    };
   }
 
   async getCourseBySlug(slug, userId = null) {

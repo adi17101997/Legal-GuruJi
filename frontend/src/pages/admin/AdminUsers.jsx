@@ -26,15 +26,18 @@ import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 import api from '../../services/api';
 
 const AdminUsers = () => {
   const dispatch = useDispatch();
-  const { users, totalUsers, loading, successMessage, error } = useSelector((state) => state.admin);
+  const { users, totalUsers, usersMeta, loading, successMessage, error } = useSelector((state) => state.admin);
 
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   // Modals
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -67,8 +70,8 @@ const AdminUsers = () => {
   });
 
   useEffect(() => {
-    dispatch(fetchUsersRequest({ search, role: roleFilter, status: statusFilter }));
-  }, [dispatch, search, roleFilter, statusFilter]);
+    dispatch(fetchUsersRequest({ search, role: roleFilter, status: statusFilter, page, size: SIZE }));
+  }, [dispatch, search, roleFilter, statusFilter, page]);
 
   const handleRoleChange = (userId, newRole) => {
     if (window.confirm(`Are you sure you want to change user role to ${newRole}?`)) {
@@ -311,6 +314,8 @@ const AdminUsers = () => {
             </table>
           </div>
         </div>
+
+        <Pagination meta={usersMeta} page={page} size={SIZE} total={totalUsers} onPageChange={setPage} />
 
         {/* Modal: Create User */}
         <Modal

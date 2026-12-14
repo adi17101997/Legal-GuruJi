@@ -4,10 +4,13 @@ const initialState = {
   stats: null,
   users: [],
   totalUsers: 0,
+  usersMeta: null,
   verifications: [],
   totalVerifications: 0,
+  verificationsMeta: null,
   auditLogs: [],
   totalLogs: 0,
+  logsMeta: null,
   settings: {},
   loading: false,
   error: null,
@@ -33,7 +36,8 @@ const adminSlice = createSlice({
     fetchUsersSuccess: (state, action) => {
       state.loading = false;
       state.users = action.payload.users;
-      state.totalUsers = action.payload.total;
+      state.usersMeta = action.payload.meta || null;
+      state.totalUsers = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     updateUserStatusRequest: (state) => {
       state.loading = true;
@@ -64,7 +68,8 @@ const adminSlice = createSlice({
     fetchVerificationsSuccess: (state, action) => {
       state.loading = false;
       state.verifications = action.payload.verifications;
-      state.totalVerifications = action.payload.total;
+      state.verificationsMeta = action.payload.meta || null;
+      state.totalVerifications = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     reviewVerificationRequest: (state) => {
       state.loading = true;
@@ -86,7 +91,8 @@ const adminSlice = createSlice({
     fetchAuditLogsSuccess: (state, action) => {
       state.loading = false;
       state.auditLogs = action.payload.logs;
-      state.totalLogs = action.payload.total;
+      state.logsMeta = action.payload.meta || null;
+      state.totalLogs = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     fetchSettingsRequest: (state) => {
       state.loading = true;

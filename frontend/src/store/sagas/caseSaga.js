@@ -18,7 +18,7 @@ function* handleFetchCases(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/cases', { params });
-    yield put(fetchCasesSuccess({ cases: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchCasesSuccess({ cases: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(caseFailure(error.message));
   }

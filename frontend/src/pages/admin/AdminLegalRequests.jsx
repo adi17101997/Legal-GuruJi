@@ -13,21 +13,24 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const AdminLegalRequests = () => {
   const dispatch = useDispatch();
   const { showToast } = useToast();
-  const { requests = [], loading, error } = useSelector((state) => state.legalRequest || {});
+  const { requests = [], total = 0, meta, loading, error } = useSelector((state) => state.legalRequest || {});
   const [adminAdvocates, setAdminAdvocates] = useState([]);
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
   const [assigningRequest, setAssigningRequest] = useState(null);
   const [selectedLawyerId, setSelectedLawyerId] = useState('');
 
   const loadAdminAdvocates = useCallback(async () => {
     try {
-      const res = await axiosInstance.get('/admin/advocates');
+      const res = await axiosInstance.get('/admin/advocates', { params: { all: true } });
       setAdminAdvocates(Array.isArray(res?.data) ? res.data : []);
     } catch {
       setAdminAdvocates([]);
@@ -35,9 +38,12 @@ const AdminLegalRequests = () => {
   }, []);
 
   useEffect(() => {
-    dispatch(fetchRequestsRequest({ search, status: statusFilter }));
+    dispatch(fetchRequestsRequest({ search, status: statusFilter, page, size: SIZE }));
+  }, [dispatch, search, statusFilter, page]);
+
+  useEffect(() => {
     loadAdminAdvocates();
-  }, [dispatch, search, statusFilter, loadAdminAdvocates]);
+  }, [loadAdminAdvocates]);
 
   useEffect(() => {
     if (error) showToast(error, 'error');
@@ -194,6 +200,8 @@ const AdminLegalRequests = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Modal: Assign Advocate */}
         <Modal

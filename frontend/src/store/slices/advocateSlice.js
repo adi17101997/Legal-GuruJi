@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   advocates: [],
   total: 0,
+  meta: null,
   currentAdvocate: null,
   myChamberProfile: null,
   loading: false,
@@ -33,7 +34,8 @@ const advocateSlice = createSlice({
         list = payload.message;
       }
       state.advocates = list;
-      state.total = payload?.meta?.total || list.length;
+      state.meta = payload?.meta || null;
+      state.total = payload?.meta?.total ?? payload?.total ?? list.length;
     },
     fetchAdvocateDetailRequest: (state) => {
       state.loading = true;

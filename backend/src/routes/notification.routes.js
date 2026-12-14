@@ -3,6 +3,7 @@ const router = express.Router();
 const { Notification } = require('../models');
 const { authenticate } = require('../middleware/auth.middleware');
 const { successResponse, errorResponse } = require('../utils/response.util');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 router.use(authenticate);
 
@@ -15,13 +16,16 @@ router.use(authenticate);
  */
 router.get('/', async (req, res) => {
   try {
-    const notifications = await Notification.findAll({
+    const { page, size, limit, offset } = parsePagination(req.query, 10);
+    const { count, rows: notifications } = await Notification.findAndCountAll({
       where: { user_id: req.user.id },
       order: [['createdAt', 'DESC']],
-      limit: 30,
+      ...(limit ? { limit, offset } : {}),
     });
-    const unreadCount = notifications.filter((n) => !n.is_read).length;
-    return successResponse(res, { notifications, unreadCount }, 'Notifications retrieved');
+    const unreadCount = await Notification.count({
+      where: { user_id: req.user.id, is_read: false },
+    });
+    return successResponse(res, { notifications, unreadCount }, 'Notifications retrieved', 200, buildPaginationMeta(count, page, size));
   } catch (error) {
     return errorResponse(res, error.message, 500);
   }

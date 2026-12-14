@@ -37,7 +37,7 @@ const LegalHelpPage = () => {
   const { showToast } = useToast();
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
     dispatch(fetchFeePolicyRequest());
     return () => {
       dispatch(clearRequestStatus());

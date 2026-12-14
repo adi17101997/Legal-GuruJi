@@ -80,7 +80,7 @@ const AdvocateRegisterPage = () => {
   }, [error, showToast]);
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
     axiosInstance
       .get('/pan-india/states')
       .then((stRes) => {

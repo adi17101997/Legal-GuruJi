@@ -1,19 +1,24 @@
 const { LegalCategory, Law, LegalArticle } = require('../models');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class LegalCategoryService {
-  async getAllCategories(includeInactive = false) {
-    const where = includeInactive ? {} : { is_active: true };
-    const categories = await LegalCategory.findAll({
+  async getAllCategories(query = {}) {
+    const includeInactive = query === true || query.all === 'true' || query.include_inactive === 'true';
+    const { page, size, limit, offset } = parsePagination(typeof query === 'object' ? query : {}, 10);
+    const where = includeInactive && query?.include_inactive === 'true' ? {} : query === true ? {} : { is_active: true };
+    const { count, rows: categories } = await LegalCategory.findAndCountAll({
       where,
       order: [['display_order', 'ASC'], ['name', 'ASC']],
       include: [
         { model: Law, as: 'laws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'status', 'description'], required: false },
         { model: Law, as: 'mappedLaws', where: { is_active: true }, attributes: ['id', 'title', 'short_name', 'slug', 'year', 'status', 'description'], required: false },
         { model: LegalArticle, as: 'articles', attributes: ['id', 'title', 'slug', 'status'], where: { status: 'PUBLISHED' }, required: false }
-      ]
+      ],
+      ...(limit ? { limit, offset } : {}),
+      distinct: true,
     });
 
-    return categories.map((cat) => {
+    const mapped = categories.map((cat) => {
       const json = cat.toJSON();
       const merged = new Map();
       [...(json.laws || []), ...(json.mappedLaws || [])].forEach((law) => {
@@ -23,6 +28,11 @@ class LegalCategoryService {
       delete json.mappedLaws;
       return json;
     });
+
+    return {
+      categories: mapped,
+      meta: buildPaginationMeta(count, page, size),
+    };
   }
 
   async getCategoryBySlug(slug) {

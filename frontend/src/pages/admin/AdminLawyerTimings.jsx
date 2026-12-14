@@ -7,6 +7,7 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const DAYS = [
   { id: 1, key: 'MONDAY', short: 'Mon', name: 'Monday' },
@@ -37,6 +38,9 @@ const buildSchedule = (availabilities = []) => {
 const AdminLawyerTimings = () => {
   const { showToast } = useToast();
   const [advocates, setAdvocates] = useState([]);
+  const [meta, setMeta] = useState(null);
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [editingAdvocate, setEditingAdvocate] = useState(null);
@@ -46,16 +50,17 @@ const AdminLawyerTimings = () => {
   const loadAdvocates = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axiosInstance.get('/admin/advocates', {
-        params: search.trim() ? { search: search.trim() } : {},
-      });
+      const params = { page, size: SIZE };
+      if (search.trim()) params.search = search.trim();
+      const res = await axiosInstance.get('/admin/advocates', { params });
       setAdvocates(Array.isArray(res?.data) ? res.data : []);
+      setMeta(res?.meta || null);
     } catch (err) {
       showToast(err?.message || 'Failed to load registered advocates', 'error');
     } finally {
       setLoading(false);
     }
-  }, [search, showToast]);
+  }, [search, page, showToast]);
 
   useEffect(() => {
     loadAdvocates();
@@ -249,6 +254,8 @@ const AdminLawyerTimings = () => {
             </div>
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} onPageChange={setPage} />
 
         <Modal
           isOpen={!!editingAdvocate}

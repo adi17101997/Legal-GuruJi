@@ -11,17 +11,20 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import Pagination from '../../components/common/Pagination';
 
 const AdminLawyerVerification = () => {
   const dispatch = useDispatch();
-  const { verifications, loading } = useSelector((state) => state.admin);
+  const { verifications, totalVerifications, verificationsMeta, loading } = useSelector((state) => state.admin);
 
   const [statusFilter, setStatusFilter] = useState('PENDING');
   const [reviewRemarks, setReviewRemarks] = useState({});
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchVerificationsRequest({ status: statusFilter }));
-  }, [dispatch, statusFilter]);
+    dispatch(fetchVerificationsRequest({ status: statusFilter, page, size: SIZE }));
+  }, [dispatch, statusFilter, page]);
 
   const handleReview = (id, status) => {
     const remarks = reviewRemarks[id] || (status === 'VERIFIED' ? 'Credentials verified with State Bar Council' : 'Rejected');
@@ -153,6 +156,8 @@ const AdminLawyerVerification = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={verificationsMeta} page={page} size={SIZE} total={totalVerifications} onPageChange={setPage} />
       </div>
     </DashboardLayout>
   );

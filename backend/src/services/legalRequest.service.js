@@ -2,6 +2,7 @@ const { LegalRequest, LegalCategory, Client, User, Lawyer, Availability, CaseDoc
 const { generateLegalRequestId } = require('../utils/idGenerator.util');
 const { sendEmail } = require('../utils/email.util');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class LegalRequestService {
   async createRequest(clientId, data) {
@@ -127,7 +128,9 @@ class LegalRequestService {
     return request;
   }
 
-  async getClientRequests(clientId, { status, search, limit, offset = 0 }) {
+  async getClientRequests(clientId, query = {}) {
+    const { status, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { client_id: clientId };
     if (status) where.status = status;
     if (search) {
@@ -137,7 +140,7 @@ class LegalRequestService {
       ];
     }
 
-    return await LegalRequest.findAndCountAll({
+    const result = await LegalRequest.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -148,11 +151,15 @@ class LegalRequestService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
-  async getLawyerRequests(lawyerId, { status, search, limit, offset = 0 }) {
+  async getLawyerRequests(lawyerId, query = {}) {
+    const { status, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = { advocate_id: lawyerId };
     if (status) where.status = status;
     if (search) {
@@ -162,7 +169,7 @@ class LegalRequestService {
       ];
     }
 
-    return await LegalRequest.findAndCountAll({
+    const result = await LegalRequest.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -173,11 +180,15 @@ class LegalRequestService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
-  async getAllRequests({ status, category_id, is_urgent, search, limit, offset = 0 }) {
+  async getAllRequests(query = {}) {
+    const { status, category_id, is_urgent, search } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = {};
     if (status) where.status = status;
     if (category_id) where.legal_category_id = category_id;
@@ -190,7 +201,7 @@ class LegalRequestService {
       ];
     }
 
-    return await LegalRequest.findAndCountAll({
+    const result = await LegalRequest.findAndCountAll({
       where,
       include: [
         { model: LegalCategory, as: 'category' },
@@ -206,8 +217,10 @@ class LegalRequestService {
         }
       ],
       order: [['created_at', 'DESC']],
-      ...(limit ? { limit: parseInt(limit, 10), offset: parseInt(offset, 10) } : {})
+      ...(limit ? { limit, offset } : {}),
+      distinct: true
     });
+    return { ...result, meta: buildPaginationMeta(result.count, page, size) };
   }
 
   async assignLawyer(requestId, lawyerId, reviewNotes = '') {

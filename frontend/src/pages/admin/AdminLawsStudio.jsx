@@ -20,10 +20,13 @@ import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
+import Pagination from '../../components/common/Pagination';
 import axiosInstance from '../../services/axiosInstance';
 
 const AdminLawsStudio = () => {
   const dispatch = useDispatch();
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
   const [lawModalOpen, setLawModalOpen] = useState(false);
   const [sectionModalOpen, setSectionModalOpen] = useState(false);
   const [ingestModalOpen, setIngestModalOpen] = useState(false);
@@ -44,12 +47,15 @@ const AdminLawsStudio = () => {
     }
   };
 
-  const { laws, loading } = useSelector((state) => state.laws);
+  const { laws, total, meta, loading } = useSelector((state) => state.laws);
   const { categories } = useSelector((state) => state.legalCategories);
 
   useEffect(() => {
-    dispatch(fetchLawsRequest());
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchLawsRequest({ page, size: SIZE }));
+  }, [dispatch, page]);
+
+  useEffect(() => {
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   const lawFormik = useFormik({
@@ -173,6 +179,8 @@ const AdminLawsStudio = () => {
             </table>
           </div>
         </div>
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Add Act Modal */}
         <Modal isOpen={lawModalOpen} onClose={() => setLawModalOpen(false)} title="Author New Statutory Act">

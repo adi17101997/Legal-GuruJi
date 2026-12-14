@@ -20,7 +20,7 @@ function* handleFetchLawyers(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/advocates', { params });
-    yield put(fetchLawyersSuccess({ lawyers: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchLawyersSuccess({ lawyers: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(lawyerFailure(error.message));
   }

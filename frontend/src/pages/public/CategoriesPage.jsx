@@ -1,17 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Scale, ArrowRight, BookOpen, Users, ChevronRight } from 'lucide-react';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
 import Badge from '../../components/common/Badge';
+import Pagination from '../../components/common/Pagination';
 
 const CategoriesPage = () => {
   const dispatch = useDispatch();
-  const { categories, loading } = useSelector((state) => state.legalCategories);
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
+  const { categories, total, meta, loading } = useSelector((state) => state.legalCategories);
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
-  }, [dispatch]);
+    dispatch(fetchCategoriesRequest({ page, size: SIZE }));
+  }, [dispatch, page]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans py-12">
@@ -79,6 +82,7 @@ const CategoriesPage = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </main>
     </div>
   );

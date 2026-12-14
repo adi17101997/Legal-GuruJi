@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   courses: [],
   total: 0,
+  meta: null,
   currentCourse: null,
   userProgress: null,
   currentLesson: null,
@@ -24,7 +25,8 @@ const courseSlice = createSlice({
     fetchCoursesSuccess: (state, action) => {
       state.loading = false;
       state.courses = action.payload.courses;
-      state.total = action.payload.total;
+      state.meta = action.payload.meta || null;
+      state.total = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     fetchCourseDetailRequest: (state) => {
       state.loading = true;

@@ -11,18 +11,21 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
+import Pagination from '../../components/common/Pagination';
 
 const CoursesPage = () => {
   const dispatch = useDispatch();
-  const { courses, total, loading } = useSelector((state) => state.courses);
+  const { courses, total, meta, loading } = useSelector((state) => state.courses);
   const { categories } = useSelector((state) => state.legalCategory);
 
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [difficulty, setDifficulty] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -31,9 +34,11 @@ const CoursesPage = () => {
         search,
         category_id: selectedCategory,
         difficulty,
+        page,
+        size: SIZE,
       })
     );
-  }, [dispatch, search, selectedCategory, difficulty]);
+  }, [dispatch, search, selectedCategory, difficulty, page]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
@@ -163,6 +168,7 @@ const CoursesPage = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </main>
 
       <Footer />

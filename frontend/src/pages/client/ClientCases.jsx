@@ -9,16 +9,19 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import Pagination from '../../components/common/Pagination';
 
 const ClientCases = () => {
   const dispatch = useDispatch();
-  const { cases, total, loading } = useSelector((state) => state.cases);
+  const { cases, total, meta, loading } = useSelector((state) => state.cases);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchCasesRequest({ search, status: statusFilter }));
-  }, [dispatch, search, statusFilter]);
+    dispatch(fetchCasesRequest({ search, status: statusFilter, page, size: SIZE }));
+  }, [dispatch, search, statusFilter, page]);
 
   return (
     <DashboardLayout title="My Legal Cases">
@@ -108,6 +111,7 @@ const ClientCases = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </div>
     </DashboardLayout>
   );

@@ -5,16 +5,19 @@ import { fetchCasesRequest } from '../../store/slices/caseSlice';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import Badge from '../../components/common/Badge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const AdminCases = () => {
   const dispatch = useDispatch();
-  const { cases = [], total = 0, loading } = useSelector((state) => state.cases || {});
+  const { cases = [], total = 0, meta, loading } = useSelector((state) => state.cases || {});
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchCasesRequest({ search, status: statusFilter }));
-  }, [dispatch, search, statusFilter]);
+    dispatch(fetchCasesRequest({ search, status: statusFilter, page, size: SIZE }));
+  }, [dispatch, search, statusFilter, page]);
 
   const safeCases = Array.isArray(cases) ? cases : [];
 
@@ -107,6 +110,8 @@ const AdminCases = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </div>
     </DashboardLayout>
   );

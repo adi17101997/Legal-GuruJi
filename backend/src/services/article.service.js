@@ -1,15 +1,14 @@
 const { Op } = require('sequelize');
 const { LegalArticle, ArticleVersion, LegalCategory, Law, Section, User } = require('../models');
 const { searchWebContext, generateWithConfiguredLLM } = require('../utils/aiProvider.util');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class ArticleService {
   /**
    * Get public published articles
    */
   async getArticles(query = {}) {
-    const page = parseInt(query.page, 10) || 1;
-    const limit = query.limit ? parseInt(query.limit, 10) : null;
-    const offset = limit ? (page - 1) * limit : 0;
+    const { page, size, limit, offset } = parsePagination(query, 10);
 
     const where = { status: 'PUBLISHED' };
 
@@ -53,10 +52,12 @@ class ArticleService {
       ...(limit ? { limit, offset } : {}),
     });
 
+    const meta = buildPaginationMeta(count, page, size);
     return {
-      total: count,
-      page,
-      limit,
+      ...meta,
+      meta,
+      count,
+      rows,
       articles: rows,
     };
   }

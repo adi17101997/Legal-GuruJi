@@ -6,7 +6,7 @@ class ArticleController {
   async getArticles(req, res, next) {
     try {
       const result = await articleService.getArticles(req.query);
-      return successResponse(res, 'Articles retrieved', result.rows, 200, { total: result.count });
+      return successResponse(res, 'Articles retrieved', result.rows, 200, result.meta);
     } catch (error) {
       next(error);
     }

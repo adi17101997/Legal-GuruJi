@@ -1,8 +1,11 @@
 const { Lawyer, User, Availability, LawyerVerification } = require('../models');
 const { Op } = require('sequelize');
+const { parsePagination, buildPaginationMeta } = require('../utils/pagination.util');
 
 class LawyerService {
-  async getLawyers({ search, practice_area, location, verification_status, is_available, sort_by = 'experience_desc', limit = 20, offset = 0 }) {
+  async getLawyers(query = {}) {
+    const { search, practice_area, location, verification_status, is_available, sort_by = 'experience_desc' } = query;
+    const { page, size, limit, offset } = parsePagination(query, 10);
     const where = {};
     const userWhere = { status: 'ACTIVE' };
 
@@ -40,6 +43,8 @@ class LawyerService {
       order = [['consultation_fee', 'DESC']];
     }
 
+    const hasPracticeFilter = Boolean(practice_area);
+
     const { count, rows } = await Lawyer.findAndCountAll({
       where,
       include: [
@@ -57,22 +62,25 @@ class LawyerService {
         }
       ],
       order,
-      limit: parseInt(limit, 10),
-      offset: parseInt(offset, 10),
+      ...(limit && !hasPracticeFilter ? { limit, offset } : {}),
       distinct: true
     });
 
     let filteredRows = rows;
-    if (practice_area) {
+    if (hasPracticeFilter) {
       filteredRows = rows.filter(lawyer => {
         const areas = lawyer.practice_areas || [];
         return areas.some(a => a.toLowerCase().includes(practice_area.toLowerCase()));
       });
     }
 
+    const total = hasPracticeFilter ? filteredRows.length : count;
+    const pagedRows = hasPracticeFilter && limit ? filteredRows.slice(offset, offset + limit) : filteredRows;
+
     return {
-      total: count,
-      lawyers: filteredRows
+      total,
+      meta: buildPaginationMeta(total, page, size),
+      lawyers: pagedRows
     };
   }
 

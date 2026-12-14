@@ -60,7 +60,7 @@ const PublicSidebar = ({ isOpen = false, setIsOpen = () => { } }) => {
 
   useEffect(() => {
     if (!categories || categories.length === 0) {
-      dispatch(fetchCategoriesRequest());
+      dispatch(fetchCategoriesRequest({ all: true }));
     }
   }, [dispatch, categories]);
 

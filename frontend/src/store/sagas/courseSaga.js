@@ -22,7 +22,7 @@ function* handleFetchCourses(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/courses', { params });
-    yield put(fetchCoursesSuccess({ courses: response.data, total: response.meta?.total || response.data.length }));
+    yield put(fetchCoursesSuccess({ courses: response.data, meta: response.meta, total: response.meta?.total ?? response.data.length }));
   } catch (error) {
     yield put(courseFailure(error.message));
   }

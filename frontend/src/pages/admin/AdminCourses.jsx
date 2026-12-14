@@ -23,12 +23,15 @@ import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 import api from '../../services/api';
 
 const AdminCourses = () => {
   const dispatch = useDispatch();
-  const { courses = [], loading } = useSelector((state) => state.courses || {});
+  const { courses = [], total = 0, meta, loading } = useSelector((state) => state.courses || {});
   const { categories = [] } = useSelector((state) => state.legalCategory || {});
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -59,8 +62,11 @@ const AdminCourses = () => {
   });
 
   useEffect(() => {
-    dispatch(fetchCoursesRequest());
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCoursesRequest({ page, size: SIZE }));
+  }, [dispatch, page]);
+
+  useEffect(() => {
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   const handleCreate = async (e) => {
@@ -235,6 +241,8 @@ const AdminCourses = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Modal: Create Course */}
         <Modal

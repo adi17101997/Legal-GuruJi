@@ -23,6 +23,7 @@ import { fetchAdvocatesRequest } from '../../store/slices/advocateSlice';
 import { fetchCategoriesRequest } from '../../store/slices/legalCategorySlice';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import Pagination from '../../components/common/Pagination';
 
 const AdvocatesPage = () => {
   const dispatch = useDispatch();
@@ -32,6 +33,8 @@ const AdvocatesPage = () => {
   const [selectedPracticeArea, setSelectedPracticeArea] = useState(searchParams.get('practice_area') || '');
   const [selectedLocation, setSelectedLocation] = useState(searchParams.get('location') || '');
   const [sortBy, setSortBy] = useState('experience_desc');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
   const [bciAccepted, setBciAccepted] = useState(() => sessionStorage.getItem('lg_bci_disclaimer_accepted') === 'true');
 
   const handleAcceptBciDisclaimer = () => {
@@ -39,11 +42,11 @@ const AdvocatesPage = () => {
     setBciAccepted(true);
   };
 
-  const { advocates, total, loading } = useSelector((state) => state.advocates);
+  const { advocates, total, meta, loading } = useSelector((state) => state.advocates);
   const { categories } = useSelector((state) => state.legalCategories);
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -52,9 +55,11 @@ const AdvocatesPage = () => {
       practice_area: selectedPracticeArea,
       location: selectedLocation,
       sort_by: sortBy,
+      page,
+      size: SIZE,
     };
     dispatch(fetchAdvocatesRequest(params));
-  }, [dispatch, searchTerm, selectedPracticeArea, selectedLocation, sortBy]);
+  }, [dispatch, searchTerm, selectedPracticeArea, selectedLocation, sortBy, page]);
 
   const safeAdvocates = Array.isArray(advocates) ? advocates : [];
   const safeCategories = Array.isArray(categories) ? categories : [];
@@ -321,6 +326,7 @@ const AdvocatesPage = () => {
               </Button>
             </div>
           )}
+          <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
         </div>
 
         {/* ========================================================================= */}

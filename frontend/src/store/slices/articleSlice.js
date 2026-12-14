@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   articles: [],
   total: 0,
+  meta: null,
   currentArticle: null,
   loading: false,
   error: null,
@@ -31,7 +32,8 @@ const articleSlice = createSlice({
         list = payload.message;
       }
       state.articles = list;
-      state.total = payload?.meta?.total || list.length;
+      state.meta = payload?.meta || null;
+      state.total = payload?.meta?.total ?? payload?.total ?? list.length;
     },
     fetchArticleDetailRequest: (state) => {
       state.loading = true;

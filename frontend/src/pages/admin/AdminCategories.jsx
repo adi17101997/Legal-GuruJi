@@ -12,10 +12,13 @@ import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
 import FormField from '../../components/common/FormField';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
+import Pagination from '../../components/common/Pagination';
 
 const AdminCategories = () => {
   const dispatch = useDispatch();
-  const { categories = [], loading } = useSelector((state) => state.legalCategory || {});
+  const { categories = [], total = 0, meta, loading } = useSelector((state) => state.legalCategory || {});
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCat, setEditingCat] = useState(null);
@@ -23,8 +26,8 @@ const AdminCategories = () => {
   const [description, setDescription] = useState('');
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
-  }, [dispatch]);
+    dispatch(fetchCategoriesRequest({ page, size: SIZE, include_inactive: 'true' }));
+  }, [dispatch, page]);
 
   const handleOpenCreate = () => {
     setEditingCat(null);
@@ -105,6 +108,8 @@ const AdminCategories = () => {
             ))}
           </div>
         )}
+
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
 
         {/* Modal: Create/Edit Category */}
         <Modal

@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   cases: [],
   total: 0,
+  meta: null,
   currentCase: null,
   loading: false,
   error: null,
@@ -20,7 +21,8 @@ const caseSlice = createSlice({
     fetchCasesSuccess: (state, action) => {
       state.loading = false;
       state.cases = action.payload.cases;
-      state.total = action.payload.total;
+      state.meta = action.payload.meta || null;
+      state.total = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     fetchCaseDetailRequest: (state) => {
       state.loading = true;

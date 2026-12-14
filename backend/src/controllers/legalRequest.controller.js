@@ -79,17 +79,17 @@ class LegalRequestController {
     try {
       if (req.user.role === 'CLIENT') {
         const client = await Client.findOne({ where: { user_id: req.user.id } });
-        if (!client) return successResponse(res, 'Requests', [], 200, { total: 0 });
+        if (!client) return successResponse(res, 'Requests', [], 200, { total: 0, page: 0, size: 10, limit: 10, totalPages: 0, hasNext: false, hasPrev: false });
         const result = await legalRequestService.getClientRequests(client.id, req.query);
-        return successResponse(res, 'My legal requests', result.rows, 200, { total: result.count });
+        return successResponse(res, 'My legal requests', result.rows, 200, result.meta);
       } else if (req.user.role === 'LAWYER' || req.user.role === 'ADVOCATE') {
         const lawyer = await Lawyer.findOne({ where: { user_id: req.user.id } });
-        if (!lawyer) return successResponse(res, 'Requests', [], 200, { total: 0 });
+        if (!lawyer) return successResponse(res, 'Requests', [], 200, { total: 0, page: 0, size: 10, limit: 10, totalPages: 0, hasNext: false, hasPrev: false });
         const result = await legalRequestService.getLawyerRequests(lawyer.id, req.query);
-        return successResponse(res, 'Assigned legal requests', result.rows, 200, { total: result.count });
+        return successResponse(res, 'Assigned legal requests', result.rows, 200, result.meta);
       } else {
         const result = await legalRequestService.getAllRequests(req.query);
-        return successResponse(res, 'All legal requests', result.rows, 200, { total: result.count });
+        return successResponse(res, 'All legal requests', result.rows, 200, result.meta);
       }
     } catch (error) {
       next(error);

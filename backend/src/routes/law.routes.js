@@ -15,11 +15,7 @@ const { successResponse, errorResponse } = require('../utils/response.util');
 router.get('/', async (req, res) => {
   try {
     const data = await lawService.getAllLaws(req.query);
-    return successResponse(res, data.laws, 'Laws retrieved successfully', 200, {
-      total: data.total,
-      page: data.page,
-      limit: data.limit,
-    });
+    return successResponse(res, data.laws, 'Laws retrieved successfully', 200, data.meta);
   } catch (error) {
     return errorResponse(res, error.message, 500);
   }

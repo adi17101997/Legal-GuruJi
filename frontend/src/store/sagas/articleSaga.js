@@ -18,7 +18,13 @@ function* handleFetchArticles(action) {
   try {
     const params = action.payload || {};
     const response = yield call(axiosInstance.get, '/articles', { params });
-    yield put(fetchArticlesSuccess({ articles: response.data, total: response.meta?.total || response.data.length }));
+    yield put(
+      fetchArticlesSuccess({
+        articles: response.data,
+        meta: response.meta,
+        total: response.meta?.total ?? response.data.length,
+      })
+    );
   } catch (error) {
     yield put(articleFailure(error.message));
   }

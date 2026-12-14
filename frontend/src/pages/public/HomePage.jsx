@@ -48,10 +48,10 @@ const HomePage = () => {
   const { founder } = useSelector((state) => state.founder);
 
   useEffect(() => {
-    dispatch(fetchLawsRequest());
-    dispatch(fetchAdvocatesRequest());
-    dispatch(fetchArticlesRequest());
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchLawsRequest({ page: 0, size: 10 }));
+    dispatch(fetchAdvocatesRequest({ page: 0, size: 10 }));
+    dispatch(fetchArticlesRequest({ page: 0, size: 10 }));
+    dispatch(fetchCategoriesRequest({ all: true }));
     dispatch(fetchFounderRequest());
   }, [dispatch]);
 

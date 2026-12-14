@@ -26,7 +26,8 @@ function* handleFetchAdvocates(action) {
     yield put(
       fetchAdvocatesSuccess({
         advocates: response.data,
-        total: response.meta?.total || response.data.length,
+        meta: response.meta,
+        total: response.meta?.total ?? response.data.length,
       })
     );
   } catch (error) {

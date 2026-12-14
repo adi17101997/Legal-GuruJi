@@ -11,19 +11,22 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
+import Pagination from '../../components/common/Pagination';
 
 const LawyersPage = () => {
   const dispatch = useDispatch();
-  const { lawyers, total, loading } = useSelector((state) => state.lawyer);
+  const { lawyers, total, meta, loading } = useSelector((state) => state.lawyer);
   const { categories } = useSelector((state) => state.legalCategory);
 
   const [search, setSearch] = useState('');
   const [practiceArea, setPracticeArea] = useState('');
   const [location, setLocation] = useState('');
   const [sortBy, setSortBy] = useState('experience_desc');
+  const [page, setPage] = useState(0);
+  const SIZE = 10;
 
   useEffect(() => {
-    dispatch(fetchCategoriesRequest());
+    dispatch(fetchCategoriesRequest({ all: true }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -33,9 +36,11 @@ const LawyersPage = () => {
         practice_area: practiceArea,
         location,
         sort_by: sortBy,
+        page,
+        size: SIZE,
       })
     );
-  }, [dispatch, search, practiceArea, location, sortBy]);
+  }, [dispatch, search, practiceArea, location, sortBy, page]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
@@ -215,6 +220,7 @@ const LawyersPage = () => {
             ))}
           </div>
         )}
+        <Pagination meta={meta} page={page} size={SIZE} total={total} onPageChange={setPage} />
       </main>
 
       <Footer />

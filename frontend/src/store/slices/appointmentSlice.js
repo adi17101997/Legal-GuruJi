@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   appointments: [],
   total: 0,
+  meta: null,
   currentAppointment: null,
   loading: false,
   error: null,
@@ -20,7 +21,8 @@ const appointmentSlice = createSlice({
     fetchAppointmentsSuccess: (state, action) => {
       state.loading = false;
       state.appointments = action.payload.appointments;
-      state.total = action.payload.total;
+      state.meta = action.payload.meta || null;
+      state.total = action.payload.meta?.total ?? action.payload.total ?? 0;
     },
     bookAppointmentRequest: (state) => {
       state.loading = true;

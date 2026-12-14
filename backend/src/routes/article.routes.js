@@ -16,11 +16,7 @@ const { logChatOrSearch } = require('../utils/chatSearchLogger.util');
 router.get('/', async (req, res) => {
   try {
     const data = await articleService.getArticles(req.query);
-    return successResponse(res, data.articles, 'Articles retrieved successfully', 200, {
-      total: data.total,
-      page: data.page,
-      limit: data.limit,
-    });
+    return successResponse(res, data.articles, 'Articles retrieved successfully', 200, data.meta);
   } catch (error) {
     return errorResponse(res, error.message, 500);
   }
