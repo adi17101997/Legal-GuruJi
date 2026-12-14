@@ -1,0 +1,107 @@
+module.exports = [
+  {
+    slug: 'criminal-law',
+    keywords: [
+      ['fir', 4], ['police', 3], ['arrest', 4], ['bail', 4], ['anticipatory bail', 5],
+      ['murder', 5], ['assault', 4], ['theft', 4], ['snatching', 4], ['robbery', 4],
+      ['kidnap', 5], ['cheating', 3], ['fraud', 3], ['420', 4], ['302', 4], ['bns', 4],
+      ['bnss', 4], ['ipc', 4], ['crpc', 4], ['chargesheet', 4], ['warrant', 4],
+      ['threat', 3], ['extortion', 4], ['defamation', 3], ['custody', 3], ['beat', 3],
+    ],
+    laws: ['Bharatiya Nyaya Sanhita (BNS) 2023', 'Bharatiya Nagarik Suraksha Sanhita (BNSS) 2023', 'Bharatiya Sakshya Adhiniyam (BSA) 2023'],
+    laymanSummary: 'Your issue involves criminal law (offences against person, property, or police procedure). In India, you have the right to file a Zero FIR at any police station regardless of where the incident happened under BNSS Section 173, and the right to seek regular or anticipatory bail if accused.',
+    planOfAction: [
+      'Preserve all evidence immediately (CCTV footage, photos, medical/MLC report, call recordings, messages).',
+      'File a written complaint or e-FIR / Zero FIR at the nearest police station under BNSS Sec 173 and collect a free copy.',
+      'If police refuse to register an FIR, send the complaint to the Superintendent of Police (Sec 173(4)) or approach the Judicial Magistrate under BNSS Sec 175(3).',
+      'If apprehending arrest, consult a criminal advocate immediately for Anticipatory Bail under BNSS Sec 482.',
+    ],
+    documents: ['Written complaint / FIR copy', 'Medical Legal Certificate (MLC) if injured', 'ID proof', 'Photos / CCTV / Digital evidence with BSA Sec 63 certificate'],
+  },
+  {
+    slug: 'constitutional-law',
+    keywords: [
+      ['fundamental right', 5], ['article 21', 5], ['article 14', 5], ['article 19', 5],
+      ['article 32', 5], ['article 226', 5], ['writ', 5], ['habeas corpus', 5],
+      ['mandamus', 5], ['certiorari', 5], ['government', 2], ['constitution', 5],
+      ['free speech', 4], ['privacy', 4], ['arbitrary', 3], ['illegal detention', 5],
+      ['public authority', 3], ['reservation', 4], ['pil', 4],
+    ],
+    laws: ['Constitution of India, 1950 (Articles 12–35, 32 & 226)', 'Administrative Tribunals Act, 1985'],
+    laymanSummary: 'Your matter falls under Constitutional & Administrative Law, which protects citizens against arbitrary or unlawful actions by the State, government departments, or public authorities.',
+    planOfAction: [
+      'Document the exact government order, notice, or action that violates your fundamental or statutory rights.',
+      'Submit a formal written representation to the concerned public authority and keep a stamped/email acknowledgement.',
+      'Consult a High Court / Supreme Court advocate to evaluate filing a Writ Petition (Mandamus, Certiorari, or Habeas Corpus) under Article 226 or Article 32.',
+    ],
+    documents: ['Impugned government order or notice', 'Prior representations sent to authority', 'Identity & locus standi proof'],
+  },
+  {
+    slug: 'ipr-law',
+    keywords: [
+      ['trademark', 5], ['brand', 4], ['logo', 5], ['copyright', 5], ['patent', 5],
+      ['invention', 4], ['piracy', 4], ['infringement', 5], ['passing off', 5],
+      ['design', 3], ['ipr', 5], ['intellectual property', 5], ['copied my work', 5],
+      ['youtube strike', 4], ['software copy', 4], ['domain name', 3],
+    ],
+    laws: ['Trade Marks Act, 1999', 'Copyright Act, 1957', 'Patents Act, 1970', 'Designs Act, 2000'],
+    laymanSummary: 'Your issue relates to Intellectual Property Law (IPR), which protects brands, logos, creative works, software, designs, and inventions from unauthorized copying or commercial misuse.',
+    planOfAction: [
+      'Gather proof of prior creation, registration certificates (TM/Copyright/Patent), invoices, and screenshots of the infringing use.',
+      'Have an IPR advocate issue a formal Cease & Desist Legal Notice demanding immediate stoppage.',
+      'If infringement continues, file a civil suit for permanent injunction and damages (or Commercial Court action) and/or takedown requests on platforms.',
+    ],
+    documents: ['TM / Copyright / Patent registration certificate (or proof of prior use)', 'Screenshots & URLs of infringing product/content', 'Sales/brand usage invoices'],
+  },
+  {
+    slug: 'family-law',
+    keywords: [
+      ['divorce', 5], ['marriage', 4], ['husband', 3], ['wife', 3], ['custody', 5],
+      ['child custody', 5], ['alimony', 5], ['maintenance', 5], ['125 crpc', 5],
+      ['mutual consent', 4], ['matrimonial', 5], ['inheritance', 4], ['ancestral property', 4],
+      ['will', 3], ['probate', 4], ['succession', 5], ['adoption', 4], ['guardianship', 4],
+      ['restitution of conjugal', 5], ['separation', 3],
+    ],
+    laws: ['Hindu Marriage Act, 1955', 'Hindu Succession Act, 1956', 'Special Marriage Act, 1954', 'BNSS Sec 144 (Maintenance)', 'Family Courts Act, 1984'],
+    laymanSummary: 'Your matter belongs to Family & Personal Law, covering marriage, divorce, maintenance/alimony, child custody, adoption, and ancestral or intestate inheritance.',
+    planOfAction: [
+      'Collect marriage certificate, birth certificates of children, income/bank proofs, and any relevant communication.',
+      'Explore Family Court mediation/counselling for an amicable settlement (such as mutual consent divorce) if safe and feasible.',
+      'File an appropriate petition before the Family Court (for divorce, Sec 144 BNSS maintenance, or child custody) through a family law advocate.',
+    ],
+    documents: ['Marriage certificate & wedding photos', 'Income / salary / asset affidavit', 'Children birth certificates', 'Property / succession records (if inheritance)'],
+  },
+  {
+    slug: 'womens-rights',
+    keywords: [
+      ['domestic violence', 5], ['dowry', 5], ['498a', 5], ['posh', 5], ['sexual harassment', 5],
+      ['workplace harassment', 5], ['internal committee', 4], ['maternity', 4],
+      ['stalking', 4], ['molestation', 5], ['cruelty', 4], ['stridhan', 5],
+    ],
+    laws: ['Protection of Women from Domestic Violence Act, 2005', 'POSH Act, 2013', 'BNS Sec 85 / IPC 498A', 'Dowry Prohibition Act, 1961'],
+    laymanSummary: 'Your issue involves Women’s Rights & Gender Justice. Indian law provides strong civil protection orders (residence, monetary relief, protection) under the Domestic Violence Act 2005 and workplace redressal under the POSH Act 2013.',
+    planOfAction: [
+      'Ensure immediate personal safety; call 181 (Women Helpline) or 112 in emergencies.',
+      'For domestic abuse, approach the Protection Officer or Magistrate under the DV Act 2005 for immediate protection, residence, and monetary relief.',
+      'For workplace harassment, file a written complaint with your organization’s Internal Committee (IC) within 3 months under the POSH Act 2013.',
+    ],
+    documents: ['Written incident timeline', 'Medical reports / photos / messages', 'List of Stridhan / marriage proof', 'Employment ID (for POSH complaints)'],
+  },
+  {
+    slug: 'property-law',
+    keywords: [
+      ['property', 4], ['land', 4], ['flat', 4], ['builder', 5], ['rera', 5],
+      ['possession', 4], ['sale deed', 5], ['registry', 4], ['mutation', 4],
+      ['encroachment', 5], ['illegal occupation', 5], ['title', 3], ['plot', 3],
+      ['real estate', 5], ['homebuyer', 5], ['partition', 4], ['easement', 4],
+    ],
+    laws: ['Transfer of Property Act, 1882', 'RERA Act, 2016', 'Registration Act, 1908', 'Specific Relief Act, 1963'],
+    laymanSummary: 'Your issue falls under Property, Land & Real Estate Law. Whether it is a delayed flat by a builder (RERA) or an ownership/encroachment dispute, statutory civil and regulatory remedies are available.',
+    planOfAction: [
+      'Verify and collect all title documents (Sale Deed, Agreement for Sale, Allotment Letter, EC, Mutation/7-12 extract).',
+      'For builder delays or defects, file a complaint before your State RERA Authority seeking possession with interest or refund under RERA Sec 18.',
+      'For title or encroachment disputes, send a legal notice and file a civil suit for injunction/declaration/possession.',
+    ],
+    documents: ['Registered Sale Deed / Builder-Buyer Agreement', 'Payment receipts & bank statements', 'Encumbrance Certificate (EC)', 'Site photos / survey map'],
+  },
+];

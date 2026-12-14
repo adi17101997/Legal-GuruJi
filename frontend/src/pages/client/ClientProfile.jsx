@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
-import { User, Mail, Phone, MapPin, CheckCircle2, Save } from 'lucide-react';
+import { CheckCircle2, Save } from 'lucide-react';
 import { updateProfileRequest, clearAuthMessages } from '../../store/slices/authSlice';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import Card from '../../components/common/Card';
@@ -27,24 +27,16 @@ const ClientProfile = () => {
     dispatch(clearAuthMessages());
   }, [dispatch]);
 
-  const handleUpdate = (values) => {
-    dispatch(updateProfileRequest(values));
-  };
-
   return (
     <DashboardLayout title="My Client Profile">
       <div className="max-w-3xl space-y-6">
         {successMessage && (
           <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-            {successMessage}
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" /> {successMessage}
           </div>
         )}
-
         {error && (
-          <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 font-semibold">
-            {error}
-          </div>
+          <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 font-semibold">{error}</div>
         )}
 
         <Card className="p-6 sm:p-10 space-y-6">
@@ -75,94 +67,27 @@ const ClientProfile = () => {
             }}
             enableReinitialize
             validationSchema={profileSchema}
-            onSubmit={handleUpdate}
+            onSubmit={(values) => dispatch(updateProfileRequest(values))}
           >
             {({ errors, touched, getFieldProps }) => (
               <Form className="space-y-4">
-                <FormField
-                  label="Full Name"
-                  name="full_name"
-                  {...getFieldProps('full_name')}
-                  error={errors.full_name}
-                  touched={touched.full_name}
-                  required
-                />
-
+                <FormField label="Full Name" name="full_name" {...getFieldProps('full_name')} error={errors.full_name} touched={touched.full_name} required />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      Email Address (Permanent):
-                    </label>
-                    <input
-                      type="text"
-                      disabled
-                      value={user?.email || ''}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-100 text-xs text-slate-500 cursor-not-allowed"
-                    />
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">Email Address (Permanent):</label>
+                    <input type="text" disabled value={user?.email || ''} className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-100 text-xs text-slate-500 cursor-not-allowed" />
                   </div>
-
-                  <FormField
-                    label="Phone Number"
-                    name="phone"
-                    {...getFieldProps('phone')}
-                    error={errors.phone}
-                    touched={touched.phone}
-                  />
+                  <FormField label="Phone Number" name="phone" {...getFieldProps('phone')} error={errors.phone} touched={touched.phone} />
                 </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <FormField
-                    label="City"
-                    name="city"
-                    {...getFieldProps('city')}
-                    error={errors.city}
-                    touched={touched.city}
-                  />
-
-                  <FormField
-                    label="State"
-                    name="state"
-                    {...getFieldProps('state')}
-                    error={errors.state}
-                    touched={touched.state}
-                  />
-
-                  <FormField
-                    label="Pincode"
-                    name="pincode"
-                    {...getFieldProps('pincode')}
-                    error={errors.pincode}
-                    touched={touched.pincode}
-                  />
+                  <FormField label="City" name="city" {...getFieldProps('city')} error={errors.city} touched={touched.city} />
+                  <FormField label="State" name="state" {...getFieldProps('state')} error={errors.state} touched={touched.state} />
+                  <FormField label="Pincode" name="pincode" {...getFieldProps('pincode')} error={errors.pincode} touched={touched.pincode} />
                 </div>
-
-                <FormField
-                  label="Residential / Office Address"
-                  name="address"
-                  as="textarea"
-                  rows={2}
-                  {...getFieldProps('address')}
-                  error={errors.address}
-                  touched={touched.address}
-                />
-
-                <FormField
-                  label="Emergency Contact Number"
-                  name="emergency_contact"
-                  placeholder="+91 9876543210"
-                  {...getFieldProps('emergency_contact')}
-                  error={errors.emergency_contact}
-                  touched={touched.emergency_contact}
-                />
-
+                <FormField label="Residential / Office Address" name="address" as="textarea" rows={2} {...getFieldProps('address')} error={errors.address} touched={touched.address} />
+                <FormField label="Emergency Contact Number" name="emergency_contact" placeholder="+91 9876543210" {...getFieldProps('emergency_contact')} error={errors.emergency_contact} touched={touched.emergency_contact} />
                 <div className="pt-4 border-t border-slate-100">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={loading}
-                    className="font-bold"
-                  >
+                  <Button type="submit" variant="primary" size="md" isLoading={loading} className="font-bold">
                     <Save className="w-4 h-4 mr-1.5" /> Save Profile Changes
                   </Button>
                 </div>

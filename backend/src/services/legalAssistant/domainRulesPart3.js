@@ -1,0 +1,98 @@
+module.exports = [
+  {
+    slug: 'insolvency-law',
+    keywords: ['ibc', 'insolvency', 'bankruptcy', 'cirp', 'nclt', 'liquidation', 'moratorium', 'operational creditor'].map((w) => [w, 5]),
+    laws: ['Insolvency and Bankruptcy Code, 2016 (IBC)'],
+    laymanSummary: 'Your matter relates to Insolvency & Bankruptcy (IBC), allowing financial or operational creditors (with ₹1 crore+ default threshold) to initiate CIRP before NCLT.',
+    planOfAction: [
+      'Verify the default threshold (₹1 crore under IBC Sec 4) and debt documentation.',
+      'For operational creditors, serve a mandatory Section 8 Demand Notice giving 10 days to pay or show pre-existing dispute.',
+      'File a Section 7 or Section 9 application before the NCLT.',
+    ],
+    documents: ['Invoices & Ledger', 'Sec 8 Demand Notice & proof of delivery', 'Default record (NeSL)'],
+  },
+  {
+    slug: 'taxation-law',
+    keywords: [['income tax', 5], ['gst', 5], ['tds', 5], ['tax notice', 5], ['itr', 4], ['148', 4], ['customs', 4], ['itat', 5], ['cgst', 5], ['itc', 4]],
+    laws: ['Income-tax Act, 1961', 'Central Goods and Services Tax (CGST) Act, 2017', 'Customs Act, 1962'],
+    laymanSummary: 'Your issue belongs to Taxation Law (Direct/Indirect). Never ignore a tax notice—statutory deadlines apply for filing replies and appeals.',
+    planOfAction: [
+      'Download the complete notice and DIN from the Income Tax / GST portal and note the response deadline.',
+      'Reconcile 26AS / AIS / GSTR-2B records with your books of account.',
+      'File a reasoned reply or appeal (CIT(A)/GSTAT/ITAT) through a tax advocate or CA.',
+    ],
+    documents: ['Tax Notice with DIN', 'ITR / GSTR filings & 26AS/AIS', 'Bank statements & invoices'],
+  },
+  {
+    slug: 'arbitration-law',
+    keywords: [['arbitration', 5], ['arbitrator', 5], ['mediation', 5], ['lok adalat', 5], ['adr', 4], ['section 11', 4], ['section 34', 4], ['award', 3]],
+    laws: ['Arbitration and Conciliation Act, 1996', 'Mediation Act, 2023', 'Legal Services Authorities Act, 1987'],
+    laymanSummary: 'Your issue involves Arbitration & Alternative Dispute Resolution (ADR), offering faster private settlement outside traditional courts.',
+    planOfAction: [
+      'Check the arbitration clause in your agreement (seat, venue, and appointment procedure).',
+      'Issue a Section 21 Notice invoking arbitration to stop limitation.',
+      'If the other side fails to appoint an arbitrator, apply to the High Court under Section 11.',
+    ],
+    documents: ['Contract containing Arbitration Clause', 'Sec 21 Invocation Notice', 'Claim & quantification sheet'],
+  },
+  {
+    slug: 'environmental-law',
+    keywords: [['pollution', 5], ['ngt', 5], ['environment', 5], ['forest', 4], ['tree cutting', 5], ['noise', 4], ['industrial waste', 5], ['water pollution', 5], ['air pollution', 5], ['eia', 4], ['green tribunal', 5]],
+    laws: ['Environment (Protection) Act, 1986', 'National Green Tribunal Act, 2010', 'Water Act, 1974', 'Air Act, 1981'],
+    laymanSummary: 'Your issue falls under Environmental & Forest Law. Citizens can seek immediate action from State Pollution Control Boards or file petitions before the National Green Tribunal (NGT).',
+    planOfAction: [
+      'Document the pollution/violation with dated photos, videos, and location details.',
+      'File a formal complaint with the State Pollution Control Board (SPCB) and Municipal Commissioner.',
+      'If unaddressed, file an Original Application before the National Green Tribunal (NGT) under Sec 14/15.',
+    ],
+    documents: ['Geo-tagged photos/videos', 'Complaint to SPCB/CPCB', 'Lab/AQI/water test reports if any'],
+  },
+  {
+    slug: 'motor-vehicle-law',
+    keywords: [['accident', 5], ['challan', 5], ['traffic', 5], ['mact', 5], ['car', 3], ['bike', 3], ['driving licence', 4], ['hit and run', 5], ['vehicle', 4]],
+    laws: ['Motor Vehicles Act, 1988 (2019 Amendment)'],
+    laymanSummary: 'Your issue relates to Motor Vehicle & Traffic Law. Road accident victims or families can claim statutory compensation before the Motor Accident Claims Tribunal (MACT).',
+    planOfAction: [
+      'Ensure FIR / DAR (Detailed Accident Report) is recorded at the police station and obtain medical bills/MLC.',
+      'Notify the vehicle insurer immediately.',
+      'File a claim petition before MACT for injury, disability, or loss of dependency compensation.',
+    ],
+    documents: ['FIR / Police DAR', 'RC, Driving Licence & Insurance Policy', 'Hospital bills & discharge summary'],
+  },
+  {
+    slug: 'rti-transparency',
+    keywords: [['rti', 5], ['right to information', 5], ['pio', 5], ['public information', 5], ['whistleblower', 4], ['government record', 4], ['cic', 4]],
+    laws: ['Right to Information Act, 2005', 'Whistle Blowers Protection Act, 2014'],
+    laymanSummary: 'Your query falls under Information & Transparency Law (RTI). Any Indian citizen can demand official records from public authorities for ₹10, with a 30-day statutory reply deadline.',
+    planOfAction: [
+      'Draft specific, factual queries asking for documents, file notings, or inspection (avoid "why" questions).',
+      'Submit online at rtionline.gov.in (or State RTI portal) with ₹10 fee.',
+      'If no reply within 30 days (48 hrs for life/liberty), file First Appeal, followed by Second Appeal to CIC/SIC.',
+    ],
+    documents: ['Drafted RTI questions', '₹10 fee receipt', 'First Appeal copy if delayed'],
+  },
+  {
+    slug: 'human-rights',
+    keywords: [['human rights', 5], ['pocso', 5], ['child abuse', 5], ['senior citizen', 5], ['old parents', 5], ['disability', 5], ['sc/st', 5], ['atrocities', 5], ['transgender', 5], ['nhrc', 5], ['untouchability', 5]],
+    laws: ['Protection of Human Rights Act, 1993', 'POCSO Act, 2012', 'Senior Citizens Act, 2007', 'RPwD Act, 2016'],
+    laymanSummary: 'Your issue involves Human Rights & Social Welfare protections. Dedicated statutory tribunals (Maintenance Tribunal for senior citizens, Special Courts for POCSO/SC-ST, NHRC/SHRC) provide fast-track relief.',
+    planOfAction: [
+      'For child abuse (POCSO), immediately dial 1098 (Childline) / 112 and report to the Special Juvenile Police Unit.',
+      'For senior citizens neglected by children, file a maintenance/property revocation application before the SDM Maintenance Tribunal.',
+      'For human rights violations by public officials, file a complaint with NHRC / State HRC.',
+    ],
+    documents: ['Identity & age/relationship proof', 'Written statement of violation', 'Medical / witness records'],
+  },
+  {
+    slug: 'medical-law',
+    keywords: [['medical negligence', 5], ['doctor', 4], ['hospital', 4], ['wrong treatment', 5], ['mental health', 4], ['nmc', 4], ['clinical', 3]],
+    laws: ['National Medical Commission Act, 2019', 'Consumer Protection Act, 2019', 'Mental Healthcare Act, 2017'],
+    laymanSummary: 'Your issue involves Medical & Healthcare Law. Patients can seek compensation for medical negligence before Consumer Commissions and file disciplinary complaints before the State Medical Council / NMC.',
+    planOfAction: [
+      'Demand complete certified copies of your indoor case papers, prescriptions, and diagnostic reports (hospitals must provide them within 72 hours).',
+      'Obtain an independent medical opinion if alleging negligence.',
+      'File a complaint before the State Medical Council and/or Consumer Commission.',
+    ],
+    documents: ['Complete hospital records & discharge summary', 'Bills & prescriptions', 'Diagnostic reports'],
+  },
+];

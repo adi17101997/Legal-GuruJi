@@ -1,0 +1,86 @@
+module.exports = [
+  {
+    slug: 'rent-tenancy-law',
+    keywords: [['tenant', 5], ['landlord', 5], ['rent', 4], ['eviction', 5], ['security deposit', 5], ['lease', 4], ['leave and license', 5], ['pg', 3], ['house owner', 4], ['vacate', 4]],
+    laws: ['Model Tenancy Act, 2021', 'State Rent Control Acts (Maharashtra/Delhi/etc.)', 'Transfer of Property Act, 1882 Sec 106'],
+    laymanSummary: 'Your issue belongs to Rent & Tenancy Law. Landlords cannot forcefully evict tenants without due process, and tenants are entitled to timely refund of security deposits after lawful deductions.',
+    planOfAction: [
+      'Review your registered Rent / Leave & License Agreement for notice period and deposit refund clauses.',
+      'Communicate in writing (email/WhatsApp) and send a formal Legal Notice demanding deposit refund or lawful eviction.',
+      'File a petition before the Rent Authority / Rent Controller / Small Causes Court if unresolved.',
+    ],
+    documents: ['Rent / Lease Agreement', 'Rent & security deposit payment receipts', 'Handover/inspection photos', 'Written notice/messages'],
+  },
+  {
+    slug: 'cyber-law',
+    keywords: [['cyber', 5], ['hacked', 5], ['upi', 4], ['otp', 4], ['online fraud', 5], ['phishing', 5], ['scam', 4], ['data breach', 5], ['dpdp', 5], ['blackmail', 4], ['morphed', 5], ['social media', 3], ['instagram', 3], ['whatsapp hack', 5], ['identity theft', 5], ['bank fraud', 4]],
+    laws: ['Information Technology Act, 2000 (Sec 66C, 66D, 66E)', 'Digital Personal Data Protection (DPDP) Act, 2023', 'BNS Sec 318'],
+    laymanSummary: 'Your problem falls under Cyber & Technology Law. Immediate reporting within the "golden hour" is critical so banks and cyber police can freeze fraudulent fund transfers.',
+    planOfAction: [
+      'Call the National Cyber Crime Helpline 1930 immediately and file a complaint at cybercrime.gov.in.',
+      'Inform your bank’s fraud desk in writing to freeze disputed transactions and preserve zero-liability protection.',
+      'Preserve screenshots, URLs, transaction IDs, and headers with a BSA Sec 63 electronic evidence certificate.',
+    ],
+    documents: ['Transaction IDs & bank statements', 'Screenshots of chats/URLs/profiles', 'Cybercrime.gov.in acknowledgement', 'BSA Sec 63 certificate'],
+  },
+  {
+    slug: 'consumer-law',
+    keywords: [['consumer', 5], ['defective', 5], ['refund', 4], ['warranty', 4], ['ecommerce', 4], ['amazon', 3], ['flipkart', 3], ['deficiency in service', 5], ['edaakhil', 5], ['insurance claim rejected', 4], ['flight cancelled', 3], ['overcharged', 4]],
+    laws: ['Consumer Protection Act, 2019', 'Consumer Protection (E-Commerce) Rules, 2020'],
+    laymanSummary: 'Your issue belongs to Consumer Protection Law. As a consumer, you can seek replacement, refund, compensation for mental agony, and litigation costs online via e-Daakhil / e-Jagriti.',
+    planOfAction: [
+      'Send a written grievance to the company’s Grievance Officer / Customer Care and keep the ticket number.',
+      'Register a grievance on the National Consumer Helpline (1915 / consumerhelpline.gov.in).',
+      'If unresolved, send a legal notice and file a consumer complaint online via e-Daakhil before the District/State/National Commission (within 2 years).',
+    ],
+    documents: ['Tax invoice / bill', 'Warranty card / service terms', 'Emails / complaint tickets', 'Photos/video of defect'],
+  },
+  {
+    slug: 'banking-law',
+    keywords: [['cheque bounce', 5], ['138', 5], ['dishonour', 5], ['bank', 3], ['loan', 4], ['sarfaesi', 5], ['emi', 4], ['recovery agent', 5], ['harassment by recovery', 5], ['npa', 4], ['drt', 4], ['credit card', 3], ['cibil', 3]],
+    laws: ['Negotiable Instruments Act, 1881 (Sec 138)', 'SARFAESI Act, 2002', 'RBI Fair Practices Code'],
+    laymanSummary: 'Your matter falls under Banking & Financial Law. For cheque bounce, strict statutory timelines apply (30-day notice after bank return memo). Recovery agents cannot harass or threaten borrowers.',
+    planOfAction: [
+      'For cheque bounce: obtain the Bank Return Memo and send a statutory Sec 138 Legal Notice within 30 days.',
+      'Wait 15 days for payment; if unpaid, file a Magistrate complaint within the next 30 days.',
+      'For loan recovery harassment or SARFAESI notices, complain to the RBI Ombudsman and consult a banking advocate for DRT remedies (Sec 17).',
+    ],
+    documents: ['Dishonoured cheque & Bank Return Memo', 'Loan agreement / statements', 'Legal notices received/sent', 'Call/harassment recordings'],
+  },
+  {
+    slug: 'labour-law',
+    keywords: [['salary', 5], ['fired', 5], ['terminated', 5], ['employer', 4], ['employee', 4], ['gratuity', 5], ['pf', 4], ['epf', 5], ['notice period', 4], ['layoff', 4], ['wages', 5], ['unpaid dues', 5], ['hr', 3], ['workplace', 3], ['offer letter', 3]],
+    laws: ['Code on Wages, 2019', 'Industrial Relations Code, 2020', 'Code on Social Security, 2020', 'Payment of Gratuity Act, 1972'],
+    laymanSummary: 'Your issue falls under Labour & Employment Law. Employees are legally entitled to earned wages, statutory PF/Gratuity, and protection against wrongful termination without due notice.',
+    planOfAction: [
+      'Collect your Appointment Letter, payslips, relieving/termination email, and attendance records.',
+      'Send a formal written demand / Legal Notice to HR and management for unpaid salary, F&F settlement, or gratuity.',
+      'File a claim before the Labour Commissioner (SAMADHAN portal) or Industrial Tribunal / Civil Court.',
+    ],
+    documents: ['Offer / Appointment Letter', 'Last 6 months payslips & bank statements', 'Termination / resignation emails', 'EPF UAN statement'],
+  },
+  {
+    slug: 'contract-law',
+    keywords: [['contract', 5], ['agreement', 4], ['breach', 5], ['mou', 4], ['nda', 4], ['partnership', 4], ['vendor', 3], ['payment stuck', 4], ['invoice', 4], ['damages', 3], ['specific performance', 4], ['llp', 3]],
+    laws: ['Indian Contract Act, 1872 (Sec 73–74)', 'Specific Relief Act, 1963', 'Indian Partnership Act, 1932'],
+    laymanSummary: 'Your issue relates to Contract & Commercial Law. When a party breaches a written or oral agreement, you can claim compensation for losses or seek specific performance.',
+    planOfAction: [
+      'Review the signed agreement/MoU for dispute resolution, arbitration, and jurisdiction clauses.',
+      'Compile invoices, delivery proofs, and written reminders showing breach.',
+      'Send a formal Legal Notice (or invoke pre-institution mediation under Commercial Courts Act Sec 12A) before filing suit/arbitration.',
+    ],
+    documents: ['Signed Contract / MoU / Purchase Order', 'Invoices & delivery proofs', 'Email/WhatsApp acknowledgement of dues'],
+  },
+  {
+    slug: 'corporate-law',
+    keywords: [['company', 4], ['director', 4], ['shareholder', 5], ['nclt', 4], ['oppression', 5], ['mismanagement', 5], ['startup', 3], ['equity', 4], ['board', 3], ['sebi', 4]],
+    laws: ['Companies Act, 2013', 'SEBI Act, 1992', 'LLP Act, 2008'],
+    laymanSummary: 'Your issue falls under Company & Corporate Law, governing shareholder rights, director duties, board disputes, and NCLT remedies.',
+    planOfAction: [
+      'Obtain MOA, AOA, SHA (Shareholders Agreement), and MCA Master Data / Form filings.',
+      'Serve a formal notice for board/shareholder resolution or inspection of statutory registers.',
+      'Consult a corporate/NCLT advocate for oppression & mismanagement petitions (Sec 241–242) or contractual remedies.',
+    ],
+    documents: ['MOA, AOA & Shareholders Agreement', 'MCA filings (DIR-12, PAS-3, etc.)', 'Board meeting minutes & notices'],
+  },
+];
