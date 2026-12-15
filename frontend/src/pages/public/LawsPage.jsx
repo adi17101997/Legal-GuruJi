@@ -103,6 +103,7 @@ const LawsPage = () => {
           setSelectedLetter={setSelectedLetter}
           categories={safeCategories}
           resetPage={() => setPage(0)}
+          onReset={resetFilters}
         />
 
         <div>

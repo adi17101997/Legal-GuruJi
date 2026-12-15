@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search } from 'lucide-react';
+import { Search, RotateCcw } from 'lucide-react';
 
 const DOMAIN_TABS = [
   { id: 'ALL', label: 'All Statutory Acts' },
@@ -26,6 +26,7 @@ const LawFiltersBar = ({
   setSelectedLetter,
   categories,
   resetPage,
+  onReset,
 }) => (
   <>
     <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl">
@@ -91,28 +92,39 @@ const LawFiltersBar = ({
         </select>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 pt-2 border-t border-slate-800">
-        <button
-          type="button"
-          onClick={() => { setSelectedLetter(''); resetPage(); }}
-          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-            selectedLetter === '' ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
-          }`}
-        >
-          ALL
-        </button>
-        {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => (
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <div className="flex items-center gap-1 overflow-x-auto min-w-0 pb-0.5 sm:pb-0">
           <button
-            key={ch}
             type="button"
-            onClick={() => { setSelectedLetter(ch); resetPage(); }}
-            className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition ${
-              selectedLetter === ch ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+            onClick={() => { setSelectedLetter(''); resetPage(); }}
+            className={`px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition shrink-0 ${
+              selectedLetter === '' ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
-            {ch}
+            ALL
           </button>
-        ))}
+          {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => (
+            <button
+              key={ch}
+              type="button"
+              onClick={() => { setSelectedLetter(ch); resetPage(); }}
+              className={`px-1.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono font-bold transition shrink-0 ${
+                selectedLetter === ch ? 'bg-amber-500 text-slate-950' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+              }`}
+            >
+              {ch}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap bg-slate-950 text-amber-400 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 transition-colors cursor-pointer shrink-0"
+        >
+          <RotateCcw className="w-3 h-3 shrink-0" />
+          <span>Reset</span>
+        </button>
       </div>
     </div>
   </>
