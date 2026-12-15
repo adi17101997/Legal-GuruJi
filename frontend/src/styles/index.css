@@ -111,6 +111,28 @@
     @apply font-semibold tracking-tight;
   }
 
+  p,
+  blockquote,
+  .prose {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .text-center > p,
+  p.text-center {
+    text-align: center;
+  }
+
+  .text-right > p,
+  p.text-right {
+    text-align: right;
+  }
+
+  .text-left > p,
+  p.text-left {
+    text-align: left;
+  }
+
   /* Universal Input Clarity & High-Contrast Typography */
   input,
   textarea,

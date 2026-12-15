@@ -28,7 +28,7 @@ const SectionReaderTab = ({ section, language, displayText }) => {
             <span className="text-[11px] text-amber-400 font-mono">Hindi translation pending — showing English text</span>
           )}
         </div>
-        <div className="p-6 rounded-2xl bg-slate-950 font-serif text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line border border-slate-850">
+        <div className="p-6 rounded-2xl bg-slate-950 font-serif text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line text-justify border border-slate-850">
           {displayText}
         </div>
 
@@ -37,7 +37,7 @@ const SectionReaderTab = ({ section, language, displayText }) => {
             <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400">Provisos &amp; Exceptions</h4>
             <ul className="space-y-2">
               {provisos.map((p, idx) => (
-                <li key={idx} className="text-sm text-slate-300 bg-slate-950/70 p-3 rounded-xl border border-slate-800">{p}</li>
+                <li key={idx} className="text-sm text-slate-300 bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-justify">{p}</li>
               ))}
             </ul>
           </div>
@@ -48,7 +48,7 @@ const SectionReaderTab = ({ section, language, displayText }) => {
             <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400">Statutory Explanations</h4>
             <ul className="space-y-2">
               {explanations.map((ex, idx) => (
-                <li key={idx} className="text-sm text-slate-300 bg-slate-950/70 p-3 rounded-xl border border-slate-800">{ex}</li>
+                <li key={idx} className="text-sm text-slate-300 bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-justify">{ex}</li>
               ))}
             </ul>
           </div>
@@ -59,7 +59,7 @@ const SectionReaderTab = ({ section, language, displayText }) => {
             <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-400">Illustrations</h4>
             <ul className="space-y-2">
               {illustrations.map((il, idx) => (
-                <li key={idx} className="text-sm text-slate-300 italic bg-emerald-950/20 p-3 rounded-xl border border-emerald-500/20">{il}</li>
+                <li key={idx} className="text-sm text-slate-300 italic bg-emerald-950/20 p-3 rounded-xl border border-emerald-500/20 text-justify">{il}</li>
               ))}
             </ul>
           </div>

@@ -38,7 +38,7 @@ const FounderPillars = ({ founder }) => {
               <Icon className="w-6 h-6" />
             </div>
             <h4 className="text-lg sm:text-xl font-bold text-white font-serif">{title}</h4>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">{body}</p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line text-left">{body}</p>
           </div>
           <div className={`pt-3 border-t border-slate-800 text-[11px] font-mono font-semibold ${footColor}`}>{foot}</div>
         </div>

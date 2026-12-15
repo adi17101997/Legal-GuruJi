@@ -11,7 +11,7 @@ const SectionModalBody = ({ activeTab, section, law }) => (
             Official Statutory Language &amp; Bare Act Provision
           </h3>
         </div>
-        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 font-serif text-sm sm:text-base leading-relaxed whitespace-pre-line text-slate-100 shadow-inner">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 font-serif text-sm sm:text-base leading-relaxed whitespace-pre-line text-slate-100 shadow-inner text-justify">
           {section.statutory_text ? (
             section.statutory_text
           ) : (
@@ -36,7 +36,7 @@ const SectionModalBody = ({ activeTab, section, law }) => (
             Plain-Language Layman Explanation
           </h3>
         </div>
-        <div className="p-5 rounded-2xl bg-slate-950/70 border border-amber-500/20 text-xs sm:text-sm leading-relaxed text-slate-300">
+        <div className="p-5 rounded-2xl bg-slate-950/70 border border-amber-500/20 text-xs sm:text-sm leading-relaxed text-slate-300 text-justify">
           {section.layman_explanation}
         </div>
       </div>
@@ -50,7 +50,7 @@ const SectionModalBody = ({ activeTab, section, law }) => (
             Practical Scenarios &amp; Real-World Application
           </h3>
         </div>
-        <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-300 italic leading-relaxed">
+        <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-300 italic leading-relaxed text-justify">
           {section.practical_examples}
         </div>
       </div>

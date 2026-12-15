@@ -21,7 +21,7 @@ const DecodedSectionCard = ({ sec, copiedId, onCopy, onOpenModal }) => (
       <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition-colors font-serif">{sec.title}</h3>
       <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed">{sec.layman_explanation || sec.statutory_text}</p>
       {sec.practical_examples && (
-        <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 italic">
+        <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 italic text-justify">
           <strong>Example:</strong> {sec.practical_examples}
         </div>
       )}

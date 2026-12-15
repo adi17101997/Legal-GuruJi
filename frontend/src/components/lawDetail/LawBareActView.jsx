@@ -42,7 +42,7 @@ const SectionRow = ({ sec, lawId, copiedId, expanded, onCopy, onOpenModal, onTog
       </div>
     </div>
 
-    <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800/80 text-sm sm:text-base text-slate-200 font-serif leading-relaxed whitespace-pre-line print:bg-white print:border-none print:text-black print:p-0">
+    <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800/80 text-sm sm:text-base text-slate-200 font-serif leading-relaxed whitespace-pre-line text-justify print:bg-white print:border-none print:text-black print:p-0">
       {sec.statutory_text}
     </div>
 
