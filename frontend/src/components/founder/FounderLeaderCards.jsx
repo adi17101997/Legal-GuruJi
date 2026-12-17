@@ -3,7 +3,7 @@ import { Building, Linkedin, ExternalLink, Sparkles, Info } from 'lucide-react';
 import LeaderDetailsModal from './LeaderDetailsModal';
 
 const ADITYA_HEADLINE =
-  'SDE | Ex-Intern @ National Informatics Centre (NIC) | Full-Stack Developer | Filmmaker, Certified Editor & Theatre Artist | Visual Storyteller';
+  'Software Engineer | Ex-Intern @ National Informatics Centre (NIC) | Full-Stack Developer | Filmmaker, Certified Editor & Theatre Artist | Visual Storyteller';
 
 const FounderLeaderCards = ({ founder }) => {
   const [selectedLeader, setSelectedLeader] = useState(null);
@@ -59,16 +59,14 @@ const FounderLeaderCards = ({ founder }) => {
           return (
             <div
               key={leader.name}
-              className={`p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between transition-all duration-300 ${
-                isAmber ? 'border-amber-500/30 hover:border-amber-500/60' : 'border-slate-800 hover:border-sky-500/50'
-              }`}
+              className={`p-6 sm:p-8 md:p-10 rounded-3xl bg-slate-900/90 border shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col justify-between transition-all duration-300 ${isAmber ? 'border-amber-500/30 hover:border-amber-500/60' : 'border-slate-800 hover:border-sky-500/50'
+                }`}
             >
               <div className={`absolute top-0 right-0 w-72 h-72 rounded-full blur-3xl pointer-events-none ${isAmber ? 'bg-amber-500/10' : 'bg-sky-500/10'}`} />
               <div className="space-y-6 relative z-10">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border uppercase tracking-wide ${
-                    isAmber ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-                  }`}>
+                  <span className={`px-3 py-1 rounded-full text-xs font-bold border uppercase tracking-wide ${isAmber ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                    }`}>
                     {leader.badge}
                   </span>
                   <span className={`text-xs font-mono font-bold flex items-center gap-1.5 ${isAmber ? 'text-amber-400/90' : 'text-sky-400'}`}>
@@ -77,9 +75,8 @@ const FounderLeaderCards = ({ founder }) => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
-                  <div className={`w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-slate-950 font-serif text-3xl sm:text-4xl font-black shrink-0 shadow-2xl overflow-hidden border-2 ${
-                    isAmber ? 'bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-300 border-amber-300/60' : 'bg-gradient-to-tr from-sky-600 via-indigo-500 to-amber-400 border-sky-400/50'
-                  }`}>
+                  <div className={`w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center text-slate-950 font-serif text-3xl sm:text-4xl font-black shrink-0 shadow-2xl overflow-hidden border-2 ${isAmber ? 'bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-300 border-amber-300/60' : 'bg-gradient-to-tr from-sky-600 via-indigo-500 to-amber-400 border-sky-400/50'
+                    }`}>
                     {leader.imageUrl ? (
                       <img src={leader.imageUrl} alt={leader.name} className={leader.imageClassName || 'w-full h-full object-cover'} onError={leader.onImageError} />
                     ) : (
@@ -99,22 +96,20 @@ const FounderLeaderCards = ({ founder }) => {
                   href={leader.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold transition-colors cursor-pointer ${
-                    isAmber
-                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500 hover:text-slate-950'
-                      : 'bg-sky-500/15 text-sky-300 border-sky-500/30 hover:bg-sky-500 hover:text-slate-950'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold transition-colors cursor-pointer ${isAmber
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500 hover:text-slate-950'
+                    : 'bg-sky-500/15 text-sky-300 border-sky-500/30 hover:bg-sky-500 hover:text-slate-950'
+                    }`}
                 >
                   <Linkedin className="w-3.5 h-3.5" /><span>View LinkedIn</span><ExternalLink className="w-3 h-3" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setSelectedLeader(leader)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border font-bold transition-colors cursor-pointer ${
-                    isAmber
-                      ? 'border-amber-500/40 text-amber-300 hover:bg-amber-500 hover:text-slate-950'
-                      : 'border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-slate-950'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border font-bold transition-colors cursor-pointer ${isAmber
+                    ? 'border-amber-500/40 text-amber-300 hover:bg-amber-500 hover:text-slate-950'
+                    : 'border-sky-500/40 text-sky-300 hover:bg-sky-500 hover:text-slate-950'
+                    }`}
                 >
                   <Info className="w-3.5 h-3.5" /><span>Details</span>
                 </button>
