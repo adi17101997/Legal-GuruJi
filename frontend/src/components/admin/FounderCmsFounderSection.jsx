@@ -18,7 +18,6 @@ const FounderCmsFounderSection = ({ formik, founder }) => (
       </div>
       <div className="space-y-0.5">
         <h4 className="text-sm font-bold text-slate-900 dark:text-white">Profile Avatar &amp; Bio Sync</h4>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Dynamic credentials served via `/api/v1/founder` to `/founder` and Homepage leadership spotlight.</p>
       </div>
     </div>
 

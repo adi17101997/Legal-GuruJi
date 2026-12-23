@@ -25,18 +25,18 @@ const StatutoryExplorer = ({ laws }) => {
   return (
     <section className="py-16 border-b border-slate-850">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col items-start gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">Statutory Reading Engine</span>
             <h2 className="mt-1 text-3xl font-bold tracking-tight text-white font-serif">Major Indian Statutes &amp; Bare Acts</h2>
             <p className="mt-2 text-slate-400 text-sm">Explore laws structured by Parts, Chapters, Sections, and Articles with plain-English layman explanations.</p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl text-xs">
+          <div className="inline-flex flex-nowrap items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl text-xs max-w-full overflow-x-auto">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap shrink-0 ${
                   activeTab === tab.key ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
                 }`}
               >
