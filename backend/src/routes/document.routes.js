@@ -4,6 +4,8 @@ const documentController = require('../controllers/document.controller');
 const upload = require('../middleware/upload.middleware');
 const { authenticate } = require('../middleware/auth.middleware');
 
+router.get('/', authenticate, documentController.list);
+
 /**
  * @openapi
  * /documents/upload:

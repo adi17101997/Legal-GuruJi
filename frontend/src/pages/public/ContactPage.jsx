@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Clock } from 'lucide-react';
 import axiosInstance from '../../services/axiosInstance';
 import Badge from '../../components/common/Badge';
+import BrandName from '../../components/common/BrandName';
 import ContactFormCard from '../../components/contact/ContactFormCard';
 
 const ContactPage = () => {
@@ -26,7 +27,7 @@ const ContactPage = () => {
       <section className="text-white py-12 border-b border-slate-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <Badge variant="warning" size="sm">Platform Helpdesk</Badge>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-serif">Contact LegalGuruji Helpdesk</h1>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white font-serif">Contact <BrandName /> Helpdesk</h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
             Have questions about statutory research, advocate verification, or platform governance? Our desk is here to assist.
           </p>

@@ -1,12 +1,23 @@
 import { takeLatest, put, call } from 'redux-saga/effects';
 import axiosInstance from '../../services/axiosInstance';
 import {
+  fetchDocumentsRequest,
+  fetchDocumentsSuccess,
   uploadDocumentRequest,
   uploadDocumentSuccess,
   deleteDocumentRequest,
   deleteDocumentSuccess,
   documentFailure,
 } from '../slices/documentSlice';
+
+function* handleFetchDocuments() {
+  try {
+    const response = yield call(axiosInstance.get, '/documents');
+    yield put(fetchDocumentsSuccess(response.data || []));
+  } catch (error) {
+    yield put(documentFailure(error.message));
+  }
+}
 
 function* handleUploadDocument(action) {
   try {
@@ -31,6 +42,7 @@ function* handleDeleteDocument(action) {
 }
 
 export default function* documentSaga() {
+  yield takeLatest(fetchDocumentsRequest.type, handleFetchDocuments);
   yield takeLatest(uploadDocumentRequest.type, handleUploadDocument);
   yield takeLatest(deleteDocumentRequest.type, handleDeleteDocument);
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Scale, Mail, MapPin, Heart } from 'lucide-react';
 import { FooterLinkColumns, FooterDisclaimer } from './FooterLinks';
+import BrandName from '../common/BrandName';
 
 const Footer = () => {
   return (
@@ -36,7 +37,7 @@ const Footer = () => {
         <FooterDisclaimer />
 
         <div className="mt-8 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>&copy; {new Date().getFullYear()} LegalGuruji. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} <BrandName />. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Conceptualized with <Heart className="w-3.5 h-3.5 text-amber-500 fill-amber-500" /> by{' '}
             <a

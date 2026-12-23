@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Landmark, ArrowRight } from 'lucide-react';
 import { fetchFounderRequest } from '../../store/slices/founderSlice';
 import Button from '../../components/common/Button';
+import BrandName from '../../components/common/BrandName';
 import FounderLeaderCards from '../../components/founder/FounderLeaderCards';
 import FounderPillars from '../../components/founder/FounderPillars';
 
@@ -25,7 +26,7 @@ const FounderPage = () => {
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.2] font-serif">
             The Leadership Behind <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 bg-clip-text text-transparent">LegalGuruji</span>
+            <BrandName />
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
             Guided by decades of distinguished statutory service with the Government of India and powered by modern software engineering to make Indian legal knowledge freely accessible to every citizen.
@@ -38,7 +39,7 @@ const FounderPage = () => {
           <div className="flex items-center gap-3 text-amber-400">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center"><BookOpen className="w-5 h-5" /></div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold font-serif text-white">The Genesis of LegalGuruji</h3>
+              <h3 className="text-xl sm:text-2xl font-bold font-serif text-white">The Genesis of <BrandName /></h3>
               <p className="text-xs text-slate-400">Democratizing Indian jurisprudence through technology</p>
             </div>
           </div>

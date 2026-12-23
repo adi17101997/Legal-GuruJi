@@ -2,13 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import Badge from '../common/Badge';
+import BrandName from '../common/BrandName';
 
 const LeadershipSpotlight = ({ founder }) => (
   <section className="py-20 bg-slate-950 border-b border-slate-850">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <span className="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">Leadership &amp; Patronage</span>
-        <h2 className="text-3xl font-bold tracking-tight text-white font-serif">The Visionaries Behind LegalGuruji</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-white font-serif">The Visionaries Behind <BrandName /></h2>
         <p className="text-xs text-slate-400">Guided by statutory environmental jurisprudence and engineered for open-access citizen justice.</p>
       </div>
 

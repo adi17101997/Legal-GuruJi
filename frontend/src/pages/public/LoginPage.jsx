@@ -8,6 +8,7 @@ import { loginSchema } from '../../validations/authValidation';
 import { useToast } from '../../context/ToastContext';
 import FormField from '../../components/common/FormField';
 import Button from '../../components/common/Button';
+import BrandName from '../../components/common/BrandName';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import DemoLoginButtons from '../../components/auth/DemoLoginButtons';
@@ -47,7 +48,7 @@ const LoginPage = () => {
             <div className="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mx-auto shadow-md">
               <Scale className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-serif">Sign In to LegalGuruji</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-serif">Sign In to <BrandName /></h1>
             <p className="text-xs text-slate-400">Access your client dashboard, advocate chamber desk, or admin operations.</p>
           </div>
 

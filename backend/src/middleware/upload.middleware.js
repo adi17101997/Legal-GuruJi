@@ -20,13 +20,15 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedExtensions = ['.pdf', '.jpg', '.jpeg', '.png', '.doc', '.docx', '.webp'];
+  const allowedExtensions = ['.pdf', '.jpg', '.jpeg', '.jfif', '.png', '.doc', '.docx', '.webp'];
   const ext = path.extname(file.originalname).toLowerCase();
 
   if (allowedExtensions.includes(ext)) {
     cb(null, true);
   } else {
-    cb(new Error(`Unsupported file type: ${ext}. Only PDF, JPG, PNG, WEBP, DOC, and DOCX are allowed.`));
+    const err = new Error(`Unsupported file type: ${ext}. Only PDF, JPG, JPEG, JFIF, PNG, WEBP, DOC, and DOCX are allowed.`);
+    err.statusCode = 400;
+    cb(err);
   }
 };
 

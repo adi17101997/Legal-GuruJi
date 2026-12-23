@@ -28,6 +28,54 @@ class DocumentService {
     });
   }
 
+  async listDocumentsForUser(user, query = {}) {
+    const where = {};
+    if (query.case_id) where.case_id = query.case_id;
+    if (query.legal_request_id) where.legal_request_id = query.legal_request_id;
+    if (query.document_category) where.document_category = query.document_category;
+
+    const allDocs = await CaseDocument.findAll({
+      where,
+      include: [
+        {
+          model: Case,
+          as: 'case',
+          include: [
+            { model: Client, as: 'client' },
+            { model: Lawyer, as: 'advocate' }
+          ]
+        },
+        {
+          model: LegalRequest,
+          as: 'legalRequest',
+          include: [
+            { model: Client, as: 'client' },
+            { model: Lawyer, as: 'assignedAdvocate' }
+          ]
+        },
+        { model: User, as: 'uploader', attributes: ['id', 'full_name', 'role'] }
+      ],
+      order: [['createdAt', 'DESC']]
+    });
+
+    if (user.role === 'OWNER' || user.role === 'ADMIN') {
+      return allDocs;
+    }
+
+    return allDocs.filter((doc) => {
+      if (doc.uploaded_by_user_id === user.id) return true;
+      if (user.role === 'CLIENT') {
+        const clientUserId = doc.case?.client?.user_id || doc.legalRequest?.client?.user_id;
+        if (clientUserId === user.id) return true;
+      }
+      if (user.role === 'LAWYER') {
+        const lawyerUserId = doc.case?.advocate?.user_id || doc.legalRequest?.assignedAdvocate?.user_id;
+        if (lawyerUserId === user.id) return true;
+      }
+      return false;
+    });
+  }
+
   async getDocumentForUser(documentId, user) {
     const document = await CaseDocument.findByPk(documentId, {
       include: [
@@ -36,7 +84,7 @@ class DocumentService {
           as: 'case',
           include: [
             { model: Client, as: 'client' },
-            { model: Lawyer, as: 'lawyer' }
+            { model: Lawyer, as: 'advocate' }
           ]
         },
         {
@@ -44,7 +92,7 @@ class DocumentService {
           as: 'legalRequest',
           include: [
             { model: Client, as: 'client' },
-            { model: Lawyer, as: 'assignedLawyer' }
+            { model: Lawyer, as: 'assignedAdvocate' }
           ]
         },
         { model: User, as: 'uploader', attributes: ['id', 'full_name', 'role'] }
@@ -72,7 +120,7 @@ class DocumentService {
     }
 
     if (user.role === 'LAWYER') {
-      const lawyerUserId = document.case?.lawyer?.user_id || document.legalRequest?.assignedLawyer?.user_id;
+      const lawyerUserId = document.case?.advocate?.user_id || document.legalRequest?.assignedAdvocate?.user_id;
       if (lawyerUserId === user.id) return document;
     }
 

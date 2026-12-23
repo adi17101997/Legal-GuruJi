@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, LogOut, ChevronDown, User, Sun, Moon, Home } from 'lucide-react';
 import NotificationBell from '../common/NotificationBell';
+import BrandName from '../common/BrandName';
 
 const DashboardHeader = ({ title, user, isDark, toggleTheme, onOpenMobileMenu, onLogout }) => {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
@@ -34,7 +35,7 @@ const DashboardHeader = ({ title, user, isDark, toggleTheme, onOpenMobileMenu, o
             {title}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-            LegalGuruji Governance Portal &bull; High Court & Central Jurisdictions
+            <BrandName /> Governance Portal &bull; High Court & Central Jurisdictions
           </p>
         </div>
       </div>

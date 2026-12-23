@@ -5,6 +5,15 @@ const path = require('path');
 const fs = require('fs');
 
 class DocumentController {
+  async list(req, res, next) {
+    try {
+      const documents = await documentService.listDocumentsForUser(req.user, req.query);
+      return successResponse(res, 'Documents retrieved successfully', documents);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async upload(req, res, next) {
     try {
       if (!req.file) {

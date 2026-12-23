@@ -12,6 +12,14 @@ const documentSlice = createSlice({
   name: 'documents',
   initialState,
   reducers: {
+    fetchDocumentsRequest: (state) => {
+      state.loading = true;
+      state.error = null;
+    },
+    fetchDocumentsSuccess: (state, action) => {
+      state.loading = false;
+      state.documents = Array.isArray(action.payload) ? action.payload : [];
+    },
     uploadDocumentRequest: (state) => {
       state.uploading = true;
       state.error = null;
@@ -44,6 +52,8 @@ const documentSlice = createSlice({
 });
 
 export const {
+  fetchDocumentsRequest,
+  fetchDocumentsSuccess,
   uploadDocumentRequest,
   uploadDocumentSuccess,
   deleteDocumentRequest,

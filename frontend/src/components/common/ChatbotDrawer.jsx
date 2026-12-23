@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Scale, X, Send, Sparkles, Tag, CheckCircle2, ArrowRight } from 'lucide-react';
+import BrandName from './BrandName';
 
 const QUICK_PROMPTS = [
   'Someone copied my brand logo',
@@ -29,7 +30,7 @@ const ChatbotDrawer = ({
         </div>
         <div>
           <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-            LegalGuruji Layman AI <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <BrandName /> Layman AI <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           </h4>
           <p className="text-[10px] text-slate-400">Issue Classifier • 36 Indian Law Domains</p>
         </div>

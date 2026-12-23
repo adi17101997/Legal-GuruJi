@@ -2,6 +2,7 @@ import React from 'react';
 import { Scale, ShieldCheck, Award, Users, BookOpen, CheckCircle2 } from 'lucide-react';
 import Card from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
+import BrandName from '../../components/common/BrandName';
 
 const AboutPage = () => {
   return (
@@ -13,7 +14,7 @@ const AboutPage = () => {
             Institutional Overview
           </Badge>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-serif">
-            About LegalGuruji
+            About <BrandName />
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
             An Indian legal knowledge and legal assistance platform created to make statutory laws easier to understand and freely accessible to everyone.

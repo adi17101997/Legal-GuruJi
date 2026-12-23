@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, Send, Scale } from 'lucide-react';
 import axiosInstance from '../../services/axiosInstance';
+import BrandName from './BrandName';
 
 export default function AskLegalAIDrawer({ sectionId = null, sectionLabel = null }) {
   const [query, setQuery] = useState('');
@@ -30,7 +31,7 @@ export default function AskLegalAIDrawer({ sectionId = null, sectionLabel = null
         <div className="flex items-center gap-2 text-amber-400 min-w-0">
           <Sparkles className="w-4 h-4 shrink-0" />
           <h3 className="text-sm font-bold text-white leading-snug">
-            {sectionLabel ? `Ask AI about ${sectionLabel}` : 'Ask LegalGuruji AI (Grounded in Bare Acts)'}
+            {sectionLabel ? `Ask AI about ${sectionLabel}` : <>Ask <BrandName /> AI (Grounded in Bare Acts)</>}
           </h3>
         </div>
         <span className="shrink-0 whitespace-nowrap text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
