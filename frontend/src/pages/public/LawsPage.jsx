@@ -17,7 +17,6 @@ const LawsPage = () => {
 
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category_id') || '');
-  const [selectedType, setSelectedType] = useState('ALL');
   const [selectedLawType, setSelectedLawType] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedLetter, setSelectedLetter] = useState('');
@@ -47,20 +46,9 @@ const LawsPage = () => {
   const safeLaws = Array.isArray(laws) ? laws : [];
   const safeCategories = Array.isArray(categories) ? categories : [];
 
-  const filteredLaws = safeLaws.filter((law) => {
-    if (selectedType === 'CONSTITUTION') return law.law_type === 'CONSTITUTION' || law.short_name?.includes('Constitution');
-    if (selectedType === 'CRIMINAL') return law.short_name?.includes('IPC') || law.short_name?.includes('CrPC') || law.title?.includes('Penal Code') || law.title?.includes('Criminal Procedure');
-    if (selectedType === 'ENVIRONMENT') return law.short_name?.includes('Environment') || law.short_name?.includes('NGT');
-    if (selectedType === 'CIVIL') return law.short_name?.includes('CPC') || law.short_name?.includes('Contract') || law.short_name?.includes('NI') || law.short_name?.includes('Property');
-    if (selectedType === 'CORPORATE') return law.short_name?.includes('Companies') || law.short_name?.includes('IBC');
-    if (selectedType === 'CONSUMER') return law.short_name?.includes('Consumer') || law.short_name?.includes('IT') || law.short_name?.includes('DPDP') || law.short_name?.includes('POSH') || law.short_name?.includes('RTI');
-    return true;
-  });
-
   const resetFilters = () => {
     setSearchTerm('');
     setSelectedCategory('');
-    setSelectedType('ALL');
     setSelectedLawType('');
     setSelectedStatus('');
     setSelectedLetter('');
@@ -89,8 +77,6 @@ const LawsPage = () => {
         </div>
 
         <LawFiltersBar
-          selectedType={selectedType}
-          setSelectedType={setSelectedType}
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           selectedCategory={selectedCategory}
@@ -112,9 +98,9 @@ const LawsPage = () => {
               <div className="w-12 h-12 rounded-full border-2 border-amber-500 border-t-transparent animate-spin mx-auto" />
               <p className="text-sm text-slate-400 font-medium">Loading statutory database from API...</p>
             </div>
-          ) : filteredLaws.length > 0 ? (
+          ) : safeLaws.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredLaws.map((law) => <LawCard key={law.id} law={law} />)}
+              {safeLaws.map((law) => <LawCard key={law.id} law={law} />)}
             </div>
           ) : (
             <div className="py-20 text-center rounded-3xl bg-slate-900/40 border border-slate-800 space-y-3">

@@ -1,19 +1,7 @@
 import React from 'react';
 import { Search, RotateCcw } from 'lucide-react';
 
-const DOMAIN_TABS = [
-  { id: 'ALL', label: 'All Statutory Acts' },
-  { id: 'CONSTITUTION', label: 'Constitution of India' },
-  { id: 'CRIMINAL', label: 'Criminal Law (IPC & CrPC)' },
-  { id: 'ENVIRONMENT', label: 'Environmental & NGT' },
-  { id: 'CIVIL', label: 'Civil, Contract & Property' },
-  { id: 'CORPORATE', label: 'Corporate & IBC' },
-  { id: 'CONSUMER', label: 'Consumer, Cyber & RTI' },
-];
-
 const LawFiltersBar = ({
-  selectedType,
-  setSelectedType,
   searchTerm,
   setSearchTerm,
   selectedCategory,
@@ -28,24 +16,7 @@ const LawFiltersBar = ({
   resetPage,
   onReset,
 }) => (
-  <>
-    <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl">
-      {DOMAIN_TABS.map((tab) => (
-        <button
-          key={tab.id}
-          onClick={() => setSelectedType(tab.id)}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-            selectedType === tab.id
-              ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-extrabold'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800'
-          }`}
-        >
-          {tab.label}
-        </button>
-      ))}
-    </div>
-
-    <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-4">
+  <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="lg:col-span-2 relative">
           <Search className="absolute left-4 top-3.5 w-4 h-4 text-slate-400" />
@@ -127,7 +98,6 @@ const LawFiltersBar = ({
         </button>
       </div>
     </div>
-  </>
 );
 
 export default LawFiltersBar;
