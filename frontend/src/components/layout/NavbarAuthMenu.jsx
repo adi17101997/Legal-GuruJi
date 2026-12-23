@@ -9,6 +9,7 @@ const NavbarAuthMenu = () => {
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const profileDropdownRef = useRef(null);
+  const registerDropdownRef = useRef(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -16,6 +17,9 @@ const NavbarAuthMenu = () => {
     const onOutside = (e) => {
       if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target)) {
         setProfileDropdownOpen(false);
+      }
+      if (registerDropdownRef.current && !registerDropdownRef.current.contains(e.target)) {
+        setRegisterModalOpen(false);
       }
     };
     document.addEventListener('mousedown', onOutside);
@@ -37,21 +41,21 @@ const NavbarAuthMenu = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex items-center space-x-2">
-        <Link to="/login" className="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl hover:bg-slate-900 transition-colors">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <Link to="/login" className="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl hover:bg-slate-900 transition-colors whitespace-nowrap">
           Sign In
         </Link>
-        <div className="relative">
+        <div className="relative" ref={registerDropdownRef}>
           <button
             onClick={() => setRegisterModalOpen(!registerModalOpen)}
-            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 transition-all shadow-lg shadow-amber-500/20 flex items-center gap-1.5"
+            className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 transition-all shadow-lg shadow-amber-500/20 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
           >
             <span>Register</span>
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
 
           {registerModalOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-3 z-[60]">
+            <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-3 z-[60]">
               <div className="px-2 py-1.5 border-b border-slate-800 mb-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400">Select Account Type</p>
                 <p className="text-[10px] text-slate-400">Join Legal Guruji</p>

@@ -34,7 +34,7 @@ const CONSTITUTION_LINKS = [
   { to: '/laws/1?search=Emergency', label: 'Emergency Provisions & Amendments' },
 ];
 
-const SidebarCategoryTree = ({ categories, loading, openSections, toggleSection, pathname }) => {
+const SidebarCategoryTree = ({ categories, loading, openSections, toggleSection, pathname, search = '' }) => {
   if (loading && categories.length === 0) {
     return (
       <div className="p-4 space-y-3">
@@ -83,19 +83,27 @@ const SidebarCategoryTree = ({ categories, loading, openSections, toggleSection,
         {isOpened && (
           <div className="pl-3 space-y-1 border-l border-slate-800 ml-3 text-[11px]">
             {isConst &&
-              CONSTITUTION_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={
-                    item.highlight
-                      ? 'block px-2 py-1 rounded text-amber-300 font-semibold hover:bg-amber-500/10 transition-colors'
-                      : 'block px-2 py-1 rounded text-slate-300 hover:text-white hover:bg-slate-900 transition-colors'
-                  }
-                >
-                  {item.label}
-                </Link>
-              ))}
+              CONSTITUTION_LINKS.map((item) => {
+                const isItemActive =
+                  item.to === '/laws/1'
+                    ? (pathname === '/laws/1' || pathname === '/laws/constitution-of-india') && !search
+                    : `${pathname}${search}` === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`block px-2 py-1.5 rounded-lg transition-colors ${
+                      isItemActive
+                        ? 'text-amber-800 dark:text-amber-300 font-bold bg-amber-500/15 border border-amber-500/30'
+                        : item.highlight
+                        ? 'text-amber-700 dark:text-amber-400/90 font-semibold hover:bg-amber-500/10'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
 
             {hasLaws &&
               cat.laws

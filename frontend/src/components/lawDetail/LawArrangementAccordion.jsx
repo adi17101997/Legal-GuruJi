@@ -1,7 +1,15 @@
 import React from 'react';
 import { ListOrdered, ChevronDown } from 'lucide-react';
 
-const LawArrangementAccordion = ({ law, totalSections, showArrangement, setShowArrangement, onSelectSection }) => (
+const LawArrangementAccordion = ({
+  law,
+  totalSections,
+  showArrangement,
+  setShowArrangement,
+  onSelectSection,
+  sectionSearch = '',
+  filterSections = (s) => s || [],
+}) => (
   <div className="rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl overflow-hidden print:hidden">
     <button
       onClick={() => setShowArrangement(!showArrangement)}
@@ -29,17 +37,20 @@ const LawArrangementAccordion = ({ law, totalSections, showArrangement, setShowA
     </button>
 
     {showArrangement && (
-      <div className="p-6 sm:p-8 space-y-6 max-h-[500px] overflow-y-auto custom-scrollbar bg-slate-950/40">
+      <div className="p-5 sm:p-8 space-y-6 bg-slate-950/40">
         {law.chapters?.length > 0 ? (
-          law.chapters.map((chap) => (
+          law.chapters.map((chap) => {
+            const matched = filterSections(chap.sections, chap);
+            if (matched.length === 0 && sectionSearch.trim()) return null;
+            return (
             <div key={chap.id} className="space-y-2 border-b border-slate-850/60 pb-4 last:border-none">
               <div className="flex items-baseline gap-2">
                 <span className="text-xs font-mono font-bold text-amber-400 uppercase">{chap.chapter_number}</span>
                 <span className="text-xs font-serif font-bold text-slate-200 uppercase">{chap.title}</span>
               </div>
-              {chap.sections?.length > 0 ? (
+              {matched.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-1 pl-3">
-                  {chap.sections.map((sec) => (
+                  {matched.map((sec) => (
                     <button
                       key={sec.id}
                       onClick={() => onSelectSection(sec)}
@@ -54,7 +65,8 @@ const LawArrangementAccordion = ({ law, totalSections, showArrangement, setShowA
                 <p className="text-[11px] text-slate-500 italic pl-3">{chap.description || 'Statutory provisions / Repealed'}</p>
               )}
             </div>
-          ))
+            );
+          })
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
             {law.sections?.map((sec) => (

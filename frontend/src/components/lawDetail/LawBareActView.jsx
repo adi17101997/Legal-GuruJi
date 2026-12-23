@@ -94,7 +94,7 @@ const LawBareActView = ({
   <div className="space-y-10">
     {law.chapters?.length > 0
       ? law.chapters.map((chap) => {
-          const matched = filterSections(chap.sections);
+          const matched = filterSections(chap.sections, chap);
           if (matched.length === 0 && sectionSearch.trim()) return null;
           return (
             <div key={chap.id} className="p-6 sm:p-10 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl space-y-6 print:bg-white print:border-none print:shadow-none print:p-0 print:space-y-4">

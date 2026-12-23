@@ -5,25 +5,28 @@ import ChatbotDrawer from './ChatbotDrawer';
 
 const BUTTON_SIZE = 70;
 const VIEWPORT_PADDING = 16;
+const MIN_TOP = 88;
 
 const clampPosition = (x, y) => {
-  if (typeof window === 'undefined') return { x: 20, y: 20 };
+  if (typeof window === 'undefined') return { x: 20, y: 120 };
   const maxX = Math.max(VIEWPORT_PADDING, window.innerWidth - BUTTON_SIZE - VIEWPORT_PADDING);
-  const maxY = Math.max(VIEWPORT_PADDING, window.innerHeight - BUTTON_SIZE - VIEWPORT_PADDING);
+  const maxY = Math.max(MIN_TOP, window.innerHeight - BUTTON_SIZE - VIEWPORT_PADDING);
   return {
     x: Math.min(Math.max(VIEWPORT_PADDING, x), maxX),
-    y: Math.min(Math.max(VIEWPORT_PADDING, y), maxY),
+    y: Math.min(Math.max(MIN_TOP, y), maxY),
   };
 };
+
+const getDefaultBottomRight = () =>
+  typeof window === 'undefined'
+    ? { x: 20, y: 120 }
+    : clampPosition(window.innerWidth - BUTTON_SIZE - 20, window.innerHeight - BUTTON_SIZE - 20);
 
 const FloatingLegalChatbot = () => {
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [position, setPosition] = useState(() =>
-    typeof window === 'undefined'
-      ? { x: 20, y: 20 }
-      : clampPosition(window.innerWidth - BUTTON_SIZE - 24, window.innerHeight - BUTTON_SIZE - 24)
-  );
+  const [position, setPosition] = useState(getDefaultBottomRight);
+  const hasDraggedRef = useRef(false);
   const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 0, origY: 0 });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -59,7 +62,8 @@ const FloatingLegalChatbot = () => {
   };
 
   useEffect(() => {
-    const onResize = () => setPosition((prev) => clampPosition(prev.x, prev.y));
+    const onResize = () =>
+      setPosition((prev) => (hasDraggedRef.current ? clampPosition(prev.x, prev.y) : getDefaultBottomRight()));
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -72,7 +76,10 @@ const FloatingLegalChatbot = () => {
       if (!dragRef.current.active) return;
       const dx = moveEvent.clientX - dragRef.current.startX;
       const dy = moveEvent.clientY - dragRef.current.startY;
-      if (Math.hypot(dx, dy) > 5) dragRef.current.moved = true;
+      if (Math.hypot(dx, dy) > 5) {
+        dragRef.current.moved = true;
+        hasDraggedRef.current = true;
+      }
       setPosition(clampPosition(dragRef.current.origX + dx, dragRef.current.origY + dy));
     };
 

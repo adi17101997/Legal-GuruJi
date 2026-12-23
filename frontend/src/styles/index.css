@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -31,8 +37,11 @@
   html.light .bg-slate-950\/98,
   html.light .bg-slate-950\/90,
   html.light .bg-slate-950\/80,
-  html.light .bg-slate-950\/60 {
-    background-color: #ffffff !important;
+  html.light .bg-slate-950\/70,
+  html.light .bg-slate-950\/60,
+  html.light .bg-slate-950\/50,
+  html.light .bg-slate-950\/40 {
+    background-color: #f8fafc !important;
   }
   html.light .bg-slate-900,
   html.light .bg-slate-900\/98,
@@ -118,17 +127,17 @@
     text-justify: inter-word;
   }
 
-  .text-center > p,
+  .text-center p,
   p.text-center {
     text-align: center;
   }
 
-  .text-right > p,
+  .text-right p,
   p.text-right {
     text-align: right;
   }
 
-  .text-left > p,
+  .text-left p,
   p.text-left {
     text-align: left;
   }

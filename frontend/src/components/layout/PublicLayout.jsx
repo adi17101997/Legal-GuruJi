@@ -1,29 +1,40 @@
-import React, { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import PublicSidebar from './PublicSidebar';
 import Footer from './Footer';
 
 const PublicLayout = ({ children }) => {
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
 
-  const toggleSidebar = () => {
-    setSidebarOpen((prev) => !prev);
-  };
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth < 1024) {
+        setSidebarOpen(false);
+      } else {
+        setSidebarOpen(true);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
+  }, [location.pathname, location.search]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
-      {/* Sticky Top Navbar with Logo, Searchbar, and Login/Register */}
-      <Navbar onToggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 overflow-x-clip">
+      <Navbar onToggleSidebar={() => setSidebarOpen((prev) => !prev)} sidebarOpen={sidebarOpen} />
 
-      {/* Main Layout Container */}
-      <div className="flex-1 flex w-full relative">
-        {/* Left Statutory Laws & Learning Sidebar */}
+      <div className="flex-1 flex w-full relative min-w-0">
         <PublicSidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
 
-        {/* Backdrop overlay for mobile */}
         {sidebarOpen && (
           <div
             onClick={() => setSidebarOpen(false)}
@@ -31,9 +42,8 @@ const PublicLayout = ({ children }) => {
           />
         )}
 
-        {/* Content Area - No redundant left padding */}
-        <main className="flex-1 flex flex-col min-w-0 w-full transition-all">
-          <div className="flex-1">
+        <main className={`flex-1 flex flex-col min-w-0 w-full transition-all duration-300 ${sidebarOpen ? 'lg:pl-72' : ''}`}>
+          <div className="flex-1 min-w-0">
             {children ? children : <Outlet />}
           </div>
           <Footer />

@@ -22,6 +22,7 @@ const NavbarSearch = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchBoxRef = useRef(null);
+  const inputRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -40,13 +41,15 @@ const NavbarSearch = () => {
   };
 
   useEffect(() => {
+    setShowSuggestions(false);
     const params = new URLSearchParams(location.search);
-    const urlQuery = params.get('q') || params.get('search') || '';
+    const urlQuery =
+      params.get('q') || (location.pathname === '/search' ? params.get('search') || '' : '');
     if (urlQuery) {
       setSearchQuery(urlQuery);
       saveRecentSearch(urlQuery);
     }
-  }, [location.search]);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     const onOutside = (e) => {
@@ -69,7 +72,9 @@ const NavbarSearch = () => {
       try {
         const res = await axiosInstance.get('/search/suggestions', { params: { q }, signal: controller.signal });
         setSuggestions(Array.isArray(res?.data) ? res.data : []);
-        setShowSuggestions(true);
+        if (document.activeElement === inputRef.current) {
+          setShowSuggestions(true);
+        }
       } catch (err) {
         if (err?.name !== 'CanceledError' && err?.code !== 'ERR_CANCELED') setSuggestions([]);
       } finally {
@@ -94,17 +99,18 @@ const NavbarSearch = () => {
   };
 
   return (
-    <div ref={searchBoxRef} className="flex-1 max-w-2xl mx-auto px-2 relative">
+    <div ref={searchBoxRef} className="w-full max-w-2xl mx-auto px-0 sm:px-2 relative">
       <form onSubmit={(e) => { e.preventDefault(); goSearch(searchQuery); }} className="relative w-full">
         <div className="relative flex items-center">
           <Search className="absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none" />
           <input
+            ref={inputRef}
             type="text"
             value={searchQuery}
             onFocus={() => setShowSuggestions(true)}
             onChange={(e) => { setSearchQuery(e.target.value); setShowSuggestions(true); }}
-            placeholder="Search acts, BNS 103, Art 21, NI 138, FIR, bail, consumer..."
-            className="w-full pl-10 pr-28 py-2.5 rounded-full bg-slate-900/90 border border-slate-750 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all shadow-inner"
+            placeholder="Search acts, BNS 103, Art 21, NI 138, FIR, bail..."
+            className="w-full pl-10 pr-24 sm:pr-28 py-2 sm:py-2.5 rounded-full bg-slate-900/90 border border-slate-750 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all shadow-inner"
           />
           {isSearching ? (
             <Loader2 className="absolute right-20 w-4 h-4 text-amber-400 animate-spin pointer-events-none" />

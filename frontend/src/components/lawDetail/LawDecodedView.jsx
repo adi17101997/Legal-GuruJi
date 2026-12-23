@@ -44,7 +44,7 @@ const LawDecodedView = ({ law, sectionSearch, filterSections, copiedId, onCopy, 
   <div className="space-y-8">
     {law.chapters?.length > 0
       ? law.chapters.map((chap) => {
-          const matched = filterSections(chap.sections);
+          const matched = filterSections(chap.sections, chap);
           if (matched.length === 0 && sectionSearch.trim()) return null;
           return (
             <div key={chap.id} className="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl space-y-5">

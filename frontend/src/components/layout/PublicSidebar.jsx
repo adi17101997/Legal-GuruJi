@@ -32,14 +32,14 @@ const PublicSidebar = ({ isOpen = false }) => {
   return (
     <aside
       className={`
-        fixed lg:sticky top-20 left-0 z-40 lg:z-30
-        h-[calc(100vh-5rem)]
+        fixed inset-y-0 lg:top-20 lg:bottom-0 left-0 z-40 lg:z-30
+        pt-[116px] md:pt-20 lg:pt-0 h-screen lg:h-[calc(100vh-5rem)] max-w-[85vw]
         bg-slate-950 flex flex-col font-poppins selection:bg-amber-500 selection:text-slate-950
         transition-all duration-300 ease-in-out
         ${
           isOpen
-            ? 'w-72 shrink-0 border-r border-slate-850 translate-x-0 opacity-100'
-            : 'w-72 lg:w-0 shrink-0 border-r-0 -translate-x-full lg:translate-x-0 lg:overflow-hidden lg:opacity-0 lg:pointer-events-none'
+            ? 'w-72 border-r border-slate-850 translate-x-0 opacity-100'
+            : 'w-72 border-r-0 -translate-x-full opacity-0 pointer-events-none'
         }
       `}
     >
@@ -64,6 +64,7 @@ const PublicSidebar = ({ isOpen = false }) => {
           openSections={openSections}
           toggleSection={toggleSection}
           pathname={location.pathname}
+          search={location.search}
         />
         <SidebarPlatformLinks pathname={location.pathname} />
       </div>
